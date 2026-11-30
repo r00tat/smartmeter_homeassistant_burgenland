@@ -28,7 +28,7 @@ jobs:
           python3 -m pip install uv &&
           uv venv &&
           source .venv/bin/activate &&
-          uv pip install -r smartmeter/requirements-dev.txt -e smartmeter/smartmeter-austria
+          uv pip install --only-binary lxml -r smartmeter/requirements-dev.txt -e smartmeter/smartmeter-austria
 
       - name: "Lint"
         run: |

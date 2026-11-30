@@ -5,6 +5,11 @@ name: "Tests and gurux compatibility"
 # whole test suite, including the gurux contract tests, on the Python versions
 # the images use, check the newest gurux release as an early warning, and
 # lint/type check, also on pushes to main (the PR workflow only runs on PRs).
+#
+# `--only-binary lxml`: new lxml releases can reach PyPI before their wheels
+# for the newest Python do (lxml 6.2.1 on 2026-11-29). uv then picks the sdist
+# and fails without libxml2/libxslt headers; with the flag it falls back to the
+# newest release that has a wheel.
 
 on:
   pull_request:
@@ -38,7 +43,7 @@ jobs:
           python3 -m pip install uv &&
           uv venv -p "$(command -v python3)" &&
           source .venv/bin/activate &&
-          uv pip install -r smartmeter/requirements-dev.txt -e smartmeter/smartmeter-austria
+          uv pip install --only-binary lxml -r smartmeter/requirements-dev.txt -e smartmeter/smartmeter-austria
 
       - name: "Lint"
         run: |
@@ -78,7 +83,7 @@ jobs:
           python3 -m pip install uv &&
           uv venv -p "$(command -v python3)" &&
           source .venv/bin/activate &&
-          uv pip install -r smartmeter/requirements-dev.txt -e smartmeter/smartmeter-austria
+          uv pip install --only-binary lxml -r smartmeter/requirements-dev.txt -e smartmeter/smartmeter-austria
 
       - name: "Test"
         run: |
@@ -107,7 +112,7 @@ jobs:
           python3 -m pip install uv &&
           uv venv -p "$(command -v python3)" &&
           source .venv/bin/activate &&
-          uv pip install -r smartmeter/requirements-dev.txt -e smartmeter/smartmeter-austria &&
+          uv pip install --only-binary lxml -r smartmeter/requirements-dev.txt -e smartmeter/smartmeter-austria &&
           uv pip install --upgrade --no-deps gurux-dlms gurux-common &&
           uv pip show gurux-dlms gurux-common | grep -E "^(Name|Version)" | tee -a "$GITHUB_STEP_SUMMARY"
 
