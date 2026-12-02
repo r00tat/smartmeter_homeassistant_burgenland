@@ -1,0 +1,5738 @@
+(kicad_sch
+  (version 20250114)
+  (generator "ir_head_make_schematic")
+  (generator_version "10.0")
+  (uuid "7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33")
+  (paper "A3")
+  (title_block
+    (title "IR reading head - ESP32-C6, IEC 62056-21 optical port")
+    (date "2026-12-02")
+    (rev "1.0")
+    (comment 1 "Optical part adapted from Volkszaehler IR-Schreib-Lesekopf TTL (CC BY-SA 4.0): R5 added, D2 dropped; MINI-1 or MINI-1U (same land pattern)")
+    (comment 2 "Generated from scripts/netlist.py, do not edit by hand"))
+  (lib_symbols
+    (symbol "ir_head:SFH309FA-4"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U"
+        (at 0 3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "SFH 309 FA-4"
+        (at 0 -6.35 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" "ir_head:OPTO-TH_BD3.8-P2.54_SFH-309-FA-4"
+        (at 0 -8.89 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Datasheet" "https://www.lcsc.com/datasheet/C2900255.pdf"
+        (at 0 -11.43 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Manufacturer" "OSRAM(欧司朗)"
+        (at 0 -13.97 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "MPN" "SFH 309 FA-4"
+        (at 0 -16.51 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "LCSC Part" "C2900255"
+        (at 0 -19.05 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "ki_keywords" "Pre-ordered transistors"
+        (at 0 -21.59 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (symbol "SFH309FA-4_0_1"
+        (polyline
+          (pts
+            (xy -1.27 -2.79)
+            (xy 1.27 -1.27)
+            (xy -1.27 0.51)
+            (xy -1.27 -2.79))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type background)))
+        (polyline
+          (pts
+            (xy 1.27 -3.05)
+            (xy 1.27 0.51))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.25 2.29)
+            (xy 2.03 4.06))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 1.27 1.27)
+            (xy 3.05 3.05))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 2.03 4.06)
+            (xy 1.02 3.56)
+            (xy 1.52 3.05)
+            (xy 2.03 4.06))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type background)))
+        (polyline
+          (pts
+            (xy 3.05 3.05)
+            (xy 2.03 2.54)
+            (xy 2.54 2.03)
+            (xy 3.05 3.05))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type background)))
+        (pin passive line
+          (at 5.08 -1.27 180)
+          (length 3.81)
+          (name "2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -1.27 0)
+          (length 3.81)
+          (name "1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "ir_head:0603WAF1302T5E"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "R"
+        (at 0 5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "0603WAF1302T5E"
+        (at 0 -5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" "ir_head:R0603"
+        (at 0 -7.62 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Datasheet" "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_13KR-1302-1_C22797.html"
+        (at 0 -10.16 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Manufacturer" "UNI-ROYAL(厚声)"
+        (at 0 -12.70 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "MPN" "0603WAF1302T5E"
+        (at 0 -15.24 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "LCSC Part" "C22797"
+        (at 0 -17.78 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "ki_keywords" "Resistors"
+        (at 0 -20.32 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "ki_description" "13KΩ (1302) ±1%"
+        (at 0 -22.86 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (symbol "0603WAF1302T5E_0_1"
+        (rectangle
+          (start -2.54 1.02)
+          (end 2.54 -1.02)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type background)))
+        (pin passive line
+          (at 5.08 -0.00 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -0.00 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "ir_head:BC817-40,215"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "Q"
+        (at 0 10.16 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "BC817-40,215"
+        (at 0 -10.16 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" "ir_head:SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR"
+        (at 0 -12.70 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Datasheet" "https://lcsc.com/product-detail/Transistors-NPN-PNP_NXP_BC817-40-215_BC817-40-215_C52801.html"
+        (at 0 -15.24 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Manufacturer" "Nexperia(安世)"
+        (at 0 -17.78 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "MPN" "BC817-40,215"
+        (at 0 -20.32 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "LCSC Part" "C52801"
+        (at 0 -22.86 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "ki_keywords" "Bipolar Transistors - BJT"
+        (at 0 -25.40 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "ki_description" "BC817-40,215"
+        (at 0 -27.94 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (symbol "BC817-40,215_0_1"
+        (polyline
+          (pts
+            (xy 3.05 2.54)
+            (xy 0.51 0.76))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.51 -0.76)
+            (xy 3.05 -2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.51 2.29)
+            (xy 0.51 -2.29))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 3.05 -2.54)
+            (xy 2.29 -1.27)
+            (xy 1.52 -2.29)
+            (xy 3.05 -2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type background)))
+        (pin passive line
+          (at -2.54 -0.00 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 2.54 5.08 270)
+          (length 2.54)
+          (name "3"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 2.54 -5.08 90)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "ir_head:SN74LVC1G17DBVR_C19829662"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U"
+        (at 0 7.62 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "SN74LVC1G17DBVR_C19829662"
+        (at 0 -7.62 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" "ir_head:SOT-23-5_L3.0-W1.5-P0.95-LS2.8-BL"
+        (at 0 -10.16 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Datasheet" "https://www.lcsc.com/datasheet/C19829662.pdf"
+        (at 0 -12.70 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Manufacturer" "TECH PUBLIC(台舟)"
+        (at 0 -15.24 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "MPN" "SN74LVC1G17DBVR"
+        (at 0 -17.78 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "LCSC Part" "C19829662"
+        (at 0 -20.32 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (symbol "SN74LVC1G17DBVR_C19829662_0_1"
+        (rectangle
+          (start -6.35 5.08)
+          (end 6.35 -5.08)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type background)))
+        (circle
+          (center -5.08 3.81)
+          (radius 0.38)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (pin passive line
+          (at -8.89 2.54 0)
+          (length 2.54)
+          (name "N.C"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -8.89 -0.00 0)
+          (length 2.54)
+          (name "A"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -8.89 -2.54 0)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 8.89 -2.54 180)
+          (length 2.54)
+          (name "Y"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 8.89 2.54 180)
+          (length 2.54)
+          (name "VCC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "5"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "ir_head:CL10A105KB8NNNC"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "C"
+        (at 0 5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "CL10A105KB8NNNC"
+        (at 0 -5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" "ir_head:C0603"
+        (at 0 -7.62 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Datasheet" "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_SAMSUNG_CL10A105KB8NNNC_1uF-105-10-50V_C15849.html"
+        (at 0 -10.16 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Manufacturer" "SAMSUNG(三星)"
+        (at 0 -12.70 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "MPN" "CL10A105KB8NNNC"
+        (at 0 -15.24 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "LCSC Part" "C15849"
+        (at 0 -17.78 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "ki_keywords" "Multilayer Ceramic Capacitors MLCC - SMD/SMT"
+        (at 0 -20.32 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "ki_description" "1uF (105) ±10% 50V"
+        (at 0 -22.86 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (symbol "CL10A105KB8NNNC_0_1"
+        (polyline
+          (pts
+            (xy -0.51 -0.00)
+            (xy -2.54 -0.00))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.51 2.03)
+            (xy 0.51 -2.03))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 2.54 -0.00)
+            (xy 0.51 -0.00))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.51 -2.03)
+            (xy -0.51 2.03))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (pin passive line
+          (at 5.08 -0.00 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -0.00 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "ir_head:0603WAF1003T5E"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "R"
+        (at 0 5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "0603WAF1003T5E"
+        (at 0 -5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" "ir_head:R0603"
+        (at 0 -7.62 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Datasheet" "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_100KR-1003-1_C25803.html"
+        (at 0 -10.16 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Manufacturer" "UNI-ROYAL(厚声)"
+        (at 0 -12.70 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "MPN" "0603WAF1003T5E"
+        (at 0 -15.24 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "LCSC Part" "C25803"
+        (at 0 -17.78 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "ki_keywords" "Resistors"
+        (at 0 -20.32 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "ki_description" "100KΩ (1003) ±1%"
+        (at 0 -22.86 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (symbol "0603WAF1003T5E_0_1"
+        (rectangle
+          (start -2.54 1.02)
+          (end 2.54 -1.02)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type background)))
+        (pin passive line
+          (at 5.08 -0.00 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -0.00 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "ir_head:BC807-40LT1G"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "Q"
+        (at 0 10.16 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "BC807-40LT1G"
+        (at 0 -10.16 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" "ir_head:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+        (at 0 -12.70 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Datasheet" "https://lcsc.com/product-detail/Others_ON-Semicon_BC807-40LT1G_ON-Semicon-ON-BC807-40LT1G_C82369.html"
+        (at 0 -15.24 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Manufacturer" "onsemi(安森美)"
+        (at 0 -17.78 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "MPN" "BC807-40LT1G"
+        (at 0 -20.32 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "LCSC Part" "C82369"
+        (at 0 -22.86 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "ki_keywords" "Bipolar Transistors - BJT"
+        (at 0 -25.40 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (symbol "BC807-40LT1G_0_1"
+        (polyline
+          (pts
+            (xy 0.00 2.29)
+            (xy 0.00 -2.29))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.00 -0.76)
+            (xy 2.54 -2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 2.54 2.54)
+            (xy 0.00 0.76))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.00 -0.76)
+            (xy 1.52 -1.02)
+            (xy 0.76 -2.03)
+            (xy 0.00 -0.76))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type background)))
+        (pin passive line
+          (at 2.54 5.08 270)
+          (length 2.54)
+          (name "C"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 2.54 -5.08 90)
+          (length 2.54)
+          (name "E"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -2.54 -0.00 0)
+          (length 2.54)
+          (name "B"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "ir_head:IR204C-A"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U"
+        (at 0 3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "IR204C-A"
+        (at 0 -6.35 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" "ir_head:OPTO-TH_BD4.0-P2.54_IR204C-A-L"
+        (at 0 -8.89 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Datasheet" "https://www.lcsc.com/datasheet/C2936547.pdf"
+        (at 0 -11.43 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Manufacturer" "EVERLIGHT(亿光)"
+        (at 0 -13.97 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "MPN" "IR204C-A"
+        (at 0 -16.51 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "LCSC Part" "C2936547"
+        (at 0 -19.05 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "ki_keywords" "Infrared (IR) LEDs"
+        (at 0 -21.59 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (symbol "IR204C-A_0_1"
+        (polyline
+          (pts
+            (xy 1.27 -2.79)
+            (xy -1.27 -1.27)
+            (xy 1.27 0.51)
+            (xy 1.27 -2.79))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type background)))
+        (polyline
+          (pts
+            (xy -3.05 3.05)
+            (xy -2.03 2.54)
+            (xy -2.54 2.03)
+            (xy -3.05 3.05))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type background)))
+        (polyline
+          (pts
+            (xy -4.06 2.03)
+            (xy -3.05 1.52)
+            (xy -3.56 1.02)
+            (xy -4.06 2.03))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type background)))
+        (polyline
+          (pts
+            (xy -1.27 0.76)
+            (xy -1.27 -3.30))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -1.27 1.27)
+            (xy -2.29 2.29))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.29 0.25)
+            (xy -3.30 1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (pin passive line
+          (at 5.08 -1.27 180)
+          (length 3.81)
+          (name "+"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -1.27 0)
+          (length 3.81)
+          (name "-"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "ir_head:0603WAF1800T5E"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "R"
+        (at 0 5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "0603WAF1800T5E"
+        (at 0 -5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" "ir_head:R0603"
+        (at 0 -7.62 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Datasheet" "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_180R-1800-1_C22828.html"
+        (at 0 -10.16 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Manufacturer" "UNI-ROYAL(厚声)"
+        (at 0 -12.70 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "MPN" "0603WAF1800T5E"
+        (at 0 -15.24 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "LCSC Part" "C22828"
+        (at 0 -17.78 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "ki_keywords" "Resistors"
+        (at 0 -20.32 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "ki_description" "180Ω (1800) ±1%"
+        (at 0 -22.86 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (symbol "0603WAF1800T5E_0_1"
+        (rectangle
+          (start -2.54 1.02)
+          (end 2.54 -1.02)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type background)))
+        (pin passive line
+          (at 5.08 -0.00 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -0.00 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "ir_head:ESP32-C6-MINI-1-H4"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U"
+        (at 0 38.10 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "ESP32-C6-MINI-1-H4"
+        (at 0 -38.10 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" "ir_head:WIFIM-SMD_61P-L16.6-W13.2-P0.80-ESP32-C6-MINI-1-N4"
+        (at 0 -40.64 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Datasheet" "https://www.lcsc.com/datasheet/C6553337.pdf"
+        (at 0 -43.18 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Manufacturer" "ESPRESSIF(乐鑫)"
+        (at 0 -45.72 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "MPN" "ESP32-C6-MINI-1-H4"
+        (at 0 -48.26 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "LCSC Part" "C6553337"
+        (at 0 -50.80 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (symbol "ESP32-C6-MINI-1-H4_0_1"
+        (rectangle
+          (start -8.89 35.56)
+          (end 8.89 -35.56)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type background)))
+        (circle
+          (center -7.62 34.29)
+          (radius 0.38)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (pin passive line
+          (at -11.43 33.02 0)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -11.43 30.48 0)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -11.43 27.94 0)
+          (length 2.54)
+          (name "3V3"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -11.43 25.40 0)
+          (length 2.54)
+          (name "NC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -11.43 22.86 0)
+          (length 2.54)
+          (name "IO2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "5"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -11.43 20.32 0)
+          (length 2.54)
+          (name "IO3"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "6"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -11.43 17.78 0)
+          (length 2.54)
+          (name "NC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "7"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -11.43 15.24 0)
+          (length 2.54)
+          (name "EN"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "8"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -11.43 12.70 0)
+          (length 2.54)
+          (name "IO4"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "9"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -11.43 10.16 0)
+          (length 2.54)
+          (name "IO5"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "10"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -11.43 7.62 0)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "11"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -11.43 5.08 0)
+          (length 2.54)
+          (name "IO0"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "12"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -11.43 2.54 0)
+          (length 2.54)
+          (name "IO1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "13"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -11.43 -0.00 0)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "14"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -11.43 -2.54 0)
+          (length 2.54)
+          (name "IO6"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "15"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -11.43 -5.08 0)
+          (length 2.54)
+          (name "IO7"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "16"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -11.43 -7.62 0)
+          (length 2.54)
+          (name "IO12"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "17"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -11.43 -10.16 0)
+          (length 2.54)
+          (name "IO13"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "18"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -11.43 -12.70 0)
+          (length 2.54)
+          (name "IO14"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "19"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -11.43 -15.24 0)
+          (length 2.54)
+          (name "IO15"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "20"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -11.43 -17.78 0)
+          (length 2.54)
+          (name "NC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "21"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -11.43 -20.32 0)
+          (length 2.54)
+          (name "IO8"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "22"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -11.43 -22.86 0)
+          (length 2.54)
+          (name "IO9"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "23"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -11.43 -25.40 0)
+          (length 2.54)
+          (name "IO18"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "24"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -11.43 -27.94 0)
+          (length 2.54)
+          (name "IO19"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "25"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -11.43 -30.48 0)
+          (length 2.54)
+          (name "IO20"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "26"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -11.43 -33.02 0)
+          (length 2.54)
+          (name "IO21"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "27"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 11.43 -31.75 180)
+          (length 2.54)
+          (name "IO22"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "28"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 11.43 -29.21 180)
+          (length 2.54)
+          (name "IO23"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "29"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 11.43 -26.67 180)
+          (length 2.54)
+          (name "RXD0"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "30"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 11.43 -24.13 180)
+          (length 2.54)
+          (name "TXD0"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "31"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 11.43 -21.59 180)
+          (length 2.54)
+          (name "NC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "32"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 11.43 -19.05 180)
+          (length 2.54)
+          (name "NC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "33"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 11.43 -16.51 180)
+          (length 2.54)
+          (name "NC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "34"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 11.43 -13.97 180)
+          (length 2.54)
+          (name "NC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "35"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 11.43 -11.43 180)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "36"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 11.43 -8.89 180)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "37"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 11.43 -6.35 180)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "38"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 11.43 -3.81 180)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "39"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 11.43 -1.27 180)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "40"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 11.43 1.27 180)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "41"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 11.43 3.81 180)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "42"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 11.43 6.35 180)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "43"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 11.43 8.89 180)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "44"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 11.43 11.43 180)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "45"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 11.43 13.97 180)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "46"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 11.43 16.51 180)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "47"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 11.43 19.05 180)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "48"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 11.43 21.59 180)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "49"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 11.43 24.13 180)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "50"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 11.43 26.67 180)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "51"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 11.43 29.21 180)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "52"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 11.43 31.75 180)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "53"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "ir_head:CL21A106KAYNNNE"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "C"
+        (at 0 5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "CL21A106KAYNNNE"
+        (at 0 -5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" "ir_head:C0805"
+        (at 0 -7.62 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Datasheet" "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_SAMSUNG_CL21A106KAYNNNE_10uF-106-10-25V_C15850.html"
+        (at 0 -10.16 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Manufacturer" "SAMSUNG(三星)"
+        (at 0 -12.70 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "MPN" "CL21A106KAYNNNE"
+        (at 0 -15.24 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "LCSC Part" "C15850"
+        (at 0 -17.78 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "ki_keywords" "Multilayer Ceramic Capacitors MLCC - SMD/SMT"
+        (at 0 -20.32 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "ki_description" "10uF (106) ±10% 25V"
+        (at 0 -22.86 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (symbol "CL21A106KAYNNNE_0_1"
+        (polyline
+          (pts
+            (xy -0.51 -0.00)
+            (xy -2.54 -0.00))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.51 2.03)
+            (xy 0.51 -2.03))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 2.54 -0.00)
+            (xy 0.51 -0.00))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.51 -2.03)
+            (xy -0.51 2.03))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (pin passive line
+          (at 5.08 -0.00 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -0.00 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "ir_head:CC0603KRX7R9BB104"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "C"
+        (at 0 5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "CC0603KRX7R9BB104"
+        (at 0 -5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" "ir_head:C0603"
+        (at 0 -7.62 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Datasheet" "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html"
+        (at 0 -10.16 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Manufacturer" "YAGEO(国巨)"
+        (at 0 -12.70 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "MPN" "CC0603KRX7R9BB104"
+        (at 0 -15.24 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "LCSC Part" "C14663"
+        (at 0 -17.78 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "ki_keywords" "Multilayer Ceramic Capacitors MLCC - SMD/SMT"
+        (at 0 -20.32 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "ki_description" "100nF (104) ±10% 50V"
+        (at 0 -22.86 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (symbol "CC0603KRX7R9BB104_0_1"
+        (polyline
+          (pts
+            (xy -0.51 -2.03)
+            (xy -0.51 2.03))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 2.54 -0.00)
+            (xy 0.51 -0.00))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.51 2.03)
+            (xy 0.51 -2.03))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.51 -0.00)
+            (xy -2.54 -0.00))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (pin passive line
+          (at -5.08 -0.00 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 5.08 -0.00 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "ir_head:0603WAF1002T5E"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "R"
+        (at 0 5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "0603WAF1002T5E"
+        (at 0 -5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" "ir_head:R0603"
+        (at 0 -7.62 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Datasheet" "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_10KR-1002-1_C25804.html"
+        (at 0 -10.16 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Manufacturer" "UNI-ROYAL(厚声)"
+        (at 0 -12.70 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "MPN" "0603WAF1002T5E"
+        (at 0 -15.24 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "LCSC Part" "C25804"
+        (at 0 -17.78 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "ki_keywords" "Resistors"
+        (at 0 -20.32 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "ki_description" "10KΩ (1002) ±1%"
+        (at 0 -22.86 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (symbol "0603WAF1002T5E_0_1"
+        (rectangle
+          (start -2.54 1.02)
+          (end 2.54 -1.02)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type background)))
+        (pin passive line
+          (at 5.08 -0.00 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -0.00 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "ir_head:TS-1088-AR02016"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "SW"
+        (at 0 3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "TS-1088-AR02016"
+        (at 0 -6.35 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" "ir_head:SW-SMD_L3.9-W3.0-P4.45"
+        (at 0 -8.89 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Datasheet" "https://lcsc.com/product-detail/Tactile-Switches_XUNPU-TS-1088-AR02016_C720477.html"
+        (at 0 -11.43 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Manufacturer" "XUNPU(讯普)"
+        (at 0 -13.97 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "MPN" "TS-1088-AR02016"
+        (at 0 -16.51 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "LCSC Part" "C720477"
+        (at 0 -19.05 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "ki_keywords" "Tactile Switches"
+        (at 0 -21.59 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (symbol "TS-1088-AR02016_0_1"
+        (circle
+          (center 2.03 -1.27)
+          (radius 0.51)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center -2.03 -1.27)
+          (radius 0.51)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.29 -0.76)
+            (xy 2.03 0.51))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 5.08 -1.27)
+            (xy 2.54 -1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -5.08 -1.27)
+            (xy -2.54 -1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (pin passive line
+          (at 7.62 -1.27 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -7.62 -1.27 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "ir_head:0603WAF1001T5E"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "R"
+        (at 0 5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "0603WAF1001T5E"
+        (at 0 -5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" "ir_head:R0603"
+        (at 0 -7.62 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Datasheet" "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_1KR-1001-1_C21190.html"
+        (at 0 -10.16 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Manufacturer" "UNI-ROYAL(厚声)"
+        (at 0 -12.70 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "MPN" "0603WAF1001T5E"
+        (at 0 -15.24 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "LCSC Part" "C21190"
+        (at 0 -17.78 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "ki_keywords" "Resistors"
+        (at 0 -20.32 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "ki_description" "1KΩ (1001) ±1%"
+        (at 0 -22.86 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (symbol "0603WAF1001T5E_0_1"
+        (rectangle
+          (start -2.54 1.02)
+          (end 2.54 -1.02)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type background)))
+        (pin passive line
+          (at 5.08 -0.00 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -0.00 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "ir_head:17-21SUYC_TR8"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "LED"
+        (at 0 3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "17-21SUYC/TR8"
+        (at 0 -6.35 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" "ir_head:LED0805-R-RD"
+        (at 0 -8.89 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Datasheet" "https://lcsc.com/product-detail/Light-Emitting-Diodes-LED_Yellow-light-0805-Highlighted_C2296.html"
+        (at 0 -11.43 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Manufacturer" "KENTO"
+        (at 0 -13.97 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "MPN" "KT-0805黄灯"
+        (at 0 -16.51 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "LCSC Part" "C2296"
+        (at 0 -19.05 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "ki_keywords" "Light Emitting Diodes (LED)"
+        (at 0 -21.59 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "ki_description" "0805"
+        (at 0 -24.13 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (symbol "17-21SUYC_TR8_0_1"
+        (polyline
+          (pts
+            (xy -3.81 2.03)
+            (xy -2.79 1.52)
+            (xy -3.30 1.02)
+            (xy -3.81 2.03))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type background)))
+        (polyline
+          (pts
+            (xy -2.79 3.05)
+            (xy -1.78 2.54)
+            (xy -2.29 2.03)
+            (xy -2.79 3.05))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type background)))
+        (polyline
+          (pts
+            (xy 1.27 -2.79)
+            (xy -1.27 -1.27)
+            (xy 1.27 0.51)
+            (xy 1.27 -2.79))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type background)))
+        (polyline
+          (pts
+            (xy -2.03 0.25)
+            (xy -3.81 2.03))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -1.02 1.27)
+            (xy -2.79 3.05))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -1.27 0.76)
+            (xy -1.27 -3.30))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (pin passive line
+          (at -5.08 -1.27 0)
+          (length 3.81)
+          (name "-"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 5.08 -1.27 180)
+          (length 3.81)
+          (name "+"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "ir_head:TYPE-C-31-M-12"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "USBC"
+        (at 0 19.05 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "TYPE-C-31-M-12"
+        (at 0 -19.05 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" "ir_head:USB-C_SMD-TYPE-C-31-M-12_1"
+        (at 0 -21.59 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Datasheet" "https://lcsc.com/product-detail/USB-Type-C_Korean-Hroparts-Elec-TYPE-C-31-M-12_C165948.html"
+        (at 0 -24.13 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Manufacturer" "韩国韩荣"
+        (at 0 -26.67 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "MPN" "TYPE-C-31-M-12"
+        (at 0 -29.21 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "LCSC Part" "C165948"
+        (at 0 -31.75 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "ki_keywords" "USB Connectors"
+        (at 0 -34.29 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (symbol "TYPE-C-31-M-12_0_1"
+        (rectangle
+          (start -3.81 16.51)
+          (end 8.89 -16.51)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type background)))
+        (pin passive line
+          (at -6.35 13.97 0)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "A1B12"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -6.35 11.43 0)
+          (length 2.54)
+          (name "VBUS"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "A4B9"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -6.35 8.89 0)
+          (length 2.54)
+          (name "SBU2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "B8"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -6.35 6.35 0)
+          (length 2.54)
+          (name "CC1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "A5"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -6.35 3.81 0)
+          (length 2.54)
+          (name "DN2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "B7"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -6.35 1.27 0)
+          (length 2.54)
+          (name "DP1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "A6"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -6.35 -1.27 0)
+          (length 2.54)
+          (name "DN1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "A7"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -6.35 -3.81 0)
+          (length 2.54)
+          (name "DP2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "B6"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -6.35 -6.35 0)
+          (length 2.54)
+          (name "SBU1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "A8"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -6.35 -8.89 0)
+          (length 2.54)
+          (name "CC2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "B5"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -6.35 -11.43 0)
+          (length 2.54)
+          (name "VBUS"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "B4A9"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -6.35 -13.97 0)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "B1A12"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 11.43 -6.35 180)
+          (length 2.54)
+          (name "EH"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 11.43 -8.89 180)
+          (length 2.54)
+          (name "EH"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 11.43 -11.43 180)
+          (length 2.54)
+          (name "EH"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 11.43 -13.97 180)
+          (length 2.54)
+          (name "EH"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "ir_head:0603WAF5101T5E"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "R"
+        (at 0 5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "0603WAF5101T5E"
+        (at 0 -5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" "ir_head:R0603"
+        (at 0 -7.62 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Datasheet" "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_5-1KR-5101-1_C23186.html"
+        (at 0 -10.16 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Manufacturer" "UNI-ROYAL(厚声)"
+        (at 0 -12.70 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "MPN" "0603WAF5101T5E"
+        (at 0 -15.24 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "LCSC Part" "C23186"
+        (at 0 -17.78 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "ki_keywords" "Resistors"
+        (at 0 -20.32 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (symbol "0603WAF5101T5E_0_1"
+        (rectangle
+          (start -2.54 1.02)
+          (end 2.54 -1.02)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type background)))
+        (pin passive line
+          (at 5.08 -0.00 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -0.00 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "ir_head:nSMD050"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "F"
+        (at 0 3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "nSMD050"
+        (at 0 -6.35 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" "ir_head:F1206"
+        (at 0 -8.89 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Datasheet" "https://lcsc.com/product-detail/Surface-Mount-Fuses_0-5A-6V-Self-healing-fuse_C69688.html"
+        (at 0 -11.43 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Manufacturer" "台湾陆海"
+        (at 0 -13.97 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "MPN" "nSMD050"
+        (at 0 -16.51 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "LCSC Part" "C69688"
+        (at 0 -19.05 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "ki_keywords" "Resettable Fuses"
+        (at 0 -21.59 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "ki_description" "0.5A 6V"
+        (at 0 -24.13 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (symbol "nSMD050_0_1"
+        (polyline
+          (pts
+            (xy -3.81 -1.27)
+            (xy -2.54 -1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 2.54 -1.27)
+            (xy 3.81 -1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.54 -1.27)
+            (xy 0.00 -1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.00 -1.27)
+            (xy 2.54 -1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (pin passive line
+          (at -8.89 -1.27 0)
+          (length 5.08)
+          (name "1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 8.89 -1.27 180)
+          (length 5.08)
+          (name "2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "ir_head:USBLC6-2SC6_C2687116"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "D"
+        (at 0 7.62 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "USBLC6-2SC6_C2687116"
+        (at 0 -7.62 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" "ir_head:SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL"
+        (at 0 -10.16 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Datasheet" "https://www.lcsc.com/datasheet/C2687116.pdf"
+        (at 0 -12.70 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Manufacturer" "UMW(友台半导体)"
+        (at 0 -15.24 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "MPN" "USBLC6-2SC6"
+        (at 0 -17.78 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "LCSC Part" "C2687116"
+        (at 0 -20.32 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "ki_keywords" "ESD Protection Devices"
+        (at 0 -22.86 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (symbol "USBLC6-2SC6_C2687116_0_1"
+        (rectangle
+          (start -8.89 5.08)
+          (end 8.89 -5.08)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type background)))
+        (circle
+          (center -7.62 3.81)
+          (radius 0.38)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (pin passive line
+          (at -11.43 2.54 0)
+          (length 2.54)
+          (name "I/O1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -11.43 -0.00 0)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -11.43 -2.54 0)
+          (length 2.54)
+          (name "I/O2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 11.43 -2.54 180)
+          (length 2.54)
+          (name "I/O2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 11.43 -0.00 180)
+          (length 2.54)
+          (name "VBUS"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "5"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 11.43 2.54 180)
+          (length 2.54)
+          (name "I/O1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "6"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "ir_head:AP2112K-3.3TRG1"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U"
+        (at 0 7.62 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "AP2112K-3.3TRG1"
+        (at 0 -7.62 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" "ir_head:SOT-25-5_L2.9-W1.6-P0.95-LS2.8-BL"
+        (at 0 -10.16 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Datasheet" "https://lcsc.com/product-detail/Low-Dropout-Regulators-LDO_DIODES_AP2112K-3-3TRG1_AP2112K-3-3TRG1_C51118.html"
+        (at 0 -12.70 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Manufacturer" "DIODES(美台)"
+        (at 0 -15.24 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "MPN" "AP2112K-3.3TRG1"
+        (at 0 -17.78 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "LCSC Part" "C51118"
+        (at 0 -20.32 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "ki_keywords" "Linear Voltage Regulators (LDO)"
+        (at 0 -22.86 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (symbol "AP2112K-3.3TRG1_0_1"
+        (rectangle
+          (start -10.16 5.08)
+          (end 10.16 -5.08)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type background)))
+        (circle
+          (center -8.89 3.81)
+          (radius 0.38)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (pin passive line
+          (at -12.70 2.54 0)
+          (length 2.54)
+          (name "VIN"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -12.70 -0.00 0)
+          (length 2.54)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -12.70 -2.54 0)
+          (length 2.54)
+          (name "EN"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 12.70 -2.54 180)
+          (length 2.54)
+          (name "NC"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 12.70 2.54 180)
+          (length 2.54)
+          (name "VOUT"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "5"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "ir_head:CL21A226MAQNNNE"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "C"
+        (at 0 5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "CL21A226MAQNNNE"
+        (at 0 -5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" "ir_head:C0805"
+        (at 0 -7.62 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Datasheet" "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_SAMSUNG_CL21A226MAQNNNE_22uF-226-20-25V_C45783.html"
+        (at 0 -10.16 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "Manufacturer" "SAMSUNG(三星)"
+        (at 0 -12.70 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "MPN" "CL21A226MAQNNNE"
+        (at 0 -15.24 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "LCSC Part" "C45783"
+        (at 0 -17.78 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (property "ki_keywords" "Multilayer Ceramic Capacitors MLCC - SMD/SMT"
+        (at 0 -20.32 0)
+        (effects hide
+          (font
+            (size 1.27 1.27))))
+      (symbol "CL21A226MAQNNNE_0_1"
+        (polyline
+          (pts
+            (xy -0.51 -2.03)
+            (xy -0.51 2.03))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 2.54 -0.00)
+            (xy 0.51 -0.00))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.51 2.03)
+            (xy 0.51 -2.03))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -0.51 -0.00)
+            (xy -2.54 -0.00))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (pin passive line
+          (at -5.08 -0.00 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 5.08 -0.00 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "ir_head:TestPoint"
+      (pin_names
+        (offset 0))
+      (in_bom no)
+      (on_board yes)
+      (property "Reference" "TP"
+        (at 0 3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "TestPoint"
+        (at 0 -3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (symbol "TestPoint_0_1"
+        (circle
+          (center 0 1.27)
+          (radius 0.762)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "TestPoint_1_1"
+        (pin passive line
+          (at 0 -1.27 90)
+          (length 1.778)
+          (name "1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27))))))))
+  (text "Optical part, receiver: light = 0 (SPACE) -> IR_RX low"
+    (exclude_from_sim no)
+    (at 20.32 25.40 0)
+    (effects
+      (font
+        (size 2.54 2.54)
+        (bold yes))
+      (justify left))
+    (uuid "36bcc4af-6497-4a24-bb81-76892469ca8c"))
+  (symbol
+    (lib_id "ir_head:SFH309FA-4")
+    (at 43.18 35.56 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "0c8cc0d5-b625-4f1b-b20f-e0832f2f25d2")
+    (property "Reference" "T1"
+      (at 43.18 33.02 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "SFH 309 FA-4"
+      (at 43.18 38.10 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:OPTO-TH_BD3.8-P2.54_SFH-309-FA-4"
+      (at 43.18 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" "C2900255"
+      (at 43.18 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "2"
+      (uuid "66c88e89-d904-410c-b160-5218ce1cc289"))
+    (pin "1"
+      (uuid "6f01b71e-fdec-4d02-b9ed-964450a325c7"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "T1")
+          (unit 1)))))
+  (global_label "+3V3"
+    (shape passive)
+    (at 48.26 36.83 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "b130e3bf-5d4a-4bf4-8797-80dbd7d0b39d"))
+  (global_label "T1_E"
+    (shape passive)
+    (at 38.10 36.83 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "3e4fbca8-f34e-41b1-a57a-10c70c8b3aaf"))
+  (symbol
+    (lib_id "ir_head:0603WAF1302T5E")
+    (at 88.90 38.10 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "440af3fc-fb1b-4968-8602-3825462ff3fb")
+    (property "Reference" "R1"
+      (at 88.90 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "13k"
+      (at 88.90 40.64 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:R0603"
+      (at 88.90 38.10 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" "C22797"
+      (at 88.90 38.10 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "2"
+      (uuid "907e5368-9c08-48e6-8b5c-719a2bcfe621"))
+    (pin "1"
+      (uuid "56746fe8-6f2e-4cb6-90f4-d8ec1336fb75"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "R1")
+          (unit 1)))))
+  (global_label "GND"
+    (shape passive)
+    (at 93.98 38.10 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "c9e54e06-6776-4e6e-ba1e-05a981a23608"))
+  (global_label "T1_E"
+    (shape passive)
+    (at 83.82 38.10 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "adb1152f-c3bb-46e2-b5bb-a36d1924bfb7"))
+  (symbol
+    (lib_id "ir_head:BC817-40,215")
+    (at 132.08 43.18 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "f0796264-2bc1-4b72-9df6-84a41c7ba30a")
+    (property "Reference" "T3"
+      (at 132.08 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "BC817-40"
+      (at 132.08 50.80 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR"
+      (at 132.08 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" "C52801"
+      (at 132.08 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "6a44b889-6dc4-46eb-ab79-a41114a4e8f2"))
+    (pin "3"
+      (uuid "32dc0a96-bf39-42d9-9f7f-c69ef6e00863"))
+    (pin "2"
+      (uuid "9ba4ffac-73f0-42f6-9f6d-8922527e4d55"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "T3")
+          (unit 1)))))
+  (global_label "T1_E"
+    (shape passive)
+    (at 129.54 43.18 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "dc964783-a684-4fce-8501-09552a59ddd2"))
+  (global_label "RX_IN"
+    (shape passive)
+    (at 134.62 38.10 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "4ecbf4b3-9d14-4159-8a5b-f9b89e8c520a"))
+  (global_label "GND"
+    (shape passive)
+    (at 134.62 48.26 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "f40427ca-7273-4411-a28d-7452e3acbe90"))
+  (symbol
+    (lib_id "ir_head:0603WAF1302T5E")
+    (at 175.26 38.10 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "4e8d2823-81c2-4eb3-bdcb-3797e9216adf")
+    (property "Reference" "R4"
+      (at 175.26 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "13k"
+      (at 175.26 40.64 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:R0603"
+      (at 175.26 38.10 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" "C22797"
+      (at 175.26 38.10 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "2"
+      (uuid "bb868775-84ab-4587-aa04-bb791837551f"))
+    (pin "1"
+      (uuid "98ce3f58-53ae-45ed-b74b-ba3adbd10621"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "R4")
+          (unit 1)))))
+  (global_label "RX_IN"
+    (shape passive)
+    (at 180.34 38.10 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "069554a6-c730-4115-8e6b-e59344e98027"))
+  (global_label "+3V3"
+    (shape passive)
+    (at 170.18 38.10 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "1a5f76b0-facd-4a34-a8f8-367330af1b70"))
+  (symbol
+    (lib_id "ir_head:SN74LVC1G17DBVR_C19829662")
+    (at 223.52 40.64 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "c458cad6-e645-4aa7-aa63-01d6fcf2bb23")
+    (property "Reference" "IC2"
+      (at 223.52 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "74LVC1G17DBVR"
+      (at 223.52 45.72 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:SOT-23-5_L3.0-W1.5-P0.95-LS2.8-BL"
+      (at 223.52 40.64 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" "C19829662"
+      (at 223.52 40.64 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "03515fdd-72df-49cc-aa55-fb432ab21f13"))
+    (pin "2"
+      (uuid "b146a433-47d0-45c0-8b44-f7633986b161"))
+    (pin "3"
+      (uuid "e8fdaa4e-d592-46fa-a8c9-b71c802d5a8b"))
+    (pin "4"
+      (uuid "799412f5-e84b-4099-9285-c6855c764d56"))
+    (pin "5"
+      (uuid "dc845da8-7540-416f-8d77-9fbda969d2b2"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "IC2")
+          (unit 1)))))
+  (no_connect
+    (at 214.63 38.10)
+    (uuid "314f3ddc-77a0-4fdc-abee-704958253cf3"))
+  (global_label "RX_IN"
+    (shape passive)
+    (at 214.63 40.64 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "697ff375-1b41-4d08-b97b-092d7746979c"))
+  (global_label "GND"
+    (shape passive)
+    (at 214.63 43.18 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "abbc2bae-490f-46a6-b45b-18b7d4718a13"))
+  (global_label "IR_RX"
+    (shape passive)
+    (at 232.41 43.18 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "d7a86651-6f18-47cc-843c-35e8c95a5770"))
+  (global_label "+3V3"
+    (shape passive)
+    (at 232.41 38.10 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "8efdced1-b1bc-4476-bf45-9505fac37169"))
+  (symbol
+    (lib_id "ir_head:CL10A105KB8NNNC")
+    (at 274.32 38.10 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "2a34b2a5-5576-4f6c-94ed-e2f5c79a2549")
+    (property "Reference" "C3"
+      (at 274.32 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "1uF"
+      (at 274.32 40.64 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:C0603"
+      (at 274.32 38.10 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" "C15849"
+      (at 274.32 38.10 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "2"
+      (uuid "e88e7830-19c5-4c0a-9c5a-de9f3ec72a56"))
+    (pin "1"
+      (uuid "054b8b6b-080e-4065-9945-8e35ad271116"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "C3")
+          (unit 1)))))
+  (global_label "GND"
+    (shape passive)
+    (at 279.40 38.10 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "93447364-1f4b-4f72-aba7-a7fc45ecf81c"))
+  (global_label "+3V3"
+    (shape passive)
+    (at 269.24 38.10 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "51ed7843-a48f-4492-ae1a-31446e74b177"))
+  (text "Optical part, transmitter: IR_TX low -> LED on"
+    (exclude_from_sim no)
+    (at 20.32 63.50 0)
+    (effects
+      (font
+        (size 2.54 2.54)
+        (bold yes))
+      (justify left))
+    (uuid "2e4ab759-6980-45c4-aaf7-54be804f0bbc"))
+  (symbol
+    (lib_id "ir_head:0603WAF1003T5E")
+    (at 43.18 76.20 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "1b66edbf-61ad-4be0-913a-7c2527134765")
+    (property "Reference" "R5"
+      (at 43.18 73.66 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "100k"
+      (at 43.18 78.74 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:R0603"
+      (at 43.18 76.20 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" "C25803"
+      (at 43.18 76.20 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "2"
+      (uuid "4989c96e-f74e-4024-86b4-d7048c5fa8cd"))
+    (pin "1"
+      (uuid "a7f54a96-9219-48e5-b904-ed4d2965fcaa"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "R5")
+          (unit 1)))))
+  (global_label "IR_TX"
+    (shape passive)
+    (at 48.26 76.20 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "785dcf80-9e1f-41ac-a364-9e0b01c8eb59"))
+  (global_label "+3V3"
+    (shape passive)
+    (at 38.10 76.20 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "f2596b2e-bea8-4fb1-a2f2-c69f67ff91cd"))
+  (symbol
+    (lib_id "ir_head:SN74LVC1G17DBVR_C19829662")
+    (at 91.44 78.74 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "b5aeafcb-cf0a-4780-845d-ea343687e238")
+    (property "Reference" "IC1"
+      (at 91.44 73.66 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "74LVC1G17DBVR"
+      (at 91.44 83.82 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:SOT-23-5_L3.0-W1.5-P0.95-LS2.8-BL"
+      (at 91.44 78.74 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" "C19829662"
+      (at 91.44 78.74 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "fcc4b940-c29d-4854-a088-331ac42e39f2"))
+    (pin "2"
+      (uuid "f054ab22-8732-4936-b36b-29421745bb6e"))
+    (pin "3"
+      (uuid "d1462843-98ee-4c47-a519-f157602260c4"))
+    (pin "4"
+      (uuid "0fec2276-b756-49c8-85e1-093c8eb51411"))
+    (pin "5"
+      (uuid "ebf01640-a5c5-4076-a56b-8cb768e19a8e"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "IC1")
+          (unit 1)))))
+  (no_connect
+    (at 82.55 76.20)
+    (uuid "f26bae1d-76d0-48a8-8770-03939591144b"))
+  (global_label "IR_TX"
+    (shape passive)
+    (at 82.55 78.74 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "fc95fc36-f731-4883-ac27-7d032bdf9ffe"))
+  (global_label "GND"
+    (shape passive)
+    (at 82.55 81.28 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "20f309e9-9844-4f2f-8156-95cf0d9f8c1e"))
+  (global_label "TX_BUF"
+    (shape passive)
+    (at 100.33 81.28 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "9b28a0e8-15d0-41b4-9303-3662b1bf6821"))
+  (global_label "+3V3"
+    (shape passive)
+    (at 100.33 76.20 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "1bb8fe75-b4e8-4502-a10a-819b3e036ca9"))
+  (symbol
+    (lib_id "ir_head:CL10A105KB8NNNC")
+    (at 142.24 76.20 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "36bb9176-e8e4-4bb6-9ae9-cec44cbf5263")
+    (property "Reference" "C2"
+      (at 142.24 73.66 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "1uF"
+      (at 142.24 78.74 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:C0603"
+      (at 142.24 76.20 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" "C15849"
+      (at 142.24 76.20 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "2"
+      (uuid "d95d4870-3c20-4986-98ea-f58f1dc9d637"))
+    (pin "1"
+      (uuid "b06949e8-94d3-4d0d-8a8b-8acc7aa9f7cb"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "C2")
+          (unit 1)))))
+  (global_label "GND"
+    (shape passive)
+    (at 147.32 76.20 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "5ff79d6f-e1f7-4ff2-a23f-7f50cd51abae"))
+  (global_label "+3V3"
+    (shape passive)
+    (at 137.16 76.20 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "2c633aca-0f99-49fe-900a-bc3bd9c28c43"))
+  (symbol
+    (lib_id "ir_head:0603WAF1302T5E")
+    (at 187.96 76.20 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "5f710c0e-eb3f-465b-829c-19ff2f9f84e1")
+    (property "Reference" "R3"
+      (at 187.96 73.66 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "13k"
+      (at 187.96 78.74 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:R0603"
+      (at 187.96 76.20 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" "C22797"
+      (at 187.96 76.20 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "2"
+      (uuid "79cc0c99-9c16-4575-9e3b-fd308569885c"))
+    (pin "1"
+      (uuid "98f94ff6-9e1c-45cb-9f2e-c1696196f0a0"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "R3")
+          (unit 1)))))
+  (global_label "T2_B"
+    (shape passive)
+    (at 193.04 76.20 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "6bd34528-301d-4ad1-b944-347823164b69"))
+  (global_label "TX_BUF"
+    (shape passive)
+    (at 182.88 76.20 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "b495f8b1-78bd-4c6d-8c36-c03edebfab8f"))
+  (symbol
+    (lib_id "ir_head:BC807-40LT1G")
+    (at 231.14 81.28 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "45e3e769-cf68-4c9d-957c-8a694f45e3b3")
+    (property "Reference" "T2"
+      (at 231.14 73.66 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "BC807-40"
+      (at 231.14 88.90 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+      (at 231.14 81.28 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" "C82369"
+      (at 231.14 81.28 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "3"
+      (uuid "dc0e1894-040c-42d0-bca9-1d79c65ae8f6"))
+    (pin "2"
+      (uuid "1759ca66-61e9-4d45-8605-b786fdb6ed9f"))
+    (pin "1"
+      (uuid "b5406f4f-9edd-4351-a9cf-bc3fde3200eb"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "T2")
+          (unit 1)))))
+  (global_label "LED_A"
+    (shape passive)
+    (at 233.68 76.20 90)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "0afe417c-94fd-40f6-95b0-20fe2c0f4729"))
+  (global_label "+3V3"
+    (shape passive)
+    (at 233.68 86.36 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "2e1c67c6-01b6-493f-aa97-c4eebf745b6e"))
+  (global_label "T2_B"
+    (shape passive)
+    (at 228.60 81.28 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "f3b548a2-01e2-4ac6-9b47-e5009c51c46e"))
+  (symbol
+    (lib_id "ir_head:CL10A105KB8NNNC")
+    (at 274.32 76.20 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "8771d03d-d4db-4fbb-b738-e8a89499036e")
+    (property "Reference" "C1"
+      (at 274.32 73.66 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "1uF"
+      (at 274.32 78.74 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:C0603"
+      (at 274.32 76.20 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" "C15849"
+      (at 274.32 76.20 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "2"
+      (uuid "7b87b704-c582-44a1-b849-b7850a86ff9f"))
+    (pin "1"
+      (uuid "e8e73ae0-df28-4317-a9ce-105eff4cec71"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "C1")
+          (unit 1)))))
+  (global_label "GND"
+    (shape passive)
+    (at 279.40 76.20 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "f387ecea-9b5c-4873-86d7-f2a02a1abcc6"))
+  (global_label "+3V3"
+    (shape passive)
+    (at 269.24 76.20 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "3892fe8d-53c2-40cf-b52a-feb3c352e4b0"))
+  (symbol
+    (lib_id "ir_head:IR204C-A")
+    (at 320.04 76.20 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "3f3cf1a3-ca44-478e-a863-50e1bb08b47b")
+    (property "Reference" "D1"
+      (at 320.04 73.66 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "IR204C-A"
+      (at 320.04 78.74 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:OPTO-TH_BD4.0-P2.54_IR204C-A-L"
+      (at 320.04 76.20 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" "C2936547"
+      (at 320.04 76.20 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "2"
+      (uuid "2689f4ac-d32c-4fe9-85c5-3626a869c6c8"))
+    (pin "1"
+      (uuid "b9d31e68-7b3c-4832-b4d7-f746b09270b4"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "D1")
+          (unit 1)))))
+  (global_label "LED_A"
+    (shape passive)
+    (at 325.12 77.47 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "51522482-7a0e-41ae-8335-bb20efcc704f"))
+  (global_label "LED_K"
+    (shape passive)
+    (at 314.96 77.47 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "fc72f2e2-c18e-4925-b1d6-37f0fafa1471"))
+  (symbol
+    (lib_id "ir_head:0603WAF1800T5E")
+    (at 43.18 99.06 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "f7942725-c56f-4a72-8053-15a4896ac399")
+    (property "Reference" "R2"
+      (at 43.18 96.52 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "180R"
+      (at 43.18 101.60 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:R0603"
+      (at 43.18 99.06 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" "C22828"
+      (at 43.18 99.06 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "2"
+      (uuid "211286e1-9a81-473d-918c-6dd47f4517c6"))
+    (pin "1"
+      (uuid "f626fdd6-181d-4554-b577-361c0721977c"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "R2")
+          (unit 1)))))
+  (global_label "GND"
+    (shape passive)
+    (at 48.26 99.06 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "2fc02829-8152-4d55-a650-4dd98a2aa8ef"))
+  (global_label "LED_K"
+    (shape passive)
+    (at 38.10 99.06 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "5224b983-0cfd-43e5-b820-38204eac3d96"))
+  (text "ESP32-C6-MINI-1(U)-H4 (GPIO19 = RX, GPIO1 = TX, GPIO21 = LED)"
+    (exclude_from_sim no)
+    (at 20.32 114.30 0)
+    (effects
+      (font
+        (size 2.54 2.54)
+        (bold yes))
+      (justify left))
+    (uuid "9d4d9939-770c-4071-ba5b-c803f564444d"))
+  (symbol
+    (lib_id "ir_head:ESP32-C6-MINI-1-H4")
+    (at 50.80 160.02 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "b5ec0803-e84f-4505-9a0c-c6c1c61914b3")
+    (property "Reference" "U1"
+      (at 50.80 124.46 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "ESP32-C6-MINI-1-H4"
+      (at 50.80 195.58 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:WIFIM-SMD_61P-L16.6-W13.2-P0.80-ESP32-C6-MINI-1-N4"
+      (at 50.80 160.02 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" "C6553337"
+      (at 50.80 160.02 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "ae50d92b-e85d-4fa8-bdd7-fdbda6438866"))
+    (pin "2"
+      (uuid "cc9bb860-a786-4ee3-aec9-6b69227bdb54"))
+    (pin "3"
+      (uuid "9695dbfc-30bc-4470-a444-088fe2562724"))
+    (pin "4"
+      (uuid "734b2708-aeac-4dac-8e10-4243786bf229"))
+    (pin "5"
+      (uuid "ef019845-7fac-4301-9981-1fa1c57f4d56"))
+    (pin "6"
+      (uuid "54ec774b-08f0-4b16-b1d8-5d8019a323be"))
+    (pin "7"
+      (uuid "369d145a-e625-47b2-8739-4786afcb7fc8"))
+    (pin "8"
+      (uuid "519b9cb3-6bdb-4414-bfeb-b4fccce20fe4"))
+    (pin "9"
+      (uuid "9d37f392-162d-4cbf-b788-1205af9a674e"))
+    (pin "10"
+      (uuid "e29d682c-1948-4011-8053-de1d60db7bba"))
+    (pin "11"
+      (uuid "749cad9c-5f3a-4ae1-aabe-4bef52bdbbe3"))
+    (pin "12"
+      (uuid "2baabdbf-7d04-4b08-9c24-32b03b74b361"))
+    (pin "13"
+      (uuid "5ad637b9-2d73-412c-8b7e-7507f7ea048e"))
+    (pin "14"
+      (uuid "609cf992-b48c-4823-ad46-b6f6f70f4d1f"))
+    (pin "15"
+      (uuid "850ebc7e-0988-4fd6-95e5-8832ba8b98fa"))
+    (pin "16"
+      (uuid "53c6e32e-7928-4b99-bc1a-35caa709614e"))
+    (pin "17"
+      (uuid "b349839f-b749-43e3-86a5-c1e5dd60a4bf"))
+    (pin "18"
+      (uuid "f68340af-c159-4ce5-8b4d-fc3f0019c5e1"))
+    (pin "19"
+      (uuid "22158d47-ef16-43bd-92b6-41591846e6b4"))
+    (pin "20"
+      (uuid "7351fb74-7990-4e1d-ae22-cb68958d101d"))
+    (pin "21"
+      (uuid "d9f19ae2-6e37-4fd7-a399-e6f583a07c1a"))
+    (pin "22"
+      (uuid "476ec77c-872d-4ed6-924a-2c0090c8fecc"))
+    (pin "23"
+      (uuid "8c3d0a3c-ef46-4b66-beb5-7bdb4948757a"))
+    (pin "24"
+      (uuid "d1ca7347-49b9-4f65-8a05-6e936d0fc2aa"))
+    (pin "25"
+      (uuid "eb7adae2-b99b-4339-bb0e-fbff26e2bfde"))
+    (pin "26"
+      (uuid "49d19bbb-8158-4c67-a094-6175ed62f07f"))
+    (pin "27"
+      (uuid "31b6c7ff-d97e-45a0-9696-6a7fc435236a"))
+    (pin "28"
+      (uuid "bd9351fc-0075-41c8-881e-30ef328e0d0c"))
+    (pin "29"
+      (uuid "8bf04c21-6786-445a-8cb5-f486b44d2414"))
+    (pin "30"
+      (uuid "ef01f806-dfca-4391-ae5a-d345ae6af4c5"))
+    (pin "31"
+      (uuid "5d000732-64e2-4118-8924-18bf9222e57c"))
+    (pin "32"
+      (uuid "31fa0d4b-8dd0-410c-9f9b-63b3f76a5c75"))
+    (pin "33"
+      (uuid "a07ae83c-4c68-45f4-bc0c-3bdb483a6b8f"))
+    (pin "34"
+      (uuid "5ce4770e-3d82-47f7-ba5e-37a27fea38b0"))
+    (pin "35"
+      (uuid "f521b779-437b-4fd8-949d-5b4b47b0168b"))
+    (pin "36"
+      (uuid "7a0a6d41-c79b-4f61-9cfa-5927c193b8c4"))
+    (pin "37"
+      (uuid "da5ab297-eec8-466a-bdee-e17f17c30094"))
+    (pin "38"
+      (uuid "fa27d973-7d95-47ce-98a8-d1e726992ab9"))
+    (pin "39"
+      (uuid "452394bb-4ea3-4c59-b970-e62815d7d3cc"))
+    (pin "40"
+      (uuid "811ea959-8bfd-4046-8197-9109581140b3"))
+    (pin "41"
+      (uuid "e4a3a366-b4e8-44a4-a656-7d5b23ea6722"))
+    (pin "42"
+      (uuid "5227caf5-712e-4bfb-82f1-5e37bf2b63c0"))
+    (pin "43"
+      (uuid "0c967fd5-5832-4909-8894-65b615167289"))
+    (pin "44"
+      (uuid "4feebcd4-5fea-434d-8157-0cbde96ebc3d"))
+    (pin "45"
+      (uuid "a46bc713-fad0-4a00-bbd3-e566392ec732"))
+    (pin "46"
+      (uuid "c50c30f5-7d85-4db8-8f51-caec4f005a6c"))
+    (pin "47"
+      (uuid "95c0f8cc-65ea-42d3-9712-efa80c2142f1"))
+    (pin "48"
+      (uuid "b4a14dd7-b28a-425b-8738-d3ddc8e975dc"))
+    (pin "49"
+      (uuid "5a55273e-57aa-43c8-b226-b0a1b0ea833a"))
+    (pin "50"
+      (uuid "b12de5e2-e865-40f0-88ae-35fdd51aab02"))
+    (pin "51"
+      (uuid "58684b22-877a-481f-830a-ecf49000f1d7"))
+    (pin "52"
+      (uuid "80c184c2-1f27-4c5b-9a2f-d686d7dd1a7a"))
+    (pin "53"
+      (uuid "283c716a-6e16-4543-9abd-56d4100e6aa6"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "U1")
+          (unit 1)))))
+  (global_label "GND"
+    (shape passive)
+    (at 39.37 127.00 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "57f5f214-2451-4cf4-86e8-32145e9f7f47"))
+  (global_label "GND"
+    (shape passive)
+    (at 39.37 129.54 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "001962cb-cc12-47ae-80bb-8a02f7a3c062"))
+  (global_label "+3V3"
+    (shape passive)
+    (at 39.37 132.08 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "3b745b34-de0c-4020-a8ae-a08940c9633c"))
+  (no_connect
+    (at 39.37 134.62)
+    (uuid "a1771557-42d2-4369-8289-99bc470da2b8"))
+  (no_connect
+    (at 39.37 137.16)
+    (uuid "315f8318-f7d9-422d-9c0a-48b75a694c58"))
+  (no_connect
+    (at 39.37 139.70)
+    (uuid "c6c06ccc-555b-42a2-a751-07734fb06d68"))
+  (no_connect
+    (at 39.37 142.24)
+    (uuid "ebbc6851-96df-4c04-967d-8343e1f1594b"))
+  (global_label "EN"
+    (shape passive)
+    (at 39.37 144.78 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "89219355-dbb5-401c-8599-92869348b88e"))
+  (no_connect
+    (at 39.37 147.32)
+    (uuid "9c52c57a-eee9-4a51-813f-5df7a4ff3c66"))
+  (no_connect
+    (at 39.37 149.86)
+    (uuid "2b70dba8-73b7-417c-aad0-785f908e988c"))
+  (global_label "GND"
+    (shape passive)
+    (at 39.37 152.40 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "97c15937-2693-4d67-9da7-d5b7bdb22cc3"))
+  (no_connect
+    (at 39.37 154.94)
+    (uuid "17648e44-da38-431f-bef2-2cd25423bc39"))
+  (global_label "IR_TX"
+    (shape passive)
+    (at 39.37 157.48 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "29d7594d-40a8-4194-b040-fa955ee61e44"))
+  (global_label "GND"
+    (shape passive)
+    (at 39.37 160.02 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "7fea19a6-402c-479e-8820-73ba3ab248e1"))
+  (no_connect
+    (at 39.37 162.56)
+    (uuid "59255e90-cb0a-4878-a9d0-38fdddb60f59"))
+  (no_connect
+    (at 39.37 165.10)
+    (uuid "24bae520-680e-4e0c-b3da-877cacdbb17a"))
+  (global_label "USB_DN"
+    (shape passive)
+    (at 39.37 167.64 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "64d60602-db59-4e54-959c-4c46e64c24a0"))
+  (global_label "USB_DP"
+    (shape passive)
+    (at 39.37 170.18 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "67d5d608-ff7d-4136-ab95-9d892be58e5a"))
+  (no_connect
+    (at 39.37 172.72)
+    (uuid "4f6ed3fa-8ab3-4dc3-baa6-e34fd547f79f"))
+  (no_connect
+    (at 39.37 175.26)
+    (uuid "fc5c4898-b46e-4cdb-bdb8-45ae88d4bf92"))
+  (no_connect
+    (at 39.37 177.80)
+    (uuid "5dec09a2-fea5-4561-8ad0-55b3bab4d67c"))
+  (global_label "IO8"
+    (shape passive)
+    (at 39.37 180.34 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "721faa27-80ad-4707-b5b8-3fec606ec391"))
+  (global_label "BOOT_IO9"
+    (shape passive)
+    (at 39.37 182.88 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "26458ffe-3679-47cf-97f4-cfab121260ff"))
+  (no_connect
+    (at 39.37 185.42)
+    (uuid "31dee24a-6144-4c91-9364-0df078df2bc1"))
+  (global_label "IR_RX"
+    (shape passive)
+    (at 39.37 187.96 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "98ccfb1f-7e5c-417f-b8da-8336c05f9849"))
+  (no_connect
+    (at 39.37 190.50)
+    (uuid "6a8817b6-65c0-4f88-a167-c06d400e095f"))
+  (global_label "LED_STAT"
+    (shape passive)
+    (at 39.37 193.04 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "3d2d8957-25d7-4b49-aa74-b791ef9230bb"))
+  (no_connect
+    (at 62.23 191.77)
+    (uuid "689389bc-4ab2-449a-bab2-0a7b2c739f2c"))
+  (no_connect
+    (at 62.23 189.23)
+    (uuid "65e0ffd1-6e37-4c10-bc3a-ae6d616e8134"))
+  (no_connect
+    (at 62.23 186.69)
+    (uuid "462b1891-87fd-4e34-a814-7d03e501af9b"))
+  (no_connect
+    (at 62.23 184.15)
+    (uuid "1660119b-dfc6-49df-a080-b42945532f10"))
+  (no_connect
+    (at 62.23 181.61)
+    (uuid "07dd14d3-170d-4d14-af34-aec476be6cb7"))
+  (no_connect
+    (at 62.23 179.07)
+    (uuid "26f88468-2a65-41be-806a-4589260c2e73"))
+  (no_connect
+    (at 62.23 176.53)
+    (uuid "285e284f-c21b-4ac8-aa1f-c0ac9bdee03c"))
+  (no_connect
+    (at 62.23 173.99)
+    (uuid "980d16d6-5265-48c7-9d5b-3cecc47549ad"))
+  (global_label "GND"
+    (shape passive)
+    (at 62.23 171.45 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "a619aaa9-6d3a-48b2-9d68-8db9a510f729"))
+  (global_label "GND"
+    (shape passive)
+    (at 62.23 168.91 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "335d67de-5b78-4828-8f6a-95ce1a881bde"))
+  (global_label "GND"
+    (shape passive)
+    (at 62.23 166.37 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "af287bb9-13a8-4fef-a663-cea036aa56a5"))
+  (global_label "GND"
+    (shape passive)
+    (at 62.23 163.83 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "bca07b81-d208-4ec2-8981-6d3ac64574ec"))
+  (global_label "GND"
+    (shape passive)
+    (at 62.23 161.29 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "27df14e7-fa6b-495b-a884-62a86b2c9d2d"))
+  (global_label "GND"
+    (shape passive)
+    (at 62.23 158.75 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "2bf0a372-bcb1-4330-8472-15e309a890f3"))
+  (global_label "GND"
+    (shape passive)
+    (at 62.23 156.21 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "94e11fc9-f42e-48a0-afbb-6a51b189d500"))
+  (global_label "GND"
+    (shape passive)
+    (at 62.23 153.67 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "d12470f5-91d2-46c9-a891-a53cbe05da6a"))
+  (global_label "GND"
+    (shape passive)
+    (at 62.23 151.13 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "1305fc80-2dd1-4d61-9649-134405a50897"))
+  (global_label "GND"
+    (shape passive)
+    (at 62.23 148.59 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "ca59e282-2b61-43cd-8ee3-35faa85b3a3e"))
+  (global_label "GND"
+    (shape passive)
+    (at 62.23 146.05 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "2408d0b5-cd92-43d5-a1bc-005df2c4df7b"))
+  (global_label "GND"
+    (shape passive)
+    (at 62.23 143.51 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "e0398d7b-991f-4423-ad4d-e6a9e4e74c10"))
+  (global_label "GND"
+    (shape passive)
+    (at 62.23 140.97 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "31d11279-32f7-42ca-ba47-0f560a721eb4"))
+  (global_label "GND"
+    (shape passive)
+    (at 62.23 138.43 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "4b9a563b-9f11-4381-9247-444a47af6f35"))
+  (global_label "GND"
+    (shape passive)
+    (at 62.23 135.89 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "144ce5f4-77cd-4611-8d42-9db859290fda"))
+  (global_label "GND"
+    (shape passive)
+    (at 62.23 133.35 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "b6352b3a-35d4-4457-8b94-2bcf7d88da2e"))
+  (global_label "GND"
+    (shape passive)
+    (at 62.23 130.81 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "ce9c97aa-3066-442d-85cf-32c7a6738ecd"))
+  (global_label "GND"
+    (shape passive)
+    (at 62.23 128.27 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "77789ad8-2691-4901-8d39-22b6a9595f91"))
+  (symbol
+    (lib_id "ir_head:CL21A106KAYNNNE")
+    (at 101.60 127.00 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "16b59f89-2730-49fe-88e4-e979c43d9708")
+    (property "Reference" "C4"
+      (at 101.60 124.46 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10uF"
+      (at 101.60 129.54 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:C0805"
+      (at 101.60 127.00 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" "C15850"
+      (at 101.60 127.00 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "2"
+      (uuid "25f99f47-7408-4db4-839b-d764dc471191"))
+    (pin "1"
+      (uuid "1abcf29f-5550-4eae-b18a-15a1affb1654"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "C4")
+          (unit 1)))))
+  (global_label "GND"
+    (shape passive)
+    (at 106.68 127.00 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "49f6ff80-9838-49fd-9efc-cbe12cdd2ae2"))
+  (global_label "+3V3"
+    (shape passive)
+    (at 96.52 127.00 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "b27d5f51-3392-4635-9e8b-2f816f9c532a"))
+  (symbol
+    (lib_id "ir_head:CC0603KRX7R9BB104")
+    (at 147.32 127.00 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "332257aa-2d25-4f58-915c-e2144fd1abe2")
+    (property "Reference" "C5"
+      (at 147.32 124.46 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "100nF"
+      (at 147.32 129.54 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:C0603"
+      (at 147.32 127.00 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" "C14663"
+      (at 147.32 127.00 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "52b1c42c-52d4-4dd7-9603-65271e71ecb7"))
+    (pin "2"
+      (uuid "6f266da8-3129-4302-9c7a-a8267baed591"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "C5")
+          (unit 1)))))
+  (global_label "+3V3"
+    (shape passive)
+    (at 142.24 127.00 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "68d4e3a1-6402-4ec3-9561-bedf16cab6c9"))
+  (global_label "GND"
+    (shape passive)
+    (at 152.40 127.00 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "d9f85b63-9d36-470f-94c4-decd743a1e65"))
+  (symbol
+    (lib_id "ir_head:0603WAF1002T5E")
+    (at 193.04 127.00 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "f86dbaa7-c2b9-4286-83e9-919fe449ae8e")
+    (property "Reference" "R6"
+      (at 193.04 124.46 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 193.04 129.54 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:R0603"
+      (at 193.04 127.00 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" "C25804"
+      (at 193.04 127.00 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "2"
+      (uuid "65b8806b-ad7f-46fd-aaab-5acb3ca34fbb"))
+    (pin "1"
+      (uuid "b07710d0-554f-4a7f-b2e9-534e83f17412"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "R6")
+          (unit 1)))))
+  (global_label "EN"
+    (shape passive)
+    (at 198.12 127.00 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "a1345d3d-d570-43f2-83a3-5dc14d377b3b"))
+  (global_label "+3V3"
+    (shape passive)
+    (at 187.96 127.00 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "0cbb738b-5177-4e8f-8d0d-235b3977442a"))
+  (symbol
+    (lib_id "ir_head:CL10A105KB8NNNC")
+    (at 238.76 127.00 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "f5c4a081-f4d9-4243-adca-6ce40af2e3ff")
+    (property "Reference" "C6"
+      (at 238.76 124.46 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "1uF"
+      (at 238.76 129.54 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:C0603"
+      (at 238.76 127.00 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" "C15849"
+      (at 238.76 127.00 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "2"
+      (uuid "59734cd1-c333-4ef9-af0d-e875088f746e"))
+    (pin "1"
+      (uuid "c53007bf-98f4-4b26-b757-4999585fb267"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "C6")
+          (unit 1)))))
+  (global_label "GND"
+    (shape passive)
+    (at 243.84 127.00 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "0006de03-4063-4bae-b4d1-07593ffa6eab"))
+  (global_label "EN"
+    (shape passive)
+    (at 233.68 127.00 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "a4efc45c-0f10-4996-afe2-8a78c8c8dfc0"))
+  (symbol
+    (lib_id "ir_head:TS-1088-AR02016")
+    (at 287.02 127.00 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "99bbb775-57f3-4b1c-aca4-f1a3c9778e87")
+    (property "Reference" "SW1"
+      (at 287.02 124.46 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "RESET"
+      (at 287.02 129.54 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:SW-SMD_L3.9-W3.0-P4.45"
+      (at 287.02 127.00 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" "C720477"
+      (at 287.02 127.00 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "2"
+      (uuid "a81820d7-8368-496d-b5c3-f30dd75da8ae"))
+    (pin "1"
+      (uuid "4678fa07-a648-429d-9248-3ef90ef1bb50"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "SW1")
+          (unit 1)))))
+  (global_label "GND"
+    (shape passive)
+    (at 294.64 128.27 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "ac0cd593-097e-4147-9939-bd16a13d1bee"))
+  (global_label "EN"
+    (shape passive)
+    (at 279.40 128.27 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "872e9578-ab41-4216-aea5-8e20036a88d9"))
+  (symbol
+    (lib_id "ir_head:0603WAF1002T5E")
+    (at 335.28 127.00 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "aa4f4d44-1bea-4309-bf03-765fbe64004d")
+    (property "Reference" "R7"
+      (at 335.28 124.46 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 335.28 129.54 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:R0603"
+      (at 335.28 127.00 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" "C25804"
+      (at 335.28 127.00 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "2"
+      (uuid "e3e4111d-50df-478b-a091-2d6ded9b5f1a"))
+    (pin "1"
+      (uuid "98d4159f-fc13-4fbe-8ea7-cb2e3388d028"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "R7")
+          (unit 1)))))
+  (global_label "BOOT_IO9"
+    (shape passive)
+    (at 340.36 127.00 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "251840cc-dee8-4f0c-a76e-0f49b7c45660"))
+  (global_label "+3V3"
+    (shape passive)
+    (at 330.20 127.00 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "6ecbfb59-ce27-4c03-9da6-f9ed206d3090"))
+  (symbol
+    (lib_id "ir_head:TS-1088-AR02016")
+    (at 45.72 205.74 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "2fa3ea48-66e9-4f1c-b1b8-ae95a84dab3b")
+    (property "Reference" "SW2"
+      (at 45.72 203.20 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "BOOT"
+      (at 45.72 208.28 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:SW-SMD_L3.9-W3.0-P4.45"
+      (at 45.72 205.74 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" "C720477"
+      (at 45.72 205.74 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "2"
+      (uuid "79758396-8558-4650-8d27-c51dc8d36851"))
+    (pin "1"
+      (uuid "498dbbeb-8d54-4b89-bd7d-4f912c66b050"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "SW2")
+          (unit 1)))))
+  (global_label "GND"
+    (shape passive)
+    (at 53.34 207.01 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "d84c35f7-2cfc-4b95-8333-f5641bc133a0"))
+  (global_label "BOOT_IO9"
+    (shape passive)
+    (at 38.10 207.01 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "8bf45587-f9bf-4204-9117-d4125a107c48"))
+  (symbol
+    (lib_id "ir_head:0603WAF1002T5E")
+    (at 93.98 205.74 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "038db309-b41e-41c6-8e85-ef1d78968832")
+    (property "Reference" "R8"
+      (at 93.98 203.20 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10k"
+      (at 93.98 208.28 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:R0603"
+      (at 93.98 205.74 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" "C25804"
+      (at 93.98 205.74 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "2"
+      (uuid "5429999e-21ff-4282-9114-7d484dab8f70"))
+    (pin "1"
+      (uuid "917aad99-e20a-45b9-b57d-18883bca393b"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "R8")
+          (unit 1)))))
+  (global_label "IO8"
+    (shape passive)
+    (at 99.06 205.74 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "f32b1c72-a97d-4355-a185-bcba9ad77886"))
+  (global_label "+3V3"
+    (shape passive)
+    (at 88.90 205.74 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "b1caa7c4-9093-4dcd-83c4-dbf9cffbb2ed"))
+  (symbol
+    (lib_id "ir_head:0603WAF1001T5E")
+    (at 139.70 205.74 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "0e0961a7-a3c3-476b-b0d0-4fc6cc86a705")
+    (property "Reference" "R9"
+      (at 139.70 203.20 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "1k"
+      (at 139.70 208.28 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:R0603"
+      (at 139.70 205.74 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" "C21190"
+      (at 139.70 205.74 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "2"
+      (uuid "3001614e-fb26-4c8d-91a4-cc3feb8533f8"))
+    (pin "1"
+      (uuid "1771dd8f-1f26-48e1-9ab8-4c4abc24734a"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "R9")
+          (unit 1)))))
+  (global_label "LED_STAT_A"
+    (shape passive)
+    (at 144.78 205.74 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "eb2c9048-4785-4919-bf15-b731f496f0ea"))
+  (global_label "LED_STAT"
+    (shape passive)
+    (at 134.62 205.74 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "2bb34147-956b-4a1a-a320-1285243ad4ea"))
+  (symbol
+    (lib_id "ir_head:17-21SUYC_TR8")
+    (at 185.42 205.74 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "762b8bd7-8ae3-4c9e-82f4-e9346a8e1abb")
+    (property "Reference" "LED1"
+      (at 185.42 203.20 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "yellow"
+      (at 185.42 208.28 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:LED0805-R-RD"
+      (at 185.42 205.74 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" "C2296"
+      (at 185.42 205.74 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "2"
+      (uuid "9af17eb4-e959-40e2-927a-5e3bde6bf30e"))
+    (pin "1"
+      (uuid "374ada13-4c3b-4425-8722-1da3f9c0a5e4"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "LED1")
+          (unit 1)))))
+  (global_label "GND"
+    (shape passive)
+    (at 180.34 207.01 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "11673056-e61e-4ba3-8aeb-d89eb3fe518d"))
+  (global_label "LED_STAT_A"
+    (shape passive)
+    (at 190.50 207.01 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "f7ea27b1-4411-4ce3-9579-f8c8118ed981"))
+  (text "USB-C 5 V, protection and 3.3 V regulator"
+    (exclude_from_sim no)
+    (at 20.32 220.98 0)
+    (effects
+      (font
+        (size 2.54 2.54)
+        (bold yes))
+      (justify left))
+    (uuid "00d86dc0-945d-4b36-b8b5-908babe98113"))
+  (symbol
+    (lib_id "ir_head:TYPE-C-31-M-12")
+    (at 45.72 248.92 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "0e299a36-e695-4f26-83d0-fa0757a1ca54")
+    (property "Reference" "J1"
+      (at 45.72 232.41 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "USB-C"
+      (at 45.72 265.43 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:USB-C_SMD-TYPE-C-31-M-12_1"
+      (at 45.72 248.92 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" "C165948"
+      (at 45.72 248.92 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "A1B12"
+      (uuid "984d552e-f247-4a15-88a2-c5c3d6de9781"))
+    (pin "A4B9"
+      (uuid "6eebfcca-bee8-4221-9aa9-f593fff8aadb"))
+    (pin "B8"
+      (uuid "8c7d48a1-b737-417f-a388-7136405d2198"))
+    (pin "A5"
+      (uuid "d2b26f86-1539-49c2-a1ab-f363ccabbfb0"))
+    (pin "B7"
+      (uuid "ef941bb0-57ca-4288-806e-7a347e3e83da"))
+    (pin "A6"
+      (uuid "2369cfb4-2b5e-4907-9844-3a9ae93a01af"))
+    (pin "A7"
+      (uuid "cacf02b3-a4f3-406f-99ba-1afe7d81c783"))
+    (pin "B6"
+      (uuid "e4e8a1d9-e6a4-49fa-b7cf-12f0ee616e25"))
+    (pin "A8"
+      (uuid "b6706fba-2dae-459e-bed3-811d7e67c4c5"))
+    (pin "B5"
+      (uuid "8f6aafef-a79d-436a-8c52-acbda93b0b55"))
+    (pin "B4A9"
+      (uuid "31a387bc-bfe9-47bc-9e6b-22d8b201d504"))
+    (pin "B1A12"
+      (uuid "c8ff4c27-3974-4957-9902-a2dab1d5d4b1"))
+    (pin "4"
+      (uuid "326540e1-a2bb-42f5-8be0-5da434dbd30e"))
+    (pin "3"
+      (uuid "609afe13-b2f5-490c-8313-362553695ede"))
+    (pin "2"
+      (uuid "c29ef205-a483-4bd7-928b-d5e843ceb784"))
+    (pin "1"
+      (uuid "305c1782-d20f-47d7-8a6d-fdf95c81e75f"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "J1")
+          (unit 1)))))
+  (global_label "GND"
+    (shape passive)
+    (at 39.37 234.95 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "18f48b01-a7f1-4676-9349-87d4ed559b15"))
+  (global_label "VBUS_USB"
+    (shape passive)
+    (at 39.37 237.49 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "d31fc9f8-3d96-4654-a13e-699b074c39aa"))
+  (no_connect
+    (at 39.37 240.03)
+    (uuid "ec5ba038-0fb0-4942-b1c0-7994eabcba13"))
+  (global_label "CC1"
+    (shape passive)
+    (at 39.37 242.57 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "2ea72308-a68a-40f8-9cb8-d971227000b5"))
+  (global_label "USB_DN"
+    (shape passive)
+    (at 39.37 245.11 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "c32e2c29-5d9b-4646-ad7d-872dca4849c7"))
+  (global_label "USB_DP"
+    (shape passive)
+    (at 39.37 247.65 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "7fffb096-1b65-453b-98f4-dd1a891e141d"))
+  (global_label "USB_DN"
+    (shape passive)
+    (at 39.37 250.19 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "6a1064a0-5cd1-47be-8a9e-9addb8f583fc"))
+  (global_label "USB_DP"
+    (shape passive)
+    (at 39.37 252.73 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "a7738005-6c80-43bc-8e0c-8867a7d7e3c3"))
+  (no_connect
+    (at 39.37 255.27)
+    (uuid "4acd9d6f-ed6b-4c86-9b7d-4ac65527cf94"))
+  (global_label "CC2"
+    (shape passive)
+    (at 39.37 257.81 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "968dbbc2-7395-438d-a30a-326f1c0769b1"))
+  (global_label "VBUS_USB"
+    (shape passive)
+    (at 39.37 260.35 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "a35f2648-aa0c-4287-95e8-0ea2361f5ba1"))
+  (global_label "GND"
+    (shape passive)
+    (at 39.37 262.89 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "8884788c-2aea-4708-adba-ef4b00d3d0b1"))
+  (global_label "GND"
+    (shape passive)
+    (at 57.15 255.27 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "25a9cbd6-ddff-45fa-bfb5-0bc0a39b445e"))
+  (global_label "GND"
+    (shape passive)
+    (at 57.15 257.81 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "5dbdcb7b-c13a-4019-81ff-120e232d12a0"))
+  (global_label "GND"
+    (shape passive)
+    (at 57.15 260.35 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "44395dd5-d451-44f5-a134-60f6116a7dc4"))
+  (global_label "GND"
+    (shape passive)
+    (at 57.15 262.89 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "8f0d47f6-5ff9-479b-895e-4588829c2b32"))
+  (symbol
+    (lib_id "ir_head:0603WAF5101T5E")
+    (at 96.52 233.68 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "65f90cf6-110f-4cd4-868e-15d4c54cc387")
+    (property "Reference" "R10"
+      (at 96.52 231.14 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "5.1k"
+      (at 96.52 236.22 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:R0603"
+      (at 96.52 233.68 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" "C23186"
+      (at 96.52 233.68 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "2"
+      (uuid "88281c03-e691-472d-b51c-e7e56113e6a9"))
+    (pin "1"
+      (uuid "72cbe72b-70d2-4eb0-a357-229d754bc933"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "R10")
+          (unit 1)))))
+  (global_label "GND"
+    (shape passive)
+    (at 101.60 233.68 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "02d793a5-1c24-463c-84a1-9bd31301f546"))
+  (global_label "CC1"
+    (shape passive)
+    (at 91.44 233.68 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "fb788062-8fe9-4666-ab5c-82be0e82fc4e"))
+  (symbol
+    (lib_id "ir_head:0603WAF5101T5E")
+    (at 142.24 233.68 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "02c6cf9d-780d-4f9a-8fad-d671eea86f8e")
+    (property "Reference" "R11"
+      (at 142.24 231.14 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "5.1k"
+      (at 142.24 236.22 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:R0603"
+      (at 142.24 233.68 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" "C23186"
+      (at 142.24 233.68 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "2"
+      (uuid "dfd4b113-3487-47ad-b2b9-630abedfea07"))
+    (pin "1"
+      (uuid "9fe26718-0017-49f7-8f3b-64e9e7e40d22"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "R11")
+          (unit 1)))))
+  (global_label "GND"
+    (shape passive)
+    (at 147.32 233.68 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "5a87e26d-8567-4fdd-a063-e87df706d670"))
+  (global_label "CC2"
+    (shape passive)
+    (at 137.16 233.68 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "af8a20c7-b24d-453e-805b-21c08f92dd7e"))
+  (symbol
+    (lib_id "ir_head:nSMD050")
+    (at 190.50 233.68 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "e9a4c864-6fb0-4abb-a3d4-8849f3b9d4ba")
+    (property "Reference" "F1"
+      (at 190.50 231.14 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "500mA PTC"
+      (at 190.50 236.22 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:F1206"
+      (at 190.50 233.68 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" "C69688"
+      (at 190.50 233.68 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "c49ae2f2-66b2-4737-a5de-733dbb170fbc"))
+    (pin "2"
+      (uuid "696e4abd-055a-4c0e-8b84-99c266303aba"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "F1")
+          (unit 1)))))
+  (global_label "VBUS_USB"
+    (shape passive)
+    (at 181.61 234.95 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "692cf3ba-1d58-405b-8d83-52122b992921"))
+  (global_label "+5V"
+    (shape passive)
+    (at 199.39 234.95 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "ea221fae-2e2e-42d7-8dbf-b3d2455b4cbf"))
+  (symbol
+    (lib_id "ir_head:USBLC6-2SC6_C2687116")
+    (at 248.92 236.22 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "4adb318b-14e5-4d43-b540-d636d1a1ee45")
+    (property "Reference" "U2"
+      (at 248.92 231.14 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "USBLC6-2SC6"
+      (at 248.92 241.30 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL"
+      (at 248.92 236.22 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" "C2687116"
+      (at 248.92 236.22 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "7bf96a33-a65e-4486-824f-9a2583bf2889"))
+    (pin "2"
+      (uuid "466295f4-cb0c-4de5-bcea-f2bf2bf1aa82"))
+    (pin "3"
+      (uuid "0562968a-f743-421e-9538-e5a2ad65cf01"))
+    (pin "4"
+      (uuid "a4552294-7e79-479d-a5b7-c1f44e04aa49"))
+    (pin "5"
+      (uuid "f4df2cc0-25df-48ed-aad7-e20db84737a3"))
+    (pin "6"
+      (uuid "d1d748aa-ebf9-44d8-9198-85127b877067"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "U2")
+          (unit 1)))))
+  (global_label "USB_DN"
+    (shape passive)
+    (at 237.49 233.68 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "88d7847e-37f9-45ad-8ee3-3e9c59f6577b"))
+  (global_label "GND"
+    (shape passive)
+    (at 237.49 236.22 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "4e1305ec-ee58-40d2-8c6b-3595be24e4c1"))
+  (global_label "USB_DP"
+    (shape passive)
+    (at 237.49 238.76 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "49623785-5677-4398-91e6-e558d57b1899"))
+  (global_label "USB_DP"
+    (shape passive)
+    (at 260.35 238.76 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "e40ee99d-fef1-48c9-9e87-1a8e8d89881d"))
+  (global_label "+5V"
+    (shape passive)
+    (at 260.35 236.22 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "67bdc253-d1a2-4185-9821-4ecb03edc33d"))
+  (global_label "USB_DN"
+    (shape passive)
+    (at 260.35 233.68 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "b6448de9-687b-4d9a-a72f-9c1e3bf629d3"))
+  (symbol
+    (lib_id "ir_head:CL21A106KAYNNNE")
+    (at 299.72 233.68 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "a42d0946-1f91-4b98-9fbf-ce6edef3c272")
+    (property "Reference" "C7"
+      (at 299.72 231.14 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "10uF"
+      (at 299.72 236.22 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:C0805"
+      (at 299.72 233.68 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" "C15850"
+      (at 299.72 233.68 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "2"
+      (uuid "2592c765-2f4b-425e-b578-a0e8ebea4be1"))
+    (pin "1"
+      (uuid "1632931e-2a41-4a63-bb15-3e2c438fa2d5"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "C7")
+          (unit 1)))))
+  (global_label "GND"
+    (shape passive)
+    (at 304.80 233.68 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "2d3f026f-387e-44d2-a537-cb0c025f5e5b"))
+  (global_label "+5V"
+    (shape passive)
+    (at 294.64 233.68 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "d25dcf06-38d5-4ee3-9433-2f77b03e644c"))
+  (symbol
+    (lib_id "ir_head:AP2112K-3.3TRG1")
+    (at 50.80 276.86 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "d7233e61-1d26-432d-beb9-4b48e122b00d")
+    (property "Reference" "U3"
+      (at 50.80 271.78 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "AP2112K-3.3"
+      (at 50.80 281.94 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:SOT-25-5_L2.9-W1.6-P0.95-LS2.8-BL"
+      (at 50.80 276.86 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" "C51118"
+      (at 50.80 276.86 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "ee79ddc8-d3f0-4700-b57e-fe2fabbfd2a0"))
+    (pin "2"
+      (uuid "0c850ae5-d95c-4394-824b-766c06c0678e"))
+    (pin "3"
+      (uuid "de3abe35-89e6-4510-944f-123f723b90ff"))
+    (pin "4"
+      (uuid "2fc30dfc-a9d2-4987-baa5-1d1f119ba448"))
+    (pin "5"
+      (uuid "8df411c6-2574-458d-8037-3f46802aaeec"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "U3")
+          (unit 1)))))
+  (global_label "+5V"
+    (shape passive)
+    (at 38.10 274.32 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "b008c082-ada2-471e-9d25-b43f743b0805"))
+  (global_label "GND"
+    (shape passive)
+    (at 38.10 276.86 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "5f095f19-3f20-4539-a4e5-b795ffde6ac9"))
+  (global_label "+5V"
+    (shape passive)
+    (at 38.10 279.40 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "899053c6-5bd4-4f53-94c4-4d80406950e8"))
+  (no_connect
+    (at 63.50 279.40)
+    (uuid "043b4631-d7c9-4f80-a3ac-8186b55de79b"))
+  (global_label "+3V3"
+    (shape passive)
+    (at 63.50 274.32 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "d184598c-860c-408b-b9ec-661e0a70a006"))
+  (symbol
+    (lib_id "ir_head:CL21A226MAQNNNE")
+    (at 104.14 274.32 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "9889a830-d7f6-41b3-9402-040edd2521b5")
+    (property "Reference" "C8"
+      (at 104.14 271.78 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "22uF"
+      (at 104.14 276.86 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:C0805"
+      (at 104.14 274.32 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" "C45783"
+      (at 104.14 274.32 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "2f869981-c85c-4d67-a452-f12eb965779c"))
+    (pin "2"
+      (uuid "4aabd37a-3e33-4e52-84f9-7de60e46e587"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "C8")
+          (unit 1)))))
+  (global_label "+3V3"
+    (shape passive)
+    (at 99.06 274.32 180)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "9e4257df-aea3-4729-8d08-f74d1745b3de"))
+  (global_label "GND"
+    (shape passive)
+    (at 109.22 274.32 0)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "406e245f-ccd1-409f-828b-44ced994d6fb"))
+  (text "Test pads (bottom side)"
+    (exclude_from_sim no)
+    (at 20.32 294.64 0)
+    (effects
+      (font
+        (size 2.54 2.54)
+        (bold yes))
+      (justify left))
+    (uuid "0166b62c-c068-4b05-9f72-a2c486402645"))
+  (symbol
+    (lib_id "ir_head:TestPoint")
+    (at 38.10 304.80 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "d9b79b7e-df1a-4268-b0c9-cfcfd5099c3a")
+    (property "Reference" "TP1"
+      (at 38.10 302.26 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "IR_RX"
+      (at 38.10 307.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:TestPoint_Pad_D1.5mm"
+      (at 38.10 304.80 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" ""
+      (at 38.10 304.80 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "9881cc7c-8cda-47b5-ab43-610267b1bd59"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "TP1")
+          (unit 1)))))
+  (global_label "IR_RX"
+    (shape passive)
+    (at 38.10 306.07 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "79e0bd7b-e233-4d62-8491-d8de8d160e86"))
+  (symbol
+    (lib_id "ir_head:TestPoint")
+    (at 73.66 304.80 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "7f4d875d-5618-4735-b7d3-8463d9e6c58c")
+    (property "Reference" "TP2"
+      (at 73.66 302.26 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "IR_TX"
+      (at 73.66 307.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:TestPoint_Pad_D1.5mm"
+      (at 73.66 304.80 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" ""
+      (at 73.66 304.80 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "02c17b86-eeaf-4ce7-b120-5ec01a0ec57a"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "TP2")
+          (unit 1)))))
+  (global_label "IR_TX"
+    (shape passive)
+    (at 73.66 306.07 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "d51521e9-cb08-452e-9938-152c138451db"))
+  (symbol
+    (lib_id "ir_head:TestPoint")
+    (at 109.22 304.80 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "927a0990-cc20-444e-a00a-30ff2fbe97c3")
+    (property "Reference" "TP3"
+      (at 109.22 302.26 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "+3V3"
+      (at 109.22 307.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:TestPoint_Pad_D1.5mm"
+      (at 109.22 304.80 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" ""
+      (at 109.22 304.80 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "37938390-2f72-4024-b936-f7fe894f3817"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "TP3")
+          (unit 1)))))
+  (global_label "+3V3"
+    (shape passive)
+    (at 109.22 306.07 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "26d49b4d-616c-458a-b0af-d74a8d80e06e"))
+  (symbol
+    (lib_id "ir_head:TestPoint")
+    (at 144.78 304.80 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "db2e6aa7-cc0e-4c93-91e5-2243b96e0088")
+    (property "Reference" "TP4"
+      (at 144.78 302.26 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Value" "GND"
+      (at 144.78 307.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" "ir_head:TestPoint_Pad_D1.5mm"
+      (at 144.78 304.80 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC Part" ""
+      (at 144.78 304.80 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid "a6514588-2143-47ff-8c9d-697384dd0bbe"))
+    (instances
+      (project "ir-head"
+        (path "/7d2a4c1e-5b3f-4e8a-9c21-3f6b8d0e1a33"
+          (reference "TP4")
+          (unit 1)))))
+  (global_label "GND"
+    (shape passive)
+    (at 144.78 306.07 270)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "be5cc375-0e4f-4fba-ad1d-b680eb96e935"))
+  (sheet_instances
+    (path "/"
+      (page "1")))
+  (embedded_fonts no))
