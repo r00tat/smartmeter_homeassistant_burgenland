@@ -58,6 +58,15 @@ def test_schema_accepts_single_letter_parity() -> None:
     assert not errors, f"single-letter parity should be valid: {errors}"
 
 
+def test_schema_accepts_a_network_port_url() -> None:
+    cfg = {
+        "mqtt": {"host": "h"},
+        "dlms": {"key": "00" * 16, "port": "socket://192.168.1.50:6638"},
+    }
+    errors = list(Draft202012Validator(_schema()).iter_errors(cfg))
+    assert not errors, f"socket:// port should be valid: {errors}"
+
+
 def test_meter_types_are_consistent_across_config_files() -> None:
     known = set(known_meter_types())
     assert set(VALID_METER_TYPES) == known

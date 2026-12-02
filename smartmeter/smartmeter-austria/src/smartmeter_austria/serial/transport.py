@@ -10,6 +10,12 @@ error right away instead of after the next read timeout.
 
 With debug logging on, every chunk the port delivers is logged with its
 time since the port was opened (see ``rawlog``), for every meter type.
+
+The port may also be a pyserial URL: ``socket://host:6638`` reads a reading
+head attached to a UART-to-TCP bridge in the network (e.g. an ESP32 running
+ESPHome's ``stream_server``). The bridge only forwards bytes; framing,
+decryption and decoding stay here. The serial line settings then apply to
+the bridge's UART, not to this end, and are ignored by pyserial.
 """
 
 from __future__ import annotations
@@ -33,6 +39,14 @@ raw_log = logging.getLogger(rawlog.LOGGER_NAME)
 READ_CHUNK = 4096
 # How long closing the port may take before we give up waiting.
 CLOSE_TIMEOUT_SECONDS = 5.0
+# pyserial URL schemes that reach the reading head over the network.
+NETWORK_SCHEMES = frozenset({"socket", "rfc2217"})
+
+
+def is_network_port(port: str) -> bool:
+    """Return True for a network port URL such as ``socket://192.168.1.50:6638``."""
+    scheme, sep, _ = str(port).partition("://")
+    return bool(sep) and scheme.lower() in NETWORK_SCHEMES
 
 
 @dataclass(frozen=True)

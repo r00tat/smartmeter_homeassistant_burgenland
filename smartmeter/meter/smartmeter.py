@@ -21,7 +21,8 @@ _SECRET_KEYS = ("key", "password")
 # Seconds to wait before a failed reader is started again.
 RETRY_SECONDS = 10.0
 # Reopen the port when no telegram arrived for this long: a hung USB
-# adapter can keep the port open without delivering data.
+# adapter can keep the port open without delivering data. Network ports
+# (socket://) reopen sooner, see MeterProfile.restart_after_seconds.
 RESTART_AFTER_SECONDS = 300.0
 
 
@@ -76,7 +77,9 @@ class SmartMqttMeter:
             every=self.publish_interval,
             retry_seconds=RETRY_SECONDS,
             stale_after=profile.stale_after_seconds,
-            restart_after=RESTART_AFTER_SECONDS,
+            restart_after=profile.restart_after_seconds(
+                profile.serial_settings(self.config).port, RESTART_AFTER_SECONDS
+            ),
         )
         log.info("setup complete")
 
