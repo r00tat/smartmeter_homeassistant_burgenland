@@ -1,0 +1,79 @@
+# Landis+Gyr E450 (Netz Burgenland) via optical IR head on an ESP32.
+# Needs dlms_parser with IDX(n)/CNT(n) (esphome-libs/dlms_parser#29).
+# Compiled with ESPHome 2026.11.0; not yet run on a real meter.
+substitutions:
+  # Local checkout of esphome-libs/dlms_parser with PR #29
+  dlms_parser_path: /path/to/dlms_parser
+
+esphome:
+  name: smartmeter-e450
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+    components:
+      # Override the dlms_parser version pinned by dlms_meter (2.2.2) until a release with IDX/CNT exists
+      - name: esphome/dlms_parser
+        path: ${dlms_parser_path}
+
+logger:
+  level: DEBUG
+
+api:
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+uart:
+  id: meter_uart
+  rx_pin: GPIO16
+  baud_rate: 9600
+  data_bits: 8
+  parity: NONE
+  stop_bits: 1
+
+dlms_meter:
+  uart_id: meter_uart
+  receive_timeout: 200ms
+  decryption_key: !secret meter_key
+  # The E450 sends 14 values without OBIS codes; map them by position.
+  custom_patterns:
+    - { name: "U L1",  pattern: "CNT(14), IDX(0), TV",    default_obis: "1.0.32.7.0.255" }
+    - { name: "U L2",  pattern: "CNT(14), IDX(1), TV",    default_obis: "1.0.52.7.0.255" }
+    - { name: "U L3",  pattern: "CNT(14), IDX(2), TV",    default_obis: "1.0.72.7.0.255" }
+    - { name: "I L1",  pattern: "CNT(14), IDX(3), TV",    default_obis: "1.0.31.7.0.255" }
+    - { name: "I L2",  pattern: "CNT(14), IDX(4), TV",    default_obis: "1.0.51.7.0.255" }
+    - { name: "I L3",  pattern: "CNT(14), IDX(5), TV",    default_obis: "1.0.71.7.0.255" }
+    - { name: "P+",    pattern: "CNT(14), IDX(6), TV",    default_obis: "1.0.1.7.0.255" }
+    - { name: "P-",    pattern: "CNT(14), IDX(7), TV",    default_obis: "1.0.2.7.0.255" }
+    - { name: "A+",    pattern: "CNT(14), IDX(8), TV",    default_obis: "1.0.1.8.0.255" }
+    - { name: "A-",    pattern: "CNT(14), IDX(9), TV",    default_obis: "1.0.2.8.0.255" }
+    - { name: "Ang L1", pattern: "CNT(14), IDX(10), TV",  default_obis: "1.0.81.7.4.255" }
+    - { name: "Ang L2", pattern: "CNT(14), IDX(11), TV",  default_obis: "1.0.81.7.15.255" }
+    - { name: "Ang L3", pattern: "CNT(14), IDX(12), TV",  default_obis: "1.0.81.7.26.255" }
+    - { name: "ID",    pattern: "CNT(14), IDX(13), TSTR", default_obis: "0.0.96.1.0.255" }
+
+sensor:
+  - { platform: dlms_meter, obis_code: "1.0.32.7.0.255", name: "Voltage L1", unit_of_measurement: V, device_class: voltage, state_class: measurement, accuracy_decimals: 0 }
+  - { platform: dlms_meter, obis_code: "1.0.52.7.0.255", name: "Voltage L2", unit_of_measurement: V, device_class: voltage, state_class: measurement, accuracy_decimals: 0 }
+  - { platform: dlms_meter, obis_code: "1.0.72.7.0.255", name: "Voltage L3", unit_of_measurement: V, device_class: voltage, state_class: measurement, accuracy_decimals: 0 }
+  # Current is sent in 10 mA
+  - { platform: dlms_meter, obis_code: "1.0.31.7.0.255", name: "Current L1", unit_of_measurement: A, device_class: current, state_class: measurement, accuracy_decimals: 2, filters: [multiply: 0.01] }
+  - { platform: dlms_meter, obis_code: "1.0.51.7.0.255", name: "Current L2", unit_of_measurement: A, device_class: current, state_class: measurement, accuracy_decimals: 2, filters: [multiply: 0.01] }
+  - { platform: dlms_meter, obis_code: "1.0.71.7.0.255", name: "Current L3", unit_of_measurement: A, device_class: current, state_class: measurement, accuracy_decimals: 2, filters: [multiply: 0.01] }
+  - { platform: dlms_meter, obis_code: "1.0.1.7.0.255", name: "Power import", unit_of_measurement: W, device_class: power, state_class: measurement, accuracy_decimals: 0 }
+  - { platform: dlms_meter, obis_code: "1.0.2.7.0.255", name: "Power export", unit_of_measurement: W, device_class: power, state_class: measurement, accuracy_decimals: 0 }
+  - { platform: dlms_meter, obis_code: "1.0.1.8.0.255", name: "Energy import", unit_of_measurement: Wh, device_class: energy, state_class: total_increasing, accuracy_decimals: 0 }
+  - { platform: dlms_meter, obis_code: "1.0.2.8.0.255", name: "Energy export", unit_of_measurement: Wh, device_class: energy, state_class: total_increasing, accuracy_decimals: 0 }
+  # 400 = no angle (no current on that phase)
+  - { platform: dlms_meter, obis_code: "1.0.81.7.4.255", name: "Angle L1", unit_of_measurement: "°", state_class: measurement, accuracy_decimals: 0, filters: [lambda: "return x >= 400 ? NAN : x;"] }
+  - { platform: dlms_meter, obis_code: "1.0.81.7.15.255", name: "Angle L2", unit_of_measurement: "°", state_class: measurement, accuracy_decimals: 0, filters: [lambda: "return x >= 400 ? NAN : x;"] }
+  - { platform: dlms_meter, obis_code: "1.0.81.7.26.255", name: "Angle L3", unit_of_measurement: "°", state_class: measurement, accuracy_decimals: 0, filters: [lambda: "return x >= 400 ? NAN : x;"] }
+
+text_sensor:
+  - { platform: dlms_meter, obis_code: "0.0.96.1.0.255", name: "Meter ID" }
