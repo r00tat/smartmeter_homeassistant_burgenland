@@ -113,13 +113,13 @@ empfohlene Weg.
 Die Mitschnitte zeigen, dass der Zähler **verschlüsselt und authentisiert**
 (`0x30`, mit 12-Byte-GCM-Tag), wie es die
 [Spezifikation](https://assets.netzburgenland.at/Spezifikation_Kundenschnittstelle_E450_korr_2_009418889e.pdf)
-sagt. Das Test-Fixture `bgld_sample_frame.py` baut dagegen Telegramme mit
-`0x20` ohne Tag und einer Zählernummer mit 14 statt 8 Zeichen.
+sagt. Das Test-Fixture `bgld_sample_frame.py` baut inzwischen genauso
+aufgebaute Telegramme: `0x30` mit Tag, 120 Byte und eine 8-stellige
+Zählernummer.
 
-Die Integration funktioniert trotzdem: gurux schneidet bei `0x30` den Tag ab,
-prüft ihn aber nicht (`GXDLMSChippering.decryptRaw` erzeugt den GCM-Stream mit
-`forEncrypt=True` und vergleicht den Tag nie). Einen Authentifizierungsschlüssel
-gibt Netz Burgenland ohnehin nicht heraus.
-
-Offen: das Fixture auf `0x30` mit Tag und eine 8-stellige Zählernummer
-umstellen, damit die Tests dem echten Zähler entsprechen.
+Die Integration funktioniert, obwohl sie den Authentifizierungsschlüssel nicht
+kennt: gurux schneidet bei `0x30` den Tag ab, prüft ihn aber nicht
+(`GXDLMSChippering.decryptRaw` erzeugt den GCM-Stream mit `forEncrypt=True` und
+vergleicht den Tag nie). Einen Authentifizierungsschlüssel gibt Netz Burgenland
+ohnehin nicht heraus. Ein Vertragstest (`test_gurux_contract.py`) schlägt an,
+falls eine neue gurux-Version den Tag doch prüft.

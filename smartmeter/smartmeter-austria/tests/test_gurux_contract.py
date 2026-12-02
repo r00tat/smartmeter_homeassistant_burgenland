@@ -37,6 +37,8 @@ from smartmeter_austria.serial.transport import PortClosedError
 from tests.fake_port import EOF, SETTINGS, FakePort, run_until
 from tests.fixtures.bgld_sample_frame import (
     EXPECTED_VALUES,
+    SECURITY_CONTROL,
+    TAG_LENGTH,
     build_apdu,
     build_sample_telegram,
 )
@@ -125,12 +127,39 @@ def test_decodes_independently_built_telegram(decode) -> None:
     assert all(isinstance(v, int) for v in values[:-1])
 
 
+def test_sample_telegram_matches_the_real_meter_layout() -> None:
+    # Real captures: 120-byte frame, security control 0x30, 12-byte GCM tag.
+    frame = TELEGRAM.frame
+    assert len(frame) == 120
+    assert frame[:3] == bytes.fromhex("7ea076")
+    ciphering = frame[12:]  # after 7E, format/length, addresses, HCS, LLC
+    assert ciphering[0] == 0xDB
+    length_at = 2 + ciphering[1]  # after tag 0xDB, title length, system title
+    payload = ciphering[length_at + 1 : length_at + 1 + ciphering[length_at]]
+    assert payload[0] == SECURITY_CONTROL == 0x30
+    assert len(payload) == 1 + 4 + len(build_apdu()) + TAG_LENGTH
+
+
+@pytest.mark.parametrize("decode", DECODERS)
+def test_authentication_tag_is_not_verified(decode) -> None:
+    # Netz Burgenland does not hand out the authentication key, so the readers
+    # rely on gurux stripping the tag without checking it. If gurux starts
+    # verifying, every real telegram would fail: this test catches that.
+    tampered = build_sample_telegram(auth_key=bytes(16))
+    assert tampered.frame != TELEGRAM.frame
+
+    values = decode(tampered.frame)
+
+    assert list(values[:-1]) == EXPECTED_VALUES[:-1]
+    assert bytes(values[-1]) == EXPECTED_VALUES[-1]
+
+
 @pytest.mark.parametrize("decode", DECODERS)
 def test_meter_data_from_decoded_values(decode) -> None:
     data = MeterData(decode(TELEGRAM.frame))
 
     assert data.to_dict() == EXPECTED_DICT
-    assert data.meter_id == "1LGZ0012345678"
+    assert data.meter_id == "12345678"
 
 
 @pytest.mark.parametrize("decode", DECODERS)

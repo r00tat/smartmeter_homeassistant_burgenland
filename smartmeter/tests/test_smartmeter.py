@@ -133,7 +133,7 @@ async def test_telegrams_are_published_and_shutdown_goes_offline(
     assert broker.payloads("smartmeter/availability")[-1] == "offline"
     assert port.closed == 1
     discovery = json.loads(broker.payloads("homeassistant/device/smartmeter/config")[-1])
-    assert discovery["device"]["sn"] == "1LGZ0012345678"
+    assert discovery["device"]["sn"] == "12345678"
 
 
 async def test_every_reading_is_logged_also_between_publishes(

@@ -47,7 +47,7 @@ def addon_discovery(device_id: str = ADDON_DEVICE_ID) -> list[tuple[str, str]]:
             {"host": "mqtt.local", "device_id": device_id, "sensors_migrated": True},
             get_profile("burgenland"),
         )
-    device.serial_number = "1LGZ0012345678"
+    device.serial_number = "12345678"
     return [(topic, payload) for topic, payload, _ in device.discovery_messages()]
 
 
