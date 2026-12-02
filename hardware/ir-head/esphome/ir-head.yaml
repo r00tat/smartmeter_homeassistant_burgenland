@@ -1,0 +1,97 @@
+# ESPHome configuration for the IR reading head (ESP32-C6-MINI-1-H4 / MINI-1U-H4, one board on the meter).
+#
+# The ESP only bridges the optical UART to TCP. Home Assistant (integration smartmeter_at, this repo)
+# connects to socket://<ip>:6638 and does all decoding and decryption.
+#
+# Pins (hardware/ir-head/README.md): GPIO19 = RX from the receiver, GPIO1 = TX to the IR LED,
+# GPIO21 = status LED. USB-C is the only cable: 5 V, flashing and logs (USB Serial/JTAG).
+# Secrets come from secrets.yaml next to this file (wifi_ssid, wifi_password, api_encryption_key,
+# ota_password); never commit it.
+
+substitutions:
+  name: ir-head
+  friendly_name: IR Head
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  min_version: 2026.7.0
+
+esp32:
+  board: esp32-c6-devkitc-1
+  variant: esp32c6
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+
+# stream_server: upstream oxan/esphome-stream-server has been unmaintained since 2026-03 and no longer
+# compiles with ESPHome >= 2026.7 when the logger is enabled. The fork carries the fix from
+# https://github.com/oxan/esphome-stream-server/pull/82; switch back once #82 / #74 are merged upstream.
+external_components:
+  - source: github://r00tat/esphome-stream-server
+    components: [stream_server]
+
+logger:
+  # USB Serial/JTAG of the ESP32-C6 (USB-C); keeps the hardware UART free for the meter
+  hardware_uart: USB_SERIAL_JTAG
+  level: INFO
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  # the meter pushes a telegram every 1-5 s; power saving delays packets and drops TCP data
+  power_save_mode: none
+  ap:
+    ssid: ${name} fallback
+
+captive_portal:
+
+uart:
+  id: uart_meter
+  # IEC 62056-21: light = SPACE = logical 0. The head (Volkszaehler topology) turns light into a low level
+  # on RXD and a low TXD into light, so neither pin is inverted. If the log shows only garbage or
+  # nothing although the head sits on the meter, try "inverted: true" on rx_pin (and tx_pin).
+  rx_pin:
+    number: GPIO19
+    inverted: false
+  tx_pin:
+    number: GPIO1
+    inverted: false
+  baud_rate: 9600       # Burgenland L+G E450 and Wiener Netze: 9600 8N1, push mode
+  data_bits: 8
+  parity: NONE
+  stop_bits: 1
+  rx_buffer_size: 1024
+
+stream_server:
+  uart_id: uart_meter
+  port: 6638
+  id: meter_stream
+
+binary_sensor:
+  - platform: stream_server
+    stream_server: meter_stream
+    connected:
+      name: Client connected
+
+sensor:
+  - platform: stream_server
+    stream_server: meter_stream
+    connection_count:
+      name: Client count
+  - platform: wifi_signal
+    name: WiFi signal
+    update_interval: 60s
+
+status_led:
+  pin:
+    number: GPIO21
+    inverted: false
