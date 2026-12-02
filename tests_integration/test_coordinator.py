@@ -81,6 +81,17 @@ async def test_supervisor_watches_for_a_silent_meter(hass: HomeAssistant) -> Non
     assert coordinator._supervisor._restart_after == RESTART_AFTER_SECONDS
 
 
+async def test_network_port_reopens_once_stale(hass: HomeAssistant) -> None:
+    """A half-open TCP connection to the bridge must not block for 5 minutes."""
+    entry = MockConfigEntry(
+        domain=DOMAIN, data={**ENTRY_DATA, CONF_PORT: "socket://192.0.2.10:6638"}
+    )
+    entry.add_to_hass(hass)
+    coordinator = SmartMeterCoordinator(hass, entry, await async_load_core(hass))
+
+    assert coordinator._supervisor._restart_after == coordinator.stale_after == 60.0
+
+
 async def test_supervisor_callbacks_drive_availability(hass: HomeAssistant) -> None:
     """Wiring only: on_error/on_data reach the coordinator.
 
@@ -121,3 +132,36 @@ async def test_meter_on_a_pseudo_terminal_end_to_end(hass: HomeAssistant) -> Non
         assert coordinator._task is None
     finally:
         os.close(master)
+
+
+async def test_meter_on_a_network_port_end_to_end(hass: HomeAssistant, socket_enabled) -> None:
+    """Config entry → real reader → socket:// transport → state (ESPHome bridge)."""
+    sample = sample_telegram()
+    stop = asyncio.Event()
+    handlers: list[asyncio.Task] = []
+
+    async def bridge(_: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
+        handlers.append(asyncio.current_task())
+        await asyncio.sleep(0.1)
+        writer.write(sample.frame)
+        await writer.drain()
+        await stop.wait()
+        writer.close()
+
+    server = await asyncio.start_server(bridge, "127.0.0.1", 0)
+    url = f"socket://127.0.0.1:{server.sockets[0].getsockname()[1]}"
+    entry = MockConfigEntry(domain=DOMAIN, data={**ENTRY_DATA, CONF_PORT: url})
+    entry.add_to_hass(hass)
+    try:
+        assert await hass.config_entries.async_setup(entry.entry_id)
+        coordinator = entry.runtime_data
+        await wait_for_data(coordinator)
+        await hass.async_block_till_done()
+        assert coordinator.data["u1"] == METER_VALUES[0]
+        assert coordinator.meter_id == METER_ID
+        assert await hass.config_entries.async_unload(entry.entry_id)
+    finally:
+        stop.set()
+        await asyncio.gather(*handlers)
+        server.close()
+        await server.wait_closed()

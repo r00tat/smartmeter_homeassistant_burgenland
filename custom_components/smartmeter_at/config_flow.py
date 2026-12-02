@@ -6,6 +6,7 @@ import logging
 import os
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import serial
 import serial.tools.list_ports
@@ -82,8 +83,13 @@ async def async_list_ports(hass: HomeAssistant) -> list[str]:
 
 
 def _check_port(port: str) -> None:
-    """Open and close the port once; raises ``OSError`` if that fails."""
-    serial.Serial(port).close()
+    """Open and close the port once; raises ``OSError`` if that fails.
+
+    ``serial_for_url`` also opens network ports such as
+    ``socket://192.168.1.50:6638`` (a reading head on an ESPHome
+    UART-to-TCP bridge); for a device path it is the same as ``Serial``.
+    """
+    serial.serial_for_url(port).close()
 
 
 async def async_check_port(hass: HomeAssistant, port: str) -> None:
@@ -91,8 +97,24 @@ async def async_check_port(hass: HomeAssistant, port: str) -> None:
     await hass.async_add_executor_job(_check_port, port)
 
 
+def _is_url(port: str) -> bool:
+    """True for a pyserial URL (``socket://…``, ``rfc2217://…``), not a device path."""
+    return "://" in port
+
+
+def _normalize_url(port: str) -> str:
+    """Compare URLs case-insensitively in scheme and host, without a trailing slash."""
+    parts = urlsplit(port.strip())
+    return parts._replace(scheme=parts.scheme.lower(), netloc=parts.netloc.lower()).geturl().rstrip("/")
+
+
 async def async_realpath(hass: HomeAssistant, port: str) -> str:
-    """Resolve symlinks (e.g. /dev/serial/by-id) without blocking the loop."""
+    """Resolve symlinks (e.g. /dev/serial/by-id) without blocking the loop.
+
+    URLs are not paths: they are only normalised.
+    """
+    if _is_url(port):
+        return _normalize_url(port)
     return await hass.async_add_executor_job(os.path.realpath, port)
 
 
@@ -151,7 +173,11 @@ class SmartMeterConfigFlow(ConfigFlow, domain=DOMAIN):
             return self.async_abort(reason="core_unavailable")
         errors: dict[str, str] = {}
         if user_input is not None:
-            data = {**user_input, CONF_KEY: "".join(user_input[CONF_KEY].split())}
+            data = {
+                **user_input,
+                CONF_PORT: user_input[CONF_PORT].strip(),
+                CONF_KEY: "".join(user_input[CONF_KEY].split()),
+            }
             if not core.config_validation.HEX_KEY_RE.match(data[CONF_KEY]):
                 errors[CONF_KEY] = "invalid_key"
             elif await self._port_in_use(data[CONF_PORT]):

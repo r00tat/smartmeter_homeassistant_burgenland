@@ -31,7 +31,8 @@ _LOGGER = logging.getLogger(__name__)
 RETRY_SECONDS = 10.0
 
 # Reopen the port when no telegram arrived for this long: a hung USB
-# adapter can keep the port open without delivering data.
+# adapter can keep the port open without delivering data. Network ports
+# (socket://) reopen sooner, see MeterProfile.restart_after_seconds.
 RESTART_AFTER_SECONDS = 300.0
 
 
@@ -65,7 +66,9 @@ class SmartMeterCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             every=self.profile.readings_per_publish(float(interval)),
             retry_seconds=RETRY_SECONDS,
             stale_after=self.stale_after,
-            restart_after=RESTART_AFTER_SECONDS,
+            restart_after=self.profile.restart_after_seconds(
+                entry.data[CONF_PORT], RESTART_AFTER_SECONDS
+            ),
         )
         self._task: asyncio.Task[None] | None = None
         self._cancel_and_wait = core.supervisor.cancel_and_wait

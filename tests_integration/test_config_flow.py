@@ -1,5 +1,6 @@
 """Tests for the config and options flow."""
 
+import socket
 from unittest.mock import AsyncMock, patch
 
 import pytest
@@ -119,7 +120,7 @@ async def test_unreachable_port_is_cannot_connect_without_probe(hass: HomeAssist
     result = await _start(hass)
     with (
         patch(f"{FLOW}.async_check_port", REAL_CHECK_PORT),
-        patch(f"{FLOW}.serial.Serial", side_effect=serial.SerialException("nope")),
+        patch(f"{FLOW}.serial.serial_for_url", side_effect=serial.SerialException("nope")),
         patch(f"{FLOW}.async_probe") as probe,
     ):
         result = await hass.config_entries.flow.async_configure(result["flow_id"], ENTRY_DATA)
@@ -128,10 +129,67 @@ async def test_unreachable_port_is_cannot_connect_without_probe(hass: HomeAssist
 
 
 async def test_port_check_opens_and_closes_the_port(hass: HomeAssistant) -> None:
-    with patch(f"{FLOW}.serial.Serial") as port:
+    with patch(f"{FLOW}.serial.serial_for_url") as port:
         await REAL_CHECK_PORT(hass, "/dev/ttyUSB0")
     port.assert_called_once_with("/dev/ttyUSB0")
     port.return_value.close.assert_called_once()
+
+
+async def test_port_check_connects_to_a_network_reader(hass: HomeAssistant, socket_enabled) -> None:
+    """socket:// URLs (ESPHome stream_server) are opened, not treated as paths."""
+    with socket.create_server(("127.0.0.1", 0)) as server:
+        port = server.getsockname()[1]
+        await REAL_CHECK_PORT(hass, f"socket://127.0.0.1:{port}")
+        connection, _ = server.accept()
+        connection.close()
+    # Nothing listens any more: the check fails like a missing device.
+    with pytest.raises(OSError):
+        await REAL_CHECK_PORT(hass, f"socket://127.0.0.1:{port}")
+
+
+async def test_user_flow_accepts_a_network_port(hass: HomeAssistant) -> None:
+    result = await _start(hass)
+    data = {**ENTRY_DATA, CONF_PORT: " socket://192.0.2.10:6638 "}
+    with patch(f"{FLOW}.async_probe", return_value=sample_reading()) as probe:
+        result = await hass.config_entries.flow.async_configure(result["flow_id"], data)
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["data"][CONF_PORT] == "socket://192.0.2.10:6638"
+    assert probe.call_args.args[2][CONF_PORT] == "socket://192.0.2.10:6638"
+
+
+@pytest.mark.parametrize(
+    ("existing", "new", "in_use"),
+    [
+        ("socket://192.0.2.10:6638", "socket://192.0.2.10:6638", True),
+        ("socket://Reader.local:6638", "SOCKET://reader.LOCAL:6638/", True),
+        ("socket://192.0.2.10:6638", "socket://192.0.2.11:6638", False),
+        ("socket://192.0.2.10:6638", "socket://192.0.2.10:6639", False),
+        ("/dev/ttyUSB0", "socket://192.0.2.10:6638", False),
+    ],
+)
+async def test_duplicate_network_ports(
+    hass: HomeAssistant, existing: str, new: str, in_use: bool
+) -> None:
+    MockConfigEntry(
+        domain=DOMAIN, data={**ENTRY_DATA, CONF_PORT: existing}, unique_id=METER_ID
+    ).add_to_hass(hass)
+    result = await _start(hass)
+    reading = sample_reading()
+    reading.meter_id = "other-meter"
+    with (
+        patch(f"{FLOW}.async_probe", return_value=reading) as probe,
+        patch(f"{FLOW}.os.path.realpath", side_effect=lambda p: p) as realpath,
+    ):
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"], {**ENTRY_DATA, CONF_PORT: new}
+        )
+    # URLs are never resolved as filesystem paths.
+    assert all("://" not in call.args[0] for call in realpath.call_args_list)
+    if in_use:
+        probe.assert_not_called()
+        assert result["errors"] == {CONF_PORT: "port_in_use"}
+    else:
+        assert result["type"] is FlowResultType.CREATE_ENTRY
 
 
 async def test_port_of_existing_entry_is_a_field_error_before_probe(
