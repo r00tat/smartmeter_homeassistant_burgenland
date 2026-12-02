@@ -1,0 +1,666 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-02T23:06:24",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [
+        {
+            "description": "Pad missing net given by schematic (unconnected-(IC1-N.C-Pad1))",
+            "items": [
+                {
+                    "description": "Pad 1 [<no net>] of IC1 on F.Cu",
+                    "pos": {
+                        "x": 6.45,
+                        "y": 24.35
+                    },
+                    "uuid": "72b967f7-274c-4630-872b-41711c0a252e"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(IC2-N.C-Pad1))",
+            "items": [
+                {
+                    "description": "Pad 1 [<no net>] of IC2 on F.Cu",
+                    "pos": {
+                        "x": 27.25,
+                        "y": 27.35
+                    },
+                    "uuid": "b6505532-91e1-4ac1-8713-9f23dd120027"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(J1-SBU1-PadA8))",
+            "items": [
+                {
+                    "description": "Pad A8 [<no net>] of J1 on F.Cu",
+                    "pos": {
+                        "x": 17.25,
+                        "y": 30.53
+                    },
+                    "uuid": "57e26b53-4511-434c-b0d6-9935e8a71c29"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(J1-SBU2-PadB8))",
+            "items": [
+                {
+                    "description": "Pad B8 [<no net>] of J1 on F.Cu",
+                    "pos": {
+                        "x": 14.25,
+                        "y": 30.53
+                    },
+                    "uuid": "e280bbde-7ebf-4537-8a0c-6d649f789c63"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U1-NC-Pad4))",
+            "items": [
+                {
+                    "description": "Pad 4 [<no net>] of U1 on F.Cu",
+                    "pos": {
+                        "x": 10.1,
+                        "y": 9.4
+                    },
+                    "uuid": "202ffec7-cc09-45f8-80ba-92b38a63f844"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U1-IO2-Pad5))",
+            "items": [
+                {
+                    "description": "Pad 5 [<no net>] of U1 on F.Cu",
+                    "pos": {
+                        "x": 10.1,
+                        "y": 10.21
+                    },
+                    "uuid": "216080d2-71d4-4866-9d8f-9150aa798fea"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U1-IO3-Pad6))",
+            "items": [
+                {
+                    "description": "Pad 6 [<no net>] of U1 on F.Cu",
+                    "pos": {
+                        "x": 10.1,
+                        "y": 11.0
+                    },
+                    "uuid": "c6be06ba-2056-435f-8c8c-ae753adabd2f"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U1-NC-Pad7))",
+            "items": [
+                {
+                    "description": "Pad 7 [<no net>] of U1 on F.Cu",
+                    "pos": {
+                        "x": 10.1,
+                        "y": 11.8
+                    },
+                    "uuid": "19faaf98-0f87-4853-b89f-5c9a5bb4fa39"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U1-IO4-Pad9))",
+            "items": [
+                {
+                    "description": "Pad 9 [<no net>] of U1 on F.Cu",
+                    "pos": {
+                        "x": 10.1,
+                        "y": 13.4
+                    },
+                    "uuid": "e70ad0d2-ec77-4b19-91d4-634d3b9852a5"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U1-IO5-Pad10))",
+            "items": [
+                {
+                    "description": "Pad 10 [<no net>] of U1 on F.Cu",
+                    "pos": {
+                        "x": 10.1,
+                        "y": 14.21
+                    },
+                    "uuid": "b1d47ee3-280a-4ee9-9b5e-33bee2da707b"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U1-IO0-Pad12))",
+            "items": [
+                {
+                    "description": "Pad 12 [<no net>] of U1 on F.Cu",
+                    "pos": {
+                        "x": 11.2,
+                        "y": 15.88
+                    },
+                    "uuid": "7e3f6b59-93a2-488f-97d9-4f03c05accc8"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U1-IO6-Pad15))",
+            "items": [
+                {
+                    "description": "Pad 15 [<no net>] of U1 on F.Cu",
+                    "pos": {
+                        "x": 13.6,
+                        "y": 15.88
+                    },
+                    "uuid": "19132800-8ea2-447f-a473-9815e9be2604"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U1-IO7-Pad16))",
+            "items": [
+                {
+                    "description": "Pad 16 [<no net>] of U1 on F.Cu",
+                    "pos": {
+                        "x": 14.4,
+                        "y": 15.88
+                    },
+                    "uuid": "b440c5e1-0ff4-46c2-a40a-d76d651a4c3c"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U1-IO14-Pad19))",
+            "items": [
+                {
+                    "description": "Pad 19 [<no net>] of U1 on F.Cu",
+                    "pos": {
+                        "x": 16.8,
+                        "y": 15.88
+                    },
+                    "uuid": "a326d91e-c027-407f-a2aa-69b1b47c1f45"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U1-IO15-Pad20))",
+            "items": [
+                {
+                    "description": "Pad 20 [<no net>] of U1 on F.Cu",
+                    "pos": {
+                        "x": 17.6,
+                        "y": 15.88
+                    },
+                    "uuid": "ba56bc0a-0b52-4a83-8d2a-a2619ff792e0"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U1-NC-Pad21))",
+            "items": [
+                {
+                    "description": "Pad 21 [<no net>] of U1 on F.Cu",
+                    "pos": {
+                        "x": 18.4,
+                        "y": 15.88
+                    },
+                    "uuid": "19562438-47ab-4db2-bd59-4dfb94c5a248"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U1-IO18-Pad24))",
+            "items": [
+                {
+                    "description": "Pad 24 [<no net>] of U1 on F.Cu",
+                    "pos": {
+                        "x": 20.8,
+                        "y": 15.88
+                    },
+                    "uuid": "1fdcffad-920e-4926-9202-6ba11a09bd2c"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U1-IO20-Pad26))",
+            "items": [
+                {
+                    "description": "Pad 26 [<no net>] of U1 on F.Cu",
+                    "pos": {
+                        "x": 21.9,
+                        "y": 14.21
+                    },
+                    "uuid": "897a4096-faba-4ae6-aab0-2f12efc30001"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U1-IO22-Pad28))",
+            "items": [
+                {
+                    "description": "Pad 28 [<no net>] of U1 on F.Cu",
+                    "pos": {
+                        "x": 21.9,
+                        "y": 12.61
+                    },
+                    "uuid": "db8acd6e-4ae5-4464-8955-d9fda8406cc2"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U1-IO23-Pad29))",
+            "items": [
+                {
+                    "description": "Pad 29 [<no net>] of U1 on F.Cu",
+                    "pos": {
+                        "x": 21.9,
+                        "y": 11.8
+                    },
+                    "uuid": "9a620a85-ab90-4a6b-8fc6-2aaceffa9bdd"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U1-RXD0-Pad30))",
+            "items": [
+                {
+                    "description": "Pad 30 [<no net>] of U1 on F.Cu",
+                    "pos": {
+                        "x": 21.9,
+                        "y": 11.01
+                    },
+                    "uuid": "190f3c00-ab8a-4c60-8eba-ab72fe5b588f"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U1-TXD0-Pad31))",
+            "items": [
+                {
+                    "description": "Pad 31 [<no net>] of U1 on F.Cu",
+                    "pos": {
+                        "x": 21.9,
+                        "y": 10.21
+                    },
+                    "uuid": "08dfe997-e065-4860-bcdb-0044de6f16ca"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U1-NC-Pad32))",
+            "items": [
+                {
+                    "description": "Pad 32 [<no net>] of U1 on F.Cu",
+                    "pos": {
+                        "x": 21.9,
+                        "y": 9.4
+                    },
+                    "uuid": "e6bfae85-ef36-4618-8efd-40a7fb52840c"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U1-NC-Pad33))",
+            "items": [
+                {
+                    "description": "Pad 33 [<no net>] of U1 on F.Cu",
+                    "pos": {
+                        "x": 21.9,
+                        "y": 8.61
+                    },
+                    "uuid": "07daf6b4-19fe-4b77-9ad0-5c1b25b8f7db"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U1-NC-Pad34))",
+            "items": [
+                {
+                    "description": "Pad 34 [<no net>] of U1 on F.Cu",
+                    "pos": {
+                        "x": 21.9,
+                        "y": 7.81
+                    },
+                    "uuid": "7293af79-0c86-42b1-b208-32baa37da991"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U1-NC-Pad35))",
+            "items": [
+                {
+                    "description": "Pad 35 [<no net>] of U1 on F.Cu",
+                    "pos": {
+                        "x": 21.9,
+                        "y": 7.0
+                    },
+                    "uuid": "32020def-9427-4b32-9068-f0a8ec789b8a"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Pad missing net given by schematic (unconnected-(U3-NC-Pad4))",
+            "items": [
+                {
+                    "description": "Pad 4 [<no net>] of U3 on F.Cu",
+                    "pos": {
+                        "x": 23.5,
+                        "y": 30.45
+                    },
+                    "uuid": "b755b5f6-8280-4ad5-b33e-4e8656f89e0d"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        }
+    ],
+    "source": "ir-head.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 21.567764,
+                        "y": 37.0
+                    },
+                    "uuid": "85b3a63d-c752-4b39-b6a7-1e68e05d447a"
+                },
+                {
+                    "description": "Segment of J1 on F.Silkscreen",
+                    "pos": {
+                        "x": 11.53,
+                        "y": 38.09
+                    },
+                    "uuid": "a1cffd3a-ee5b-4165-86ca-745c780e53fb"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 21.567764,
+                        "y": 37.0
+                    },
+                    "uuid": "85b3a63d-c752-4b39-b6a7-1e68e05d447a"
+                },
+                {
+                    "description": "Segment of J1 on F.Silkscreen",
+                    "pos": {
+                        "x": 20.47,
+                        "y": 38.09
+                    },
+                    "uuid": "aed2b31a-c772-4ef2-b733-fadf7ab2b32d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Arc on Edge.Cuts",
+                    "pos": {
+                        "x": 9.4,
+                        "y": 1.0
+                    },
+                    "uuid": "7f145a93-0e04-4966-8839-6ccaed255f9b"
+                },
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 9.4,
+                        "y": 0.0
+                    },
+                    "uuid": "34567685-4ddc-425d-9688-03d98fdeedc1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Arc on Edge.Cuts",
+                    "pos": {
+                        "x": 9.4,
+                        "y": 1.0
+                    },
+                    "uuid": "7f145a93-0e04-4966-8839-6ccaed255f9b"
+                },
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 9.4,
+                        "y": 16.6
+                    },
+                    "uuid": "36a7f780-edee-43ba-a476-00f275a10d31"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 9.4,
+                        "y": 0.0
+                    },
+                    "uuid": "2287ce1d-1570-44d1-9781-1c0b9c4dabf3"
+                },
+                {
+                    "description": "Segment of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 22.6,
+                        "y": 0.0
+                    },
+                    "uuid": "5e49ced6-c6cc-43ed-b20a-dbe370584ed3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 8.4,
+                        "y": 7.920227
+                    },
+                    "uuid": "31b721f8-0d56-4af4-9376-89b73b04fc4a"
+                },
+                {
+                    "description": "Circle of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 8.63,
+                        "y": 6.92
+                    },
+                    "uuid": "ed24dd82-ba55-4f0e-93f1-3f4e5c56b236"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Arc on Edge.Cuts",
+                    "pos": {
+                        "x": 9.4,
+                        "y": 1.0
+                    },
+                    "uuid": "7f145a93-0e04-4966-8839-6ccaed255f9b"
+                },
+                {
+                    "description": "Circle of U1 on F.Silkscreen",
+                    "pos": {
+                        "x": 9.4,
+                        "y": 0.0
+                    },
+                    "uuid": "5440be06-c6c4-45d5-9ffc-250f7d60e826"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Footprint 'USB-C_SMD-TYPE-C-31-M-12_1' does not match copy in library 'ir_head'",
+            "items": [
+                {
+                    "description": "Footprint J1",
+                    "pos": {
+                        "x": 16.0,
+                        "y": 33.0
+                    },
+                    "uuid": "2f97e761-9bb6-4274-93a4-fd52e26e8d50"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Arc of T1 on B.Silkscreen",
+                    "pos": {
+                        "x": 19.25,
+                        "y": 22.09
+                    },
+                    "uuid": "b5cd6bd0-4701-417c-a7cb-32b293f1c98e"
+                },
+                {
+                    "description": "PTH pad 1 [T1_E] of T1",
+                    "pos": {
+                        "x": 19.25,
+                        "y": 23.27
+                    },
+                    "uuid": "116e2aff-6b7e-45de-9bd1-7e45afbe5941"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Polygon of T1 on B.Silkscreen",
+                    "pos": {
+                        "x": 20.774,
+                        "y": 21.1745
+                    },
+                    "uuid": "691ae9c0-608c-48fc-adf2-40a51e5296e8"
+                },
+                {
+                    "description": "PTH pad 2 [+3V3] of T1",
+                    "pos": {
+                        "x": 19.25,
+                        "y": 20.73
+                    },
+                    "uuid": "81df7d96-a0f0-422d-af1c-5fb03dcf05b9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        }
+    ]
+}
