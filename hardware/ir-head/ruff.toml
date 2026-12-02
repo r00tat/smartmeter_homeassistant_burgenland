@@ -1,0 +1,8 @@
+# Repository rules plus the same test exemptions as smartmeter/tests
+extend = "../../.ruff.toml"
+
+[lint.per-file-ignores]
+"tests/*" = [
+    "D101", # Missing docstring in public class
+    "D103", # Missing docstring in public function
+]

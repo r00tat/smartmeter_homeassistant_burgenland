@@ -1,0 +1,17 @@
+# the repository .gitignore ignores [Ss]cripts and lib/ (virtualenv patterns); both belong to this project
+!scripts/
+!scripts/**
+
+!kicad/lib/
+!kicad/lib/**
+# Espressif module models: downloaded by scripts/fetch_footprints.py, not redistributed
+kicad/lib/ir_head.3dshapes/ESP32-C6-MINI-1*.step
+# KiCad local state and Freerouting intermediates
+*.kicad_prl
+*-backups/
+fp-info-cache
+kicad/*.dsn
+kicad/*.ses
+kicad/.*-unrouted.*
+__pycache__/
+.pytest_cache/
