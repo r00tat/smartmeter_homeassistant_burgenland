@@ -37,6 +37,7 @@ Details on every meter, activation and key:
 | --- | --- |
 | … to the Home Assistant device | **[Integration via the Marketplace](#integration-via-the-marketplace-recommended)** (recommended) |
 | … to another device (e.g. a Raspberry Pi at the meter cabinet) | **[Standalone Docker container](#standalone-docker-container)**, publishes via MQTT |
+| … to an ESP32 with ESPHome on Wi-Fi | **Integration** with port `socket://<host>:6638`, see [network reading head](docs/en/installation.md#network-reading-head-with-esphome) |
 
 Other ways (Home Assistant add-on, systemd without Docker) are described in
 [docs/en/installation.md](docs/en/installation.md).

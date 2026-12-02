@@ -9,6 +9,7 @@ sich gegenseitig die Telegramme.
 | Weg | Wann | MQTT nötig |
 | --- | --- | --- |
 | [Integration (Marketplace)](#integration-marketplace) | Lesekopf hängt am Home-Assistant-Gerät, **empfohlen** | nein |
+| [Integration mit Lesekopf im Netzwerk](#lesekopf-im-netzwerk-per-esphome) | Lesekopf an einem ESP32 mit ESPHome im WLAN | nein |
 | [Standalone Docker-Container](#standalone-docker-container) | Lesekopf hängt an einem anderen Gerät | ja |
 | [Home-Assistant-Add-on](#home-assistant-add-on) | Lesekopf am Home-Assistant-Gerät, bestehende Installationen | ja |
 | [systemd ohne Docker](#systemd-ohne-docker) | anderes Gerät ohne Docker | ja |
@@ -47,7 +48,7 @@ Austria*.
 | Feld | Bedeutung |
 | --- | --- |
 | Netzbetreiber / Zähler | Zählertyp, siehe [zaehler.md](zaehler.md) |
-| Serieller Port | Port des Lesekopfs oder Adapters, am besten unter `/dev/serial/by-id/` |
+| Serieller Port oder Netzwerk-URL | Port des Lesekopfs oder Adapters, am besten unter `/dev/serial/by-id/`; für einen [Lesekopf im Netzwerk](#lesekopf-im-netzwerk-per-esphome) `socket://<host>:6638` |
 | Schlüssel der Kundenschnittstelle | 32 Hex-Zeichen vom Netzbetreiber, Leerzeichen werden ignoriert |
 | Schnittstelle | Optisch (IR) oder kabelgebunden, nur für Burgenland und Wien |
 
@@ -78,6 +79,79 @@ den Zähler-Code installiert Home Assistant als Python-Paket
 - das Repository klonen und verlinken, siehe [entwicklung.md](entwicklung.md#auf-einem-echten-home-assistant).
 
 Nach Installation und Update Home Assistant neu starten.
+
+## Lesekopf im Netzwerk per ESPHome
+
+Hängt der Zähler weit weg vom Home-Assistant-Gerät und soll dort kein
+eigener Rechner laufen, kann ein ESP32 mit ESPHome den Lesekopf ins Netzwerk
+bringen. Der ESP32 ist dabei nur eine Brücke von UART auf TCP
+([esphome-stream-server](https://github.com/oxan/esphome-stream-server)): Er
+reicht die Bytes des Lesekopfs unverändert weiter. Schlüssel,
+Entschlüsselung und Auswertung bleiben in der Integration (bzw. im Add-on
+oder Standalone-Container), genau wie bei einem USB-Lesekopf.
+
+```text
+Zähler ──IR──> Lesekopf ──UART──> ESP32 (stream_server, Port 6638) ──WLAN/TCP──> Home Assistant
+```
+
+Minimale ESPHome-Konfiguration:
+
+```yaml
+esphome:
+  name: smartmeter-lesekopf
+
+esp32:
+  board: esp32dev
+
+api:
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  power_save_mode: none  # sonst verzögert das WLAN einzelne Pakete
+
+external_components:
+  - source: github://oxan/esphome-stream-server
+
+uart:
+  id: uart_bus
+  rx_pin: GPIO16  # Ausgang des IR-Empfängers
+  tx_pin: GPIO17  # optional, IR-Sender
+  baud_rate: 9600  # Burgenland und Wien: 9600 8N1
+  rx_buffer_size: 1024
+
+stream_server:
+  uart_id: uart_bus
+  port: 6638
+```
+
+Die seriellen Einstellungen gelten auf der Brücke: `baud_rate` (und
+`parity`, `stop_bits`) in `uart:` müssen zum Zählertyp passen, z.B. 9600 8N1
+für Burgenland und Wien, 2400 8E1 für Netz NÖ, Salzburg, Tirol und
+Steiermark (siehe [zaehler.md](zaehler.md)). Die Integration kann sie über
+das Netzwerk nicht setzen.
+
+In der Integration als Port eintragen:
+
+```text
+socket://<IP-des-ESP32>:6638
+```
+
+Am besten bekommt der ESP32 im Router eine feste IP-Adresse; ein Hostname
+wie `socket://smartmeter-lesekopf.local:6638` geht, wenn Home Assistant ihn
+auflösen kann. Add-on und Standalone-Container nehmen dieselbe URL als
+`dlms.port`.
+
+Über das Netzwerk wartet der Leser länger auf das Ende eines Telegramms
+(0,5 s statt 0,2 s Pause, bei Wien 0,4 s), damit eine kurze WLAN-Verzögerung
+ein Telegramm nicht zerteilt. Bricht die Verbindung ab, ohne dass Home
+Assistant es merkt (ESP32 neu gestartet, WLAN weg), baut die Integration sie
+nach einer Minute ohne Telegramm neu auf.
+
+Eine eigene Platine für den Lesekopf mit ESP32 entsteht unter
+[`hardware/ir-head/`](../hardware/ir-head/).
 
 ## Standalone Docker-Container
 

@@ -42,6 +42,7 @@ Details zu jedem Zähler, zur Freischaltung und zum Schlüssel:
 | --- | --- |
 | … direkt am Home-Assistant-Gerät | **[Integration über den Marketplace](#integration-über-den-marketplace-empfohlen)** (empfohlen) |
 | … an einem anderen Gerät (z.B. Raspberry Pi im Zählerkasten) | **[Standalone Docker-Container](#standalone-docker-container)**, sendet per MQTT |
+| … an einem ESP32 mit ESPHome im WLAN | **Integration** mit Port `socket://<host>:6638`, siehe [Lesekopf im Netzwerk](docs/installation.md#lesekopf-im-netzwerk-per-esphome) |
 
 Weitere Wege (Home-Assistant-Add-on, systemd ohne Docker) beschreibt
 [docs/installation.md](docs/installation.md).
