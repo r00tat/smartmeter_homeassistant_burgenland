@@ -103,6 +103,7 @@ esphome:
 esp32:
   board: esp32dev
 
+logger:
 api:
 ota:
   - platform: esphome
@@ -113,19 +114,30 @@ wifi:
   power_save_mode: none  # otherwise Wi-Fi delays single packets
 
 external_components:
-  - source: github://oxan/esphome-stream-server
+  - source: github://r00tat/esphome-stream-server  # see the note below
+    components: [stream_server]
 
 uart:
   id: uart_bus
   rx_pin: GPIO16  # output of the IR receiver
   tx_pin: GPIO17  # optional, IR transmitter
-  baud_rate: 9600  # Burgenland und Wien: 9600 8N1
+  baud_rate: 9600  # Burgenland and Wien: 9600 8N1
   rx_buffer_size: 1024
 
 stream_server:
   uart_id: uart_bus
   port: 6638
 ```
+
+**Note on `stream_server`:** the original
+[oxan/esphome-stream-server](https://github.com/oxan/esphome-stream-server)
+no longer builds on ESPHome 2026.7 and later once `logger:` is enabled, and
+has not been maintained since March 2026. The fork
+[r00tat/esphome-stream-server](https://github.com/r00tat/esphome-stream-server)
+carries the fix from
+[oxan/esphome-stream-server#82](https://github.com/oxan/esphome-stream-server/pull/82)
+and builds with ESPHome 2026.11. Once the fix lands upstream, point
+`source` back to `github://oxan/esphome-stream-server`.
 
 The serial settings apply on the bridge: `baud_rate` (and `parity`,
 `stop_bits`) under `uart:` must match the meter type, e.g. 9600 8N1 for
@@ -149,6 +161,10 @@ instead of 0.2 s of silence, 0.4 s for Wien), so a short Wi-Fi delay does
 not split a telegram. If the connection breaks without Home Assistant
 noticing (ESP32 rebooted, Wi-Fi gone), the integration reconnects after one
 minute without a telegram.
+
+Why not use ESPHome's `dlms_meter` component directly? It cannot decode the
+Burgenland meter yet; details (in German) in
+[esphome-dlms-meter.md](../esphome-dlms-meter.md).
 
 A dedicated board for the reading head with an ESP32 is being designed
 under [`hardware/ir-head/`](../../hardware/ir-head/).

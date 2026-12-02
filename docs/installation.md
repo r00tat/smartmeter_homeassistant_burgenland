@@ -103,6 +103,7 @@ esphome:
 esp32:
   board: esp32dev
 
+logger:
 api:
 ota:
   - platform: esphome
@@ -113,7 +114,8 @@ wifi:
   power_save_mode: none  # sonst verzögert das WLAN einzelne Pakete
 
 external_components:
-  - source: github://oxan/esphome-stream-server
+  - source: github://r00tat/esphome-stream-server  # siehe Hinweis unten
+    components: [stream_server]
 
 uart:
   id: uart_bus
@@ -126,6 +128,16 @@ stream_server:
   uart_id: uart_bus
   port: 6638
 ```
+
+**Hinweis zu `stream_server`:** Das Original
+[oxan/esphome-stream-server](https://github.com/oxan/esphome-stream-server)
+lässt sich ab ESPHome 2026.7 nicht mehr bauen, sobald `logger:` aktiv ist,
+und wird seit März 2026 nicht mehr gepflegt. Der Fork
+[r00tat/esphome-stream-server](https://github.com/r00tat/esphome-stream-server)
+enthält die Korrektur aus
+[oxan/esphome-stream-server#82](https://github.com/oxan/esphome-stream-server/pull/82)
+und baut mit ESPHome 2026.11. Sobald der Fix im Original landet, kann die
+`source` wieder auf `github://oxan/esphome-stream-server` zeigen.
 
 Die seriellen Einstellungen gelten auf der Brücke: `baud_rate` (und
 `parity`, `stop_bits`) in `uart:` müssen zum Zählertyp passen, z.B. 9600 8N1
@@ -149,6 +161,10 @@ auflösen kann. Add-on und Standalone-Container nehmen dieselbe URL als
 ein Telegramm nicht zerteilt. Bricht die Verbindung ab, ohne dass Home
 Assistant es merkt (ESP32 neu gestartet, WLAN weg), baut die Integration sie
 nach einer Minute ohne Telegramm neu auf.
+
+Warum nicht gleich die ESPHome-Komponente `dlms_meter`? Für den
+Burgenland-Zähler reicht sie derzeit nicht, Details in
+[esphome-dlms-meter.md](esphome-dlms-meter.md).
 
 Eine eigene Platine für den Lesekopf mit ESP32 entsteht unter
 [`hardware/ir-head/`](../hardware/ir-head/).
