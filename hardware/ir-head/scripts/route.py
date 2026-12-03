@@ -361,26 +361,32 @@ def drop_close_ground_vias(board, min_gap: float = 0.5) -> int:
     Freerouting ignores the hole-to-hole rule and may set a signal via next to a pre-placed ground-pad via;
     the later stitching passes reconnect the ground pad.
     """
+    # Collect first, remove afterwards: removing board items while SWIG proxies of them are still
+    # being compared crashes pcbnew's Python bindings.
     vias = [t for t in board.GetTracks() if t.GetClass() == "PCB_VIA"]
-    holes = vias + [pad for fp in board.GetFootprints() for pad in fp.Pads() if pad.HasHole()]
-    removed = 0
-    for v in vias:
+    pads = [pad for fp in board.GetFootprints() for pad in fp.Pads() if pad.HasHole()]
+    gone: set[int] = set()
+    doomed = []
+    for i, v in enumerate(vias):
         if v.GetNetname() != "GND":
             continue
-        for h in holes:
-            if h is v or (h.GetClass() == "PCB_VIA" and h.GetNetname() == v.GetNetname()):
-                continue
-            edge = _dist(h, v) - (_hole(h) + _hole(v)) / 2
-            if edge < pcbnew.FromMM(min_gap):
-                for t in list(board.GetTracks()):
-                    if t.GetClass() == "PCB_TRACK" and t.GetNetname() == v.GetNetname() and \
-                            v.GetPosition() in (t.GetStart(), t.GetEnd()):
-                        board.Remove(t)
-                holes.remove(v)
-                board.Remove(v)
-                removed += 1
-                break
-    return removed
+        others = [h for j, h in enumerate(vias) if j != i and j not in gone and h.GetNetname() != "GND"] + pads
+        if any(_dist(h, v) - (_hole(h) + _hole(v)) / 2 < pcbnew.FromMM(min_gap) for h in others):
+            gone.add(i)
+            doomed.append(v)
+    ends = {(v.GetPosition().x, v.GetPosition().y) for v in doomed}
+    stubs = [t for t in board.GetTracks() if t.GetClass() == "PCB_TRACK" and t.GetNetname() == "GND" and
+             ({(t.GetStart().x, t.GetStart().y), (t.GetEnd().x, t.GetEnd().y)} & ends)]
+    for item in stubs + doomed:
+        board.Remove(item)
+        _REMOVED.append(item)  # keep the proxies alive; pcbnew does not take them back
+    for v in doomed:
+        print(f"  dropped GND via at ({pcbnew.ToMM(v.GetPosition().x):.2f}, {pcbnew.ToMM(v.GetPosition().y):.2f})")
+    board.BuildConnectivity()
+    return len(doomed)
+
+
+_REMOVED: list = []
 
 
 def remove_dangling(board) -> int:
