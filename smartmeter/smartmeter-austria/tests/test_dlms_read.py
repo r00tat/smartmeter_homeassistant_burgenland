@@ -1,5 +1,7 @@
 """Regression tests for smartmeter_austria.dlms.read."""
 
+import traceback
+
 from gurux_dlms import GXByteBuffer, GXDLMSTranslator, GXDLMSTranslatorMessage
 from gurux_dlms.enums import InterfaceType
 
@@ -14,8 +16,9 @@ DUMMY_KEY = "00112233445566778899AABBCCDDEEFF"
 # HDLC/WRAPPER/PLC/wired-MBus start. While scanning a real HDLC stream,
 # findNextFrame lands on such misaligned positions. With an unset interface
 # type it then enters the wireless M-Bus branch, which calls the removed
-# _GXCommon.decryptManufacturer() (gurux-dlms >= 1.0.193) and raises
-# AttributeError. See issue #98.
+# _GXCommon.decryptManufacturer() (gurux-dlms 1.0.193-1.0.200) and raises
+# AttributeError, or reads past the end of the buffer (gurux-dlms 1.0.204,
+# IndexError in __getWirelessMBusData). See issue #98.
 WIRELESS_MBUS_TRIGGER = bytes(
     [0x00, 0x04, 0x10, 0x20, 0x30, 0x40, 0x50, 0x60, 0x70, 0x80, 0x90, 0xA0]
 )
@@ -49,8 +52,13 @@ def test_unpinned_interface_type_still_reproduces_the_crash():
         while tr.findNextFrame(msg, pdu):
             pdu.clear()
             tr.messageToXml(msg)
-    except AttributeError as exc:
-        crashed = "decryptManufacturer" in str(exc)
+    except (AttributeError, IndexError) as exc:
+        # The crash moved between gurux releases; what matters is that the
+        # unpinned interface type still ends up in the wireless M-Bus branch.
+        frames = {f.name for f in traceback.extract_tb(exc.__traceback__)}
+        crashed = (
+            "decryptManufacturer" in str(exc) or "__getWirelessMBusData" in frames
+        )
 
     # Forcing HDLC avoids exactly this branch.
     msg2 = GXDLMSTranslatorMessage()

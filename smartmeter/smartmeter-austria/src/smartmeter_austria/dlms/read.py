@@ -79,7 +79,7 @@ def parse_xml(xml: str) -> list:
         return all_values
 
     log.debug("struct: %s", struct)
-    for child in struct.findChildren():
+    for child in struct.find_all():
         parsed_value: int | bytearray | None = None
         if child.name.startswith("UInt"):
             parsed_value = int(child["Value"], 16)
