@@ -162,12 +162,14 @@ not split a telegram. If the connection breaks without Home Assistant
 noticing (ESP32 rebooted, Wi-Fi gone), the integration reconnects after one
 minute without a telegram.
 
-Why not use ESPHome's `dlms_meter` component directly? It cannot decode the
-Burgenland meter yet; details (in German) in
-[esphome-dlms-meter.md](../esphome-dlms-meter.md).
+Alternatively the ESP32 decodes the meter itself, with ESPHome's
+`dlms_meter` component and without this integration. For Burgenland that
+needs a fork of the parser library until a release; details (in German) in
+[esphome-dlms-meter.md](../esphome-dlms-meter.md). Which way fits is
+explained in the [README](../../README.en.md#step-2-where-the-hardware-sits).
 
-A dedicated board for the reading head with an ESP32 is being designed
-under [`hardware/ir-head/`](../../hardware/ir-head/).
+A DIY reading head with an ESP32 (board and housing) is in
+[`hardware/ir-head/`](../../hardware/ir-head/README.md).
 
 ## Standalone Docker container
 

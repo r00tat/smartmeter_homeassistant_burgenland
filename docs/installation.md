@@ -162,12 +162,14 @@ ein Telegramm nicht zerteilt. Bricht die Verbindung ab, ohne dass Home
 Assistant es merkt (ESP32 neu gestartet, WLAN weg), baut die Integration sie
 nach einer Minute ohne Telegramm neu auf.
 
-Warum nicht gleich die ESPHome-Komponente `dlms_meter`? Für den
-Burgenland-Zähler reicht sie derzeit nicht, Details in
-[esphome-dlms-meter.md](esphome-dlms-meter.md).
+Alternativ wertet der ESP32 den Zähler selbst aus, mit der
+ESPHome-Komponente `dlms_meter` und ohne diese Integration. Für Burgenland
+braucht das bis zu einem Release einen Fork der Parser-Bibliothek:
+[esphome-dlms-meter.md](esphome-dlms-meter.md). Was für welchen Weg
+spricht, steht im [README](../README.md#schritt-2-wo-die-hardware-hängt).
 
-Eine eigene Platine für den Lesekopf mit ESP32 entsteht unter
-[`hardware/ir-head/`](../hardware/ir-head/).
+Einen fertigen Lesekopf mit ESP32 zum Selberbauen (Platine und Gehäuse)
+gibt es unter [`hardware/ir-head/`](../hardware/ir-head/README.md).
 
 ## Standalone Docker-Container
 

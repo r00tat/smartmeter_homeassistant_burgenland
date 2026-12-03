@@ -23,24 +23,78 @@ Details on every meter, activation and key:
 [docs/en/meters.md](docs/en/meters.md). You have one of the untested meters?
 [Help with a capture](docs/en/meters.md#real-data-wanted).
 
-## What you need
+## How the meter gets into Home Assistant
 
-1. **Activated customer interface:** request it from your grid operator and
-   get the key (32 hex characters) from the customer portal.
-2. **Reading head or adapter:** an infrared reading head (USB) for Burgenland
-   and Vienna, an M-Bus adapter (M-Bus to USB) or a P1 cable for the others.
-3. **Home Assistant.**
+You always need three things:
 
-## Which way fits?
+1. **An activated customer interface:** request it from your grid operator
+   and get the key (32 hex characters) from the customer portal
+   ([meters.md](docs/en/meters.md)).
+2. **Hardware that matches your meter's interface** (step 1).
+3. **A way from the meter cabinet to Home Assistant** (step 2).
 
-| The reading head is connected … | Way |
-| --- | --- |
-| … to the Home Assistant device | **[Integration via the Marketplace](#integration-via-the-marketplace-recommended)** (recommended) |
-| … to another device (e.g. a Raspberry Pi at the meter cabinet) | **[Standalone Docker container](#standalone-docker-container)**, publishes via MQTT |
-| … to an ESP32 with ESPHome on Wi-Fi | **Integration** with port `socket://<host>:6638`, see [network reading head](docs/en/installation.md#network-reading-head-with-esphome) |
+### Step 1: Which hardware, by federal state
+
+The grid operators chose different customer interfaces. That decides what
+goes on the meter:
+
+| Federal state (grid operator) | Interface on the meter | Hardware |
+| --- | --- | --- |
+| Burgenland (Netz Burgenland), Vienna (Wiener Netze) | **Infrared**, optical port (IEC 62056-21) | IR reading head, held on the meter by a magnet: a USB head (bought ready-made) or the [DIY ESP32 reading head](#diy-esp32-reading-head-with-wi-fi) |
+| Lower Austria (Netz NÖ), Styria (L+G), Salzburg, Tyrol | **M-Bus**, two wires | M-Bus adapter that powers the bus (M-Bus master to USB); on an ESP32 an M-Bus-to-UART converter |
+| Styria (Sagemcom), Smart Meter 2.0 everywhere (H1) | **P1** (DSMR), RJ12 socket | P1 cable to USB; on an ESP32 directly, with an inverted RX pin |
+
+Other grid operators (e.g. Upper Austria, Carinthia, Vorarlberg) are not
+supported yet. A [capture](docs/en/meters.md#real-data-wanted) gets them added.
+
+### Step 2: Where the hardware sits
+
+The meter is often in the basement or a meter cabinet, far from the Home
+Assistant device. There are four ways from there to Home Assistant:
+
+```text
+A  meter ─► reading head/adapter ──USB──► Home Assistant (integration)
+B  meter ─► reading head/adapter ──USB──► Raspberry Pi (Docker) ──MQTT──► Home Assistant
+C  meter ─► reading head ──UART──► ESP32 (ESPHome, bridge) ──Wi-Fi/TCP──► Home Assistant (integration)
+D  meter ─► ESP32 reading head (ESPHome dlms_meter) ──ESPHome API──► Home Assistant
+```
+
+| Way | Fits when … | Decoding | Meters | Guide |
+| --- | --- | --- | --- | --- |
+| **A** USB directly (recommended) | one USB cable from the meter to Home Assistant is enough | integration | all | [Integration](#integration-via-the-marketplace-recommended) |
+| **B** Raspberry Pi at the meter | a computer already runs at the meter, or may run there | Docker container, publishes via MQTT | all | [Docker container](#standalone-docker-container) |
+| **C** ESP32 as network bridge | only power and Wi-Fi are available at the meter | integration, port `socket://ESP32-IP:6638`; the ESP32 only forwards bytes | all, with the matching hardware from step 1 | [Network reading head](docs/en/installation.md#network-reading-head-with-esphome) |
+| **D** ESPHome decodes itself | you want everything in ESPHome, without this integration | ESPHome `dlms_meter` on the ESP32 | Burgenland (with a [parser fork](docs/esphome-dlms-meter.md)); others see the [ESPHome docs](https://esphome.io/components/sensor/dlms_meter/) | [ESPHome dlms_meter](docs/esphome-dlms-meter.md) (German) |
+
+**C or D?** With C, all meter logic stays in this integration: every meter
+in the table above, the key in the Home Assistant dialog, updates through
+the Marketplace. The ESP firmware never changes. D needs no integration,
+but the key and the value mapping live in the ESPHome configuration, and
+Burgenland needs a parser fork until a release.
 
 Other ways (Home Assistant add-on, systemd without Docker) are described in
 [docs/en/installation.md](docs/en/installation.md).
+
+### DIY: ESP32 reading head with Wi-Fi
+
+For meters with an infrared interface (Burgenland, Vienna),
+[hardware/ir-head/](hardware/ir-head/README.md) has a reading head to build
+yourself: IR optics (after the Volkszähler reading head) and an ESP32-C6 on
+one 32 × 37 mm board, with USB-C as the only cable. A 3D-printable housing
+with a ring magnet comes with it. The antenna is your choice: on the board,
+or external via SMA, e.g. in a metal cabinet. Manufacturing files for
+JLCPCB are included.
+
+| Board | Housing |
+| --- | --- |
+| ![ESP32 reading head, 3D view](hardware/ir-head/images/3d.png) | ![Housing](hardware/ir-head/enclosure/images/assembled.png) |
+
+Two firmwares, both swappable via OTA:
+[`ir-head.yaml`](hardware/ir-head/esphome/ir-head.yaml) for way C and
+[`ir-head-dlms.yaml`](hardware/ir-head/esphome/ir-head-dlms.yaml) for way D.
+
+**Status:** designed, not yet manufactured or tested on a meter. Treat the
+first batch as a prototype.
 
 ### Integration via the Marketplace (recommended)
 

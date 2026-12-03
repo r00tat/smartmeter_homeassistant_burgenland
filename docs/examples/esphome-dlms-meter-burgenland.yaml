@@ -1,10 +1,9 @@
 # Landis+Gyr E450 (Netz Burgenland) via optical IR head on an ESP32.
-# Needs dlms_parser with IDX(n)/CNT(n) (esphome-libs/dlms_parser#29).
+# Needs dlms_parser with IDX(n)/CNT(n) (esphome-libs/dlms_parser#29); until a release the
+# branch test/burgenland-e450 of r00tat/dlms_parser replaces the pinned 2.2.2 (see esp32 below).
+# After new commits on that branch run "esphome clean" before compiling.
 # Compiled with ESPHome 2026.11.0; not yet run on a real meter.
-substitutions:
-  # Local checkout of esphome-libs/dlms_parser with PR #29
-  dlms_parser_path: /path/to/dlms_parser
-
+# secrets.yaml: wifi_ssid, wifi_password, meter_key (32 hex characters from the customer portal).
 esphome:
   name: smartmeter-e450
 
@@ -15,7 +14,8 @@ esp32:
     components:
       # Override the dlms_parser version pinned by dlms_meter (2.2.2) until a release with IDX/CNT exists
       - name: esphome/dlms_parser
-        path: ${dlms_parser_path}
+        source: https://github.com/r00tat/dlms_parser.git
+        ref: test/burgenland-e450
 
 logger:
   level: DEBUG

@@ -34,8 +34,9 @@ Inhalt eines Telegramms: Zeitstempel, Momentanspannung L1–L3, Momentanstrom
 L1–L3, Wirkleistung +P und −P, Wirkenergie total +A und −A, Winkel Spannung zu
 Strom je Phase und die Zähleridentifikationsnummer.
 
-Die ESPHome-Komponente `dlms_meter` kann diesen Zähler derzeit nicht
-vollständig auswerten: [esphome-dlms-meter.md](esphome-dlms-meter.md).
+Die ESPHome-Komponente `dlms_meter` kann diesen Zähler direkt auf einem
+ESP32 auswerten, bis zu einem Release mit einem Fork der Parser-Bibliothek:
+[esphome-dlms-meter.md](esphome-dlms-meter.md).
 
 Quellen: [Spezifikation Kundenschnittstelle L+G E450](https://assets.netzburgenland.at/Spezifikation_Kundenschnittstelle_E450_korr_2_009418889e.pdf),
 [Netz Burgenland Smart Meter](https://www.netzburgenland.at/smart-meter/),

@@ -2,39 +2,89 @@
 
 [Zurück zum README](../README.md) · [Zähler und Netzbetreiber](zaehler.md)
 
-**Kurz:** Den Landis+Gyr E450 von Netz Burgenland kann die ESPHome-Komponente
-[`dlms_meter`](https://esphome.io/components/sensor/dlms_meter/) mit der
-aktuellen Version **nicht vollständig** auslesen. Empfang, HDLC und
-Entschlüsselung funktionieren. Die Werte lassen sich aber nicht den Sensoren
-zuordnen, weil der Zähler keine OBIS-Codes mitschickt.
+**Kurz:** Ein ESP32 mit der ESPHome-Komponente
+[`dlms_meter`](https://esphome.io/components/sensor/dlms_meter/) kann den
+Landis+Gyr E450 von Netz Burgenland selbst auswerten, mit allen 14 Werten
+und ohne diese Integration. Dafür braucht es eine neuere Version der
+Parser-Bibliothek `dlms_parser`, die Werte nach Position zuordnen kann
+(`IDX(n)`, `CNT(n)`). Bis ESPHome sie mitbringt, bindest du sie in einer
+Zeile aus dem Fork [r00tat/dlms_parser](https://github.com/r00tat/dlms_parser)
+ein. Eine fertige Konfiguration liegt bei.
 
-Das ändert sich mit dem offenen Pull Request
-[esphome-libs/dlms_parser#29](https://github.com/esphome-libs/dlms_parser/pull/29):
-Er bringt Muster nach Position (`IDX(n)`, `CNT(n)`), damit lassen sich alle
-14 Werte zuordnen (siehe [Mit dlms_parser#29](#mit-dlms_parser29)). Bis zu
-einem Release geht das nur mit einer lokal eingebundenen Bibliothek.
+Das ist Weg D aus dem [README](../README.md#schritt-2-wo-die-hardware-hängt).
+Bei Weg C reicht der ESP32 nur die Bytes weiter und diese Integration wertet
+sie aus ([Lesekopf im Netzwerk](installation.md#lesekopf-im-netzwerk-per-esphome)).
+Welcher passt, steht unter [C oder D?](../README.md#schritt-2-wo-die-hardware-hängt).
 
-Der einfache Weg mit einem ESP32 bleibt der
-[Lesekopf im Netzwerk](installation.md#lesekopf-im-netzwerk-per-esphome):
-Der ESP32 reicht nur die Bytes weiter, diese Integration wertet sie aus.
+Stand: Dezember 2026, ESPHome 2026.11. Die Konfiguration kompiliert, und
+der Parser wertet echte Telegramme richtig aus. Auf einem ESP32 am Zähler
+ist sie noch nicht gelaufen.
 
-Stand der Prüfung: Dezember 2026, ESPHome 2026.11.2 mit der Parser-Bibliothek
-[`esphome-libs/dlms_parser`](https://github.com/esphome-libs/dlms_parser) v2.2.2
-und dem Pull Request #29.
+## Einrichten
 
-## Ergebnis
+1. **Konfiguration nehmen:**
+   - für den [ESP32-Lesekopf aus diesem Repository](../hardware/ir-head/README.md):
+     [`hardware/ir-head/esphome/ir-head-dlms.yaml`](../hardware/ir-head/esphome/ir-head-dlms.yaml);
+   - für einen anderen ESP32 mit IR-Lesekopf:
+     [`examples/esphome-dlms-meter-burgenland.yaml`](examples/esphome-dlms-meter-burgenland.yaml),
+     `board` und `rx_pin` anpassen.
+2. **`secrets.yaml` daneben anlegen** mit `wifi_ssid`, `wifi_password` und
+   `meter_key`, dem Schlüssel aus dem Kundenportal von Netz Burgenland
+   (32 Hex-Zeichen). Die Datei für den Lesekopf braucht zusätzlich
+   `api_encryption_key` und `ota_password`.
+3. **Kompilieren und flashen**, z.B. `esphome run ir-head-dlms.yaml` oder im
+   ESPHome Device Builder.
+4. In Home Assistant das neue ESPHome-Gerät übernehmen. Die Sensoren
+   (Spannung, Strom, Leistung, Energie, Winkel, Zählernummer) erscheinen
+   dort direkt und lassen sich ins Energie-Dashboard eintragen.
 
-| Punkt | Ergebnis |
-| --- | --- |
-| HDLC-Frame (`7E A0 LL CE FF 03 13 …`, HCS/FCS) | funktioniert |
-| Ende eines Telegramms erkennen | funktioniert über `receive_timeout` (Pause auf der Leitung); 120 Byte alle 5 s sind unkritisch |
-| LLC-Header `E6 E7 00` | funktioniert |
-| `general-glo-ciphering` mit Security Control `0x30` (AES-GCM mit Tag) | funktioniert; ohne `auth_key` wird der Tag übersprungen |
-| Werte den Sensoren zuordnen | **funktioniert nicht**, nur 2 von 14 Werten; mit [dlms_parser#29](https://github.com/esphome-libs/dlms_parser/pull/29) alle 14 |
-| Zeitstempel aus dem Nachrichtenkopf | wird verworfen ([dlms_parser#17](https://github.com/esphome-libs/dlms_parser/issues/17)) |
-| Optischer Lesekopf | kein Hindernis (UART 9600 8N1, bei Bedarf `inverted: true` am `rx_pin`) |
+Der entscheidende Teil der Konfiguration tauscht die Bibliothek aus:
 
-## Warum es nicht geht
+```yaml
+esp32:
+  framework:
+    type: esp-idf          # nötig für components:
+    components:
+      # Ersetzt dlms_parser 2.2.2 (von dlms_meter festgelegt) durch den Fork
+      # mit IDX/CNT, bis ESPHome eine solche Version mitbringt
+      - name: esphome/dlms_parser
+        source: https://github.com/r00tat/dlms_parser.git
+        ref: test/burgenland-e450
+```
+
+Der Branch `test/burgenland-e450` enthält den offenen Pull Request
+[esphome-libs/dlms_parser#29](https://github.com/esphome-libs/dlms_parser/pull/29)
+und einen Testfall für Burgenland. Danach ordnen 14 `custom_patterns` jedem
+Wert einen OBIS-Code zu (Tabelle unter [Zuordnung der Werte](#zuordnung-der-werte)).
+Die Sensoren beziehen sich auf diese Codes.
+
+Zu beachten:
+
+- **Ohne den Block kompiliert die Konfiguration trotzdem**, liefert aber
+  keine richtigen Werte. Die Version 2.2.2 ignoriert die Muster `IDX`/`CNT`
+  stillschweigend.
+- Das ESP-IDF-Build-System merkt sich den Stand des Branches im
+  Build-Verzeichnis. Neue Commits auf dem Branch holt erst
+  `esphome clean <datei>.yaml`.
+- Sobald ESPHome eine `dlms_parser`-Version mit `IDX`/`CNT` mitbringt, fällt
+  der Block weg; der Rest der Konfiguration bleibt gleich.
+- Der Zeitstempel des Zählers geht verloren
+  ([dlms_parser#17](https://github.com/esphome-libs/dlms_parser/issues/17));
+  Home Assistant verwendet die Empfangszeit.
+
+## Was `dlms_meter` beim E450 kann
+
+| Punkt | dlms_parser 2.2.2 (in ESPHome) | mit Fork / dlms_parser#29 |
+| --- | --- | --- |
+| HDLC-Frame (`7E A0 LL CE FF 03 13 …`, HCS/FCS) | funktioniert | funktioniert |
+| Ende eines Telegramms erkennen | über `receive_timeout` (Pause auf der Leitung) | gleich |
+| LLC-Header `E6 E7 00` | funktioniert | funktioniert |
+| `general-glo-ciphering` mit Security Control `0x30` (AES-GCM mit Tag) | funktioniert; ohne `auth_key` wird der Tag übersprungen | gleich |
+| Werte den Sensoren zuordnen | **nur 2 von 14 Werten** | **alle 14** |
+| Zeitstempel aus dem Nachrichtenkopf | wird verworfen | wird verworfen |
+| Optischer Lesekopf | UART 9600 8N1, bei Bedarf `inverted: true` am `rx_pin` | gleich |
+
+## Warum die Version in ESPHome nicht reicht
 
 Der E450 im Burgenland schickt nach dem Entschlüsseln eine
 `data-notification` mit einer flachen Struktur aus 14 Werten. Vor jedem Wert
@@ -101,7 +151,7 @@ das unkritisch.
    verschlüsseltem Inhalt und 12 Byte GCM-Tag. Entschlüsselt entsprechen die
    Werte denen, die diese Integration zur selben Zeit gemeldet hat.
 
-## Mit dlms_parser#29
+## Zuordnung der Werte
 
 Der Pull Request
 [esphome-libs/dlms_parser#29](https://github.com/esphome-libs/dlms_parser/pull/29)
@@ -129,17 +179,9 @@ Geprüft:
   `dlms_meter` festgelegten v2.2.2.
 - **Noch nicht** auf einem echten ESP32 am Zähler gelaufen.
 
-Die Konfiguration liegt in
-[examples/esphome-dlms-meter-burgenland.yaml](examples/esphome-dlms-meter-burgenland.yaml).
-Bis zu einem Release von `dlms_parser` bindet sie einen lokalen Checkout mit
-dem Pull Request als ESP-IDF-Komponente ein (`esp32: framework: components:`).
 Eine Änderung an der ESPHome-Komponente selbst ist nicht nötig: `dlms_meter`
-reicht `custom_patterns` unverändert an die Bibliothek weiter. Sobald ESPHome
-eine `dlms_parser`-Version mit `IDX`/`CNT` mitbringt, entfällt dieser Teil.
-
-Achtung: v2.2.2 ignoriert unbekannte Muster-Token stillschweigend. Mit der
-festgelegten Bibliothek kompiliert die Konfiguration also, liefert aber keine
-richtigen Werte.
+reicht `custom_patterns` unverändert an die Bibliothek weiter. Deshalb genügt
+es, die Bibliothek auszutauschen ([Einrichten](#einrichten)).
 
 Alternativ ordnet eine eigene ESPHome-Komponente die 14 Werte nach Position zu,
 wie [bernikr/esphome-wienernetze-smartmeter](https://github.com/bernikr/esphome-wienernetze-smartmeter)
