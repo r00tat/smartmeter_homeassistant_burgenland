@@ -20,7 +20,7 @@ ESP32-C6-MINI-1(U) (datasheet v1.5, table 3-1): 1/2/11/14/36-53 GND (49 = 3 x 3 
   13 IO1, 17 IO12/USB_D-, 18 IO13/USB_D+, 22 IO8, 23 IO9, 25 IO19, 27 IO21; 4/7/21/32-35 NC.
   GPIO19 = IR_RX (UART RX), GPIO1 = IR_TX (UART TX), GPIO21 = status LED, GPIO8/9 = strapping pull-ups,
   GPIO12/13 = USB Serial/JTAG. UART0 (GPIO16/17) is left alone: the ROM boot log would flash the IR LED.
-J1 USB-C:        A4B9/B4A9 VBUS, A1B12/B1A12 GND, A5 CC1, B5 CC2, A6/B6 D+, A7/B7 D-, 1-4 shell
+J1 USB-C:        A4B9/B4A9 VBUS, A1B12/B1A12 GND, A5 CC1, B5 CC2, A6/B6 D+, A7/B7 D-, 8-11 shell (all SMD)
 U2 USBLC6-2SC6:  1/6 I/O1, 3/4 I/O2, 2 GND, 5 VBUS
 U3 AP2112K-3.3:  1 VIN, 2 GND, 3 EN, 4 NC, 5 VOUT
 SW1/SW2 TS-1088: 1, 2
@@ -38,7 +38,7 @@ NETS: dict[str, list[tuple[str, str]]] = {
              # optical part (Volkszaehler +Ub)
              ("T1", "2"), ("C1", "1"), ("C2", "1"), ("C3", "1"), ("R4", "1"), ("R5", "1"), ("IC1", "5"),
              ("IC2", "5"), ("T2", "2")],
-    "GND": [("J1", "A1B12"), ("J1", "B1A12"), ("J1", "1"), ("J1", "2"), ("J1", "3"), ("J1", "4"),
+    "GND": [("J1", "A1B12"), ("J1", "B1A12"), ("J1", "8"), ("J1", "9"), ("J1", "10"), ("J1", "11"),
             ("U2", "2"), ("U3", "2"), ("C7", "2"), ("C8", "2"), ("C4", "2"), ("C5", "2"), ("C6", "2"),
             ("R10", "2"), ("R11", "2"), ("SW1", "2"), ("SW2", "2"), ("LED1", "2"), ("TP4", "1"),
             ("R1", "2"), ("T3", "2"), ("C1", "2"), ("C2", "2"), ("C3", "2"), ("R2", "2"), ("IC1", "3"),

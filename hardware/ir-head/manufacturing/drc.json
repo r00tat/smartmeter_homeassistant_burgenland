@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-02T23:06:24",
+    "date": "2026-12-03T08:51:58",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -40,7 +40,7 @@
                         "x": 6.45,
                         "y": 24.35
                     },
-                    "uuid": "72b967f7-274c-4630-872b-41711c0a252e"
+                    "uuid": "e08c7688-a0bc-44d6-9ac1-fe344eee476d"
                 }
             ],
             "severity": "warning",
@@ -55,7 +55,7 @@
                         "x": 27.25,
                         "y": 27.35
                     },
-                    "uuid": "b6505532-91e1-4ac1-8713-9f23dd120027"
+                    "uuid": "0f9267e5-016d-45a5-b7fd-f09c5d0dd973"
                 }
             ],
             "severity": "warning",
@@ -68,9 +68,9 @@
                     "description": "Pad A8 [<no net>] of J1 on F.Cu",
                     "pos": {
                         "x": 17.25,
-                        "y": 30.53
+                        "y": 30.75
                     },
-                    "uuid": "57e26b53-4511-434c-b0d6-9935e8a71c29"
+                    "uuid": "03c9ff81-4d0a-4278-8a63-3a165a77a3e3"
                 }
             ],
             "severity": "warning",
@@ -83,9 +83,9 @@
                     "description": "Pad B8 [<no net>] of J1 on F.Cu",
                     "pos": {
                         "x": 14.25,
-                        "y": 30.53
+                        "y": 30.75
                     },
-                    "uuid": "e280bbde-7ebf-4537-8a0c-6d649f789c63"
+                    "uuid": "6db2a907-b799-47fb-8ed6-871311d1878d"
                 }
             ],
             "severity": "warning",
@@ -100,7 +100,7 @@
                         "x": 10.1,
                         "y": 9.4
                     },
-                    "uuid": "202ffec7-cc09-45f8-80ba-92b38a63f844"
+                    "uuid": "7b8c1900-b1ad-4050-891c-71db179fc1b6"
                 }
             ],
             "severity": "warning",
@@ -115,7 +115,7 @@
                         "x": 10.1,
                         "y": 10.21
                     },
-                    "uuid": "216080d2-71d4-4866-9d8f-9150aa798fea"
+                    "uuid": "181185bc-bc59-4b0b-9155-8a68734f8f10"
                 }
             ],
             "severity": "warning",
@@ -130,7 +130,7 @@
                         "x": 10.1,
                         "y": 11.0
                     },
-                    "uuid": "c6be06ba-2056-435f-8c8c-ae753adabd2f"
+                    "uuid": "78df3194-0b43-404d-9e19-ba372d38d9ae"
                 }
             ],
             "severity": "warning",
@@ -145,7 +145,7 @@
                         "x": 10.1,
                         "y": 11.8
                     },
-                    "uuid": "19faaf98-0f87-4853-b89f-5c9a5bb4fa39"
+                    "uuid": "3fac3528-69b6-4a6f-ab74-80db435c80e1"
                 }
             ],
             "severity": "warning",
@@ -160,7 +160,7 @@
                         "x": 10.1,
                         "y": 13.4
                     },
-                    "uuid": "e70ad0d2-ec77-4b19-91d4-634d3b9852a5"
+                    "uuid": "80c47656-222e-4765-afe9-56e09e85ae60"
                 }
             ],
             "severity": "warning",
@@ -175,7 +175,7 @@
                         "x": 10.1,
                         "y": 14.21
                     },
-                    "uuid": "b1d47ee3-280a-4ee9-9b5e-33bee2da707b"
+                    "uuid": "c3f38a92-8cc3-4e07-9d11-d493086fe125"
                 }
             ],
             "severity": "warning",
@@ -190,7 +190,7 @@
                         "x": 11.2,
                         "y": 15.88
                     },
-                    "uuid": "7e3f6b59-93a2-488f-97d9-4f03c05accc8"
+                    "uuid": "b7aac02c-4c6b-4a71-84c8-2f43cbcc47bc"
                 }
             ],
             "severity": "warning",
@@ -205,7 +205,7 @@
                         "x": 13.6,
                         "y": 15.88
                     },
-                    "uuid": "19132800-8ea2-447f-a473-9815e9be2604"
+                    "uuid": "3ede09cf-cbd2-4f22-87db-a222fbda992b"
                 }
             ],
             "severity": "warning",
@@ -220,7 +220,7 @@
                         "x": 14.4,
                         "y": 15.88
                     },
-                    "uuid": "b440c5e1-0ff4-46c2-a40a-d76d651a4c3c"
+                    "uuid": "1b2d9ba1-aa71-4a38-912c-d451fd0b607e"
                 }
             ],
             "severity": "warning",
@@ -235,7 +235,7 @@
                         "x": 16.8,
                         "y": 15.88
                     },
-                    "uuid": "a326d91e-c027-407f-a2aa-69b1b47c1f45"
+                    "uuid": "9a1a5094-c312-46f5-8f4e-59a5412f615f"
                 }
             ],
             "severity": "warning",
@@ -250,7 +250,7 @@
                         "x": 17.6,
                         "y": 15.88
                     },
-                    "uuid": "ba56bc0a-0b52-4a83-8d2a-a2619ff792e0"
+                    "uuid": "513cd630-7a43-422c-a88e-a0372403a152"
                 }
             ],
             "severity": "warning",
@@ -265,7 +265,7 @@
                         "x": 18.4,
                         "y": 15.88
                     },
-                    "uuid": "19562438-47ab-4db2-bd59-4dfb94c5a248"
+                    "uuid": "7766bf17-b032-45da-ad0d-9821c517b757"
                 }
             ],
             "severity": "warning",
@@ -280,7 +280,7 @@
                         "x": 20.8,
                         "y": 15.88
                     },
-                    "uuid": "1fdcffad-920e-4926-9202-6ba11a09bd2c"
+                    "uuid": "cb6576a4-c36e-4ab3-bf93-e88e3b17ffad"
                 }
             ],
             "severity": "warning",
@@ -295,7 +295,7 @@
                         "x": 21.9,
                         "y": 14.21
                     },
-                    "uuid": "897a4096-faba-4ae6-aab0-2f12efc30001"
+                    "uuid": "e3d5f0ca-70a0-4f73-a860-047bae7f127b"
                 }
             ],
             "severity": "warning",
@@ -310,7 +310,7 @@
                         "x": 21.9,
                         "y": 12.61
                     },
-                    "uuid": "db8acd6e-4ae5-4464-8955-d9fda8406cc2"
+                    "uuid": "e1ee5c6f-e09b-4a3d-b676-1c0c13902a1e"
                 }
             ],
             "severity": "warning",
@@ -325,7 +325,7 @@
                         "x": 21.9,
                         "y": 11.8
                     },
-                    "uuid": "9a620a85-ab90-4a6b-8fc6-2aaceffa9bdd"
+                    "uuid": "88945784-1745-4e9b-a0be-9098f974ae86"
                 }
             ],
             "severity": "warning",
@@ -340,7 +340,7 @@
                         "x": 21.9,
                         "y": 11.01
                     },
-                    "uuid": "190f3c00-ab8a-4c60-8eba-ab72fe5b588f"
+                    "uuid": "c26c77e0-fc46-4285-ad55-78a014e564fd"
                 }
             ],
             "severity": "warning",
@@ -355,7 +355,7 @@
                         "x": 21.9,
                         "y": 10.21
                     },
-                    "uuid": "08dfe997-e065-4860-bcdb-0044de6f16ca"
+                    "uuid": "8426623a-0d8a-4264-91d1-b4ebe3465781"
                 }
             ],
             "severity": "warning",
@@ -370,7 +370,7 @@
                         "x": 21.9,
                         "y": 9.4
                     },
-                    "uuid": "e6bfae85-ef36-4618-8efd-40a7fb52840c"
+                    "uuid": "42567429-8fb8-43de-8e48-13c331678c19"
                 }
             ],
             "severity": "warning",
@@ -385,7 +385,7 @@
                         "x": 21.9,
                         "y": 8.61
                     },
-                    "uuid": "07daf6b4-19fe-4b77-9ad0-5c1b25b8f7db"
+                    "uuid": "bad8ef58-7bd5-4f21-b068-bdab4a75dffe"
                 }
             ],
             "severity": "warning",
@@ -400,7 +400,7 @@
                         "x": 21.9,
                         "y": 7.81
                     },
-                    "uuid": "7293af79-0c86-42b1-b208-32baa37da991"
+                    "uuid": "2c533393-9f94-4f9a-96a2-26d05afc298a"
                 }
             ],
             "severity": "warning",
@@ -415,7 +415,7 @@
                         "x": 21.9,
                         "y": 7.0
                     },
-                    "uuid": "32020def-9427-4b32-9068-f0a8ec789b8a"
+                    "uuid": "3c5e692d-9010-48b7-a00f-0381c5056d5b"
                 }
             ],
             "severity": "warning",
@@ -430,7 +430,7 @@
                         "x": 23.5,
                         "y": 30.45
                     },
-                    "uuid": "b755b5f6-8280-4ad5-b33e-4e8656f89e0d"
+                    "uuid": "63401da4-0207-4793-8822-87c158be2956"
                 }
             ],
             "severity": "warning",
@@ -449,15 +449,15 @@
                         "x": 21.567764,
                         "y": 37.0
                     },
-                    "uuid": "85b3a63d-c752-4b39-b6a7-1e68e05d447a"
+                    "uuid": "68613931-f420-4749-b2be-8ce5a7dcb715"
                 },
                 {
                     "description": "Segment of J1 on F.Silkscreen",
                     "pos": {
-                        "x": 11.53,
-                        "y": 38.09
+                        "x": 11.4,
+                        "y": 38.1
                     },
-                    "uuid": "a1cffd3a-ee5b-4165-86ca-745c780e53fb"
+                    "uuid": "3c8bb806-d020-4d11-b07f-d4da8fea5a74"
                 }
             ],
             "severity": "warning",
@@ -472,15 +472,15 @@
                         "x": 21.567764,
                         "y": 37.0
                     },
-                    "uuid": "85b3a63d-c752-4b39-b6a7-1e68e05d447a"
+                    "uuid": "68613931-f420-4749-b2be-8ce5a7dcb715"
                 },
                 {
                     "description": "Segment of J1 on F.Silkscreen",
                     "pos": {
-                        "x": 20.47,
-                        "y": 38.09
+                        "x": 20.6,
+                        "y": 36.48
                     },
-                    "uuid": "aed2b31a-c772-4ef2-b733-fadf7ab2b32d"
+                    "uuid": "52da8c23-eaf3-4f9b-910d-2ae8d884441e"
                 }
             ],
             "severity": "warning",
@@ -495,7 +495,7 @@
                         "x": 9.4,
                         "y": 1.0
                     },
-                    "uuid": "7f145a93-0e04-4966-8839-6ccaed255f9b"
+                    "uuid": "8dfd9e6f-771e-4d20-a1cc-554a19b62d46"
                 },
                 {
                     "description": "Segment of U1 on F.Silkscreen",
@@ -503,7 +503,7 @@
                         "x": 9.4,
                         "y": 0.0
                     },
-                    "uuid": "34567685-4ddc-425d-9688-03d98fdeedc1"
+                    "uuid": "63007e32-2d99-435c-8b2b-cea06285d98b"
                 }
             ],
             "severity": "warning",
@@ -518,7 +518,7 @@
                         "x": 9.4,
                         "y": 1.0
                     },
-                    "uuid": "7f145a93-0e04-4966-8839-6ccaed255f9b"
+                    "uuid": "8dfd9e6f-771e-4d20-a1cc-554a19b62d46"
                 },
                 {
                     "description": "Segment of U1 on F.Silkscreen",
@@ -526,7 +526,7 @@
                         "x": 9.4,
                         "y": 16.6
                     },
-                    "uuid": "36a7f780-edee-43ba-a476-00f275a10d31"
+                    "uuid": "a2b46dfa-49de-4b10-9b9a-36e118bd0964"
                 }
             ],
             "severity": "warning",
@@ -541,7 +541,7 @@
                         "x": 9.4,
                         "y": 0.0
                     },
-                    "uuid": "2287ce1d-1570-44d1-9781-1c0b9c4dabf3"
+                    "uuid": "191fa5cd-3007-4fce-b056-b3b911400a33"
                 },
                 {
                     "description": "Segment of U1 on F.Silkscreen",
@@ -549,7 +549,7 @@
                         "x": 22.6,
                         "y": 0.0
                     },
-                    "uuid": "5e49ced6-c6cc-43ed-b20a-dbe370584ed3"
+                    "uuid": "2b30dbb5-af21-4303-b85d-adc6413208bc"
                 }
             ],
             "severity": "warning",
@@ -564,7 +564,7 @@
                         "x": 8.4,
                         "y": 7.920227
                     },
-                    "uuid": "31b721f8-0d56-4af4-9376-89b73b04fc4a"
+                    "uuid": "ba71f639-ddeb-440b-834c-0050adbd38fc"
                 },
                 {
                     "description": "Circle of U1 on F.Silkscreen",
@@ -572,7 +572,7 @@
                         "x": 8.63,
                         "y": 6.92
                     },
-                    "uuid": "ed24dd82-ba55-4f0e-93f1-3f4e5c56b236"
+                    "uuid": "cc345bf7-5773-4f01-8f57-bfb029f2be9a"
                 }
             ],
             "severity": "warning",
@@ -587,7 +587,7 @@
                         "x": 9.4,
                         "y": 1.0
                     },
-                    "uuid": "7f145a93-0e04-4966-8839-6ccaed255f9b"
+                    "uuid": "8dfd9e6f-771e-4d20-a1cc-554a19b62d46"
                 },
                 {
                     "description": "Circle of U1 on F.Silkscreen",
@@ -595,14 +595,14 @@
                         "x": 9.4,
                         "y": 0.0
                     },
-                    "uuid": "5440be06-c6c4-45d5-9ffc-250f7d60e826"
+                    "uuid": "a1a86a7d-c433-4382-a838-3cc20aeee6db"
                 }
             ],
             "severity": "warning",
             "type": "silk_edge_clearance"
         },
         {
-            "description": "Footprint 'USB-C_SMD-TYPE-C-31-M-12_1' does not match copy in library 'ir_head'",
+            "description": "Footprint 'USB-C-SMD_TYPE-C-16P-USB4110-GF-A' does not match copy in library 'ir_head'",
             "items": [
                 {
                     "description": "Footprint J1",
@@ -610,7 +610,7 @@
                         "x": 16.0,
                         "y": 33.0
                     },
-                    "uuid": "2f97e761-9bb6-4274-93a4-fd52e26e8d50"
+                    "uuid": "20b77101-1e97-49f8-87d2-9d20df244731"
                 }
             ],
             "severity": "warning",
@@ -625,7 +625,7 @@
                         "x": 19.25,
                         "y": 22.09
                     },
-                    "uuid": "b5cd6bd0-4701-417c-a7cb-32b293f1c98e"
+                    "uuid": "ebfd5e42-75c8-4559-a979-44fe01227328"
                 },
                 {
                     "description": "PTH pad 1 [T1_E] of T1",
@@ -633,7 +633,7 @@
                         "x": 19.25,
                         "y": 23.27
                     },
-                    "uuid": "116e2aff-6b7e-45de-9bd1-7e45afbe5941"
+                    "uuid": "fcd39be4-1578-428c-aa5b-a196482367e0"
                 }
             ],
             "severity": "warning",
@@ -648,7 +648,7 @@
                         "x": 20.774,
                         "y": 21.1745
                     },
-                    "uuid": "691ae9c0-608c-48fc-adf2-40a51e5296e8"
+                    "uuid": "ae98e070-d9e4-49c8-8b8c-60e14202b414"
                 },
                 {
                     "description": "PTH pad 2 [+3V3] of T1",
@@ -656,7 +656,7 @@
                         "x": 19.25,
                         "y": 20.73
                     },
-                    "uuid": "81df7d96-a0f0-422d-af1c-5fb03dcf05b9"
+                    "uuid": "00be9840-22fa-4bbf-ac1e-8324e914611a"
                 }
             ],
             "severity": "warning",

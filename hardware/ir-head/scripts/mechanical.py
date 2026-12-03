@@ -25,12 +25,18 @@ THICKNESS = 1.6
 HEIGHTS = {
     "U1": (2.4, "ESP32-C6-MINI-1 datasheet v1.5 fig. 10-1 (2.40 +- 0.15)"),
     "U1_1U": (3.25, "MINI-1U incl. U.FL socket, datasheet fig. 10-2 (2.40 + 0.85), approx"),
-    "J1": (3.3, "USB-C TYPE-C-31-M-12, approx"),
+    "J1": (3.26, "USB-C GCT USB4110-GF-A, drawing: 3.16 shell + 0.10 standoff"),
     "SW": (2.0, "TS-1088-AR02016 (H2.0), plunger top"),
     "SMD": (1.5, "all other top parts (SOT-23, 0603/0805/1206)"),
     "T1": (4.85, "SFH 309 FA-4 body above the seating plane, EasyEDA model, approx"),
     "D1": (5.2, "IR204C-A (3 mm) body above the seating plane, EasyEDA model, approx"),
 }
+
+
+# GCT USB4110 drawing: shell 8.94 wide, 7.35 long, front face 5.10 mm in front of the footprint origin
+USB_W = 8.94
+USB_LEN = 7.35
+USB_FRONT = 5.10
 
 
 def rel(x: float, y: float) -> dict:
@@ -94,10 +100,15 @@ def main() -> int:
                                                      "in the tongue end of the housing"},
         },
         "top_side": {
-            "usb_c_J1": {**part("J1"), "height": HEIGHTS["J1"][0],
-                         "front_face_y": round(j1.y + 5.09, 2), "opening_width": 8.94, "opening_height": 3.26,
-                         "note": "receptacle front overhangs the flat edge by about 1.1 mm (EasyEDA model); "
-                                 f"housing opening about 10 x 4.5 mm centred on x = {j1.x:.1f}, plug body needs 12.5 x 7 mm"},
+            "usb_c_J1": {**part("J1"), "part": "GCT USB4110-GF-A (LCSC C5143397)", "height": HEIGHTS["J1"][0],
+                         "front_face_y": round(j1.y + USB_FRONT, 2), "rear_y": round(j1.y + USB_FRONT - USB_LEN, 2),
+                         "x": [round(j1.x - USB_W / 2, 2), round(j1.x + USB_W / 2, 2)],
+                         "opening_width": USB_W, "opening_height": HEIGHTS["J1"][0],
+                         "peg_holes": [rel(j1.x + sx * 2.89, j1.y - 1.18) for sx in (-1, 1)],
+                         "note": "all-SMD shell (4 tabs on the top side): nothing of J1 reaches the bottom side; "
+                                 "the two plastic pegs end 0.63 mm into the 1.6 mm board (NPTH 0.65 mm). Receptacle "
+                                 f"front overhangs the flat edge by {j1.y + USB_FRONT - FLAT_Y:.1f} mm; housing opening "
+                                 f"about 10 x 4.5 mm centred on x = {j1.x:.1f}, plug body needs 12.5 x 7 mm"},
             "reset_SW1": {**part("SW1"), "height": HEIGHTS["SW"][0], "note": "4 x 3 mm, plunger 2.0 mm high"},
             "boot_SW2": {**part("SW2"), "height": HEIGHTS["SW"][0], "note": "4 x 3 mm, plunger 2.0 mm high"},
             "status_led_LED1": {**part("LED1"), "note": "0805 yellow; light pipe or 1.5 mm hole above it"},

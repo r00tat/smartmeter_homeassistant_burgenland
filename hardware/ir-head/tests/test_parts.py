@@ -124,3 +124,30 @@ def test_mini_1u_land_pattern_matches_mini_1():
         # numbered signal pads must keep their number; the 1U names its ground pads 49..61, ours 49..53
         if int(name) <= 48:
             assert hit[0][0] == name
+
+
+def _board_xy(part, x: float, y: float) -> tuple[float, float]:
+    """Footprint pad position -> board position (KiCad: rotation counter-clockwise on screen, y down)."""
+    if part.side == "bottom":
+        x = -x
+    a = math.radians(part.rot)
+    return part.x + x * math.cos(a) + y * math.sin(a), part.y - x * math.sin(a) + y * math.cos(a)
+
+
+@needs_lib
+def test_no_through_hole_joints_under_the_magnet():
+    """Inside the bottom keepout only the optics have holes; J1 may add its two unplated plastic peg holes."""
+    pegs = 0
+    for part in PARTS:
+        if part.ref in ("T1", "D1"):
+            continue
+        for m in PAD.finditer((LIB / f"{part.footprint}.kicad_mod").read_text()):
+            if m.group(2) not in ("thru_hole", "np_thru_hole"):
+                continue
+            x, y = _board_xy(part, float(m.group(4)), float(m.group(5)))
+            edge = math.hypot(x - CX, y - CY) - max(float(m.group(6)), float(m.group(7))) / 2
+            if edge >= MAGNET_KEEPOUT_R:
+                continue
+            assert part.ref == "J1" and m.group(1) == "", f"{part.ref} pad {m.group(1)!r} at r = {edge:.2f} mm"
+            pegs += 1
+    assert pegs <= 2

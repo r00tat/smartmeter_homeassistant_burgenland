@@ -7,6 +7,8 @@ Writes kicad/lib/ir_head.{pretty,kicad_sym,3dshapes} and kicad/lib/footprints.js
 footprint name), which parts.py loads. Also fetches the ESP32-C6-MINI-1U (only to compare its land
 pattern with the MINI-1 in the tests), fixes the centre ground pads of the MINI-1 footprint to the
 datasheet land pattern, copies the KiCad test pad footprint and downloads the Espressif module STEP models.
+The USB-C receptacle (GCT USB4110-GF-A) has no model anywhere fetchable; scripts/usb_c_model.py builds a
+simplified one from the GCT drawing (needs uv; build123d is installed on the fly).
 """
 
 import json
@@ -59,6 +61,49 @@ def fix_module_centre_pads(path: Path) -> None:
     print(f"{path.name}: centre pads moved to the datasheet grid ({CENTRE_PITCH:.3f} mm)")
 
 
+USB_C_LCSC = "C5143397"
+USB_C_MODEL = "USB4110-GF-A.step"
+# The model is built in the footprint frame, so no offset/rotation (see scripts/usb_c_model.py)
+USB_C_MODEL_BLOCK = (
+    f'\t(model "${{KIPRJMOD}}/lib/ir_head.3dshapes/{USB_C_MODEL}"\n'
+    "\t\t(offset (xyz 0 0 0))\n\t\t(scale (xyz 1 1 1))\n\t\t(rotate (xyz 0 0 0))\n\t)\n"
+)
+
+
+def add_usb_c_model_ref(path: Path) -> None:
+    """Reference the own USB4110 model from its footprint (EasyEDA ships none)."""
+    text = path.read_text(encoding="utf-8")
+    if "(model " in text:
+        return
+    text = text.rstrip()
+    assert text.endswith(")")
+    path.write_text(text[:-1].rstrip() + "\n" + USB_C_MODEL_BLOCK + ")\n", encoding="utf-8")
+
+
+# GCT's land pattern leaves only 0.17 mm between the 0.65 mm peg holes and the inner ends of the
+# A1B12/B1A12/A4B9/B4A9 pads (y -2.25, 1.15 mm long). Trim those pads by 0.10 mm at the inner end
+# (the solder tail sits at the outer end) to get 0.27 mm >= the 0.25 mm hole clearance rule.
+USB_C_POWER_PAD = re.compile(r"\(pad (A1B12|B1A12|A4B9|B4A9) smd rect \(at ([-\d.]+) -2\.25 0\.00\) \(size 0\.600 1\.150\)")
+
+
+def trim_usb_c_power_pads(path: Path) -> None:
+    """Shorten the four wide USB-C pads at the peg side (idempotent)."""
+    text, n = USB_C_POWER_PAD.subn(lambda m: f"(pad {m.group(1)} smd rect (at {m.group(2)} -2.30 0.00) (size 0.600 1.050)",
+                                   path.read_text(encoding="utf-8"))
+    if n:
+        path.write_text(text, encoding="utf-8")
+        print(f"{path.name}: {n} power pads trimmed by 0.10 mm (peg hole clearance)")
+
+
+def build_usb_c_model() -> None:
+    """Build the simplified USB4110 STEP model (own work, CC BY-SA like the board)."""
+    target = LIBDIR / "ir_head.3dshapes" / USB_C_MODEL
+    if target.exists():
+        return
+    subprocess.run(["uv", "run", "--python", "3.13", "--with", "build123d", "python",
+                    str(HW / "scripts" / "usb_c_model.py"), str(target)], check=True)
+
+
 def download_module_models() -> None:
     """Espressif module STEP models (EasyEDA has none); not committed, see .gitignore."""
     for fname, url in MODULE_MODELS.values():
@@ -90,6 +135,7 @@ def fetch_models_only(exe: list[str]) -> int:
             return 1
         print(f"{code}\t{'no 3D model' if 'No 3D model' in out else '3D ok'}")
     download_module_models()
+    build_usb_c_model()
     missing = sorted(
         name
         for mod in (LIBDIR / "ir_head.pretty").glob("*.kicad_mod")
@@ -137,7 +183,10 @@ def main() -> int:
     pretty = LIBDIR / "ir_head.pretty"
     shutil.copy(SYS_FP / "TestPoint.pretty" / f"{TP_FP}.kicad_mod", pretty / f"{TP_FP}.kicad_mod")
     fix_module_centre_pads(pretty / f"{mapping[MODULE_FP_LCSC]}.kicad_mod")
+    add_usb_c_model_ref(pretty / f"{mapping[USB_C_LCSC]}.kicad_mod")
+    trim_usb_c_power_pads(pretty / f"{mapping[USB_C_LCSC]}.kicad_mod")
     download_module_models()
+    build_usb_c_model()
     # easyeda2kicad writes absolute 3D model paths; make them project-relative (projects live in kicad/)
     shapes = str(LIBDIR / "ir_head.3dshapes")
     for mod in pretty.glob("*.kicad_mod"):

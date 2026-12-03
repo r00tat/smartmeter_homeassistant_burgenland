@@ -425,11 +425,39 @@
     0.0,
     11.0
    ],
-   "height": 3.3,
-   "front_face_y": 38.09,
+   "part": "GCT USB4110-GF-A (LCSC C5143397)",
+   "height": 3.26,
+   "front_face_y": 38.1,
+   "rear_y": 30.75,
+   "x": [
+    11.53,
+    20.47
+   ],
    "opening_width": 8.94,
    "opening_height": 3.26,
-   "note": "receptacle front overhangs the flat edge by about 1.1 mm (EasyEDA model); housing opening about 10 x 4.5 mm centred on x = 16.0, plug body needs 12.5 x 7 mm"
+   "peg_holes": [
+    {
+     "board": [
+      13.11,
+      31.82
+     ],
+     "optic": [
+      -2.89,
+      9.82
+     ]
+    },
+    {
+     "board": [
+      18.89,
+      31.82
+     ],
+     "optic": [
+      2.89,
+      9.82
+     ]
+    }
+   ],
+   "note": "all-SMD shell (4 tabs on the top side): nothing of J1 reaches the bottom side; the two plastic pegs end 0.63 mm into the 1.6 mm board (NPTH 0.65 mm). Receptacle front overhangs the flat edge by 1.1 mm; housing opening about 10 x 4.5 mm centred on x = 16.0, plug body needs 12.5 x 7 mm"
   },
   "reset_SW1": {
    "ref": "SW1",
@@ -478,7 +506,7 @@
    ],
    "note": "0805 yellow; light pipe or 1.5 mm hole above it"
   },
-  "max_component_height": 3.3,
+  "max_component_height": 3.26,
   "other_smd_height": 1.5
  },
  "bottom_side": {
