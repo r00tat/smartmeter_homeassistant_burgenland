@@ -1,6 +1,9 @@
 {
   "domain": "smartmeter_at",
   "name": "Smartmeter Austria",
+  "categories": [
+    "energy.meters_monitoring"
+  ],
   "codeowners": [
     "@r00tat"
   ],
