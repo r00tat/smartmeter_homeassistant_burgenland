@@ -1,0 +1,8 @@
+# Same rules as hardware/ir-head (and the repository), with its test exemptions for enclosure/tests
+extend = "../ruff.toml"
+
+[lint.per-file-ignores]
+"tests/*" = [
+    "D101", # Missing docstring in public class
+    "D103", # Missing docstring in public function
+]

@@ -1,0 +1,4 @@
+# generated intermediates (STEP exports of the enclosure are large and not committed)
+*.step
+*.stp
+__pycache__/
