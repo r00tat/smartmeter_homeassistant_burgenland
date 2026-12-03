@@ -122,7 +122,7 @@ Requirements:
 ```sh
 cd hardware/ir-head
 KPY=/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3
-python3 scripts/fetch_footprints.py             # EasyEDA footprints/symbols/models + Espressif STEP models
+python3 scripts/fetch_footprints.py             # EasyEDA footprints/symbols/models, Espressif STEPs, USB-C model (uv)
 $KPY scripts/build_pcb.py                        # board from parts.py/netlist.py, DSN for Freerouting
 $KPY scripts/route.py ~/.cache/freerouting/freerouting-2.5.0.jar
 python3 scripts/make_schematic.py                # label-based schematic
@@ -134,7 +134,8 @@ uv run --with pytest pytest -q tests
 Notes:
 
 - 3D data is not committed (`.gitignore`): the part models (`kicad/lib/ir_head.3dshapes/`) come
-  from EasyEDA/LCSC and Espressif, the board STEPs (`step/`) from `export.py`. For a fresh
+  from EasyEDA/LCSC and Espressif, the USB-C model from `scripts/usb_c_model.py` (simplified, after
+  the GCT drawing), the board STEPs (`step/`) from `export.py`. For a fresh
   checkout `python3 scripts/fetch_footprints.py --models-only` fetches just the models for the
   committed footprints, `python3 scripts/export.py --step-only` builds just the STEPs.
   `.github/workflows/hardware-3d.yml` does both in KiCad's Docker image and every release

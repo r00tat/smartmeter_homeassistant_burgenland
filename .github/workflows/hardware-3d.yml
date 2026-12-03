@@ -58,7 +58,8 @@ jobs:
           ir-head-ext-antenna.step  ESP32-C6-MINI-1U (U.FL, external antenna)
           Board design: CC BY-SA 4.0, see hardware/ir-head/LICENSE.
           The embedded part models come from EasyEDA/LCSC and Espressif and
-          remain subject to their respective terms.
+          remain subject to their respective terms; the USB-C model is a
+          simplified one built from the GCT USB4110 drawing.
           EOF
           ls -l dist
 

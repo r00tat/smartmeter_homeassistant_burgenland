@@ -215,6 +215,17 @@ emitter at +3V3) → T2 saturates → D1 lights, with R2 180 Ω limiting the cur
 - R10 and R11 (5.1 kΩ on CC1/CC2) identify the board as a sink, so it gets 5 V from any USB-C source.
 - USBLC6-2SC6 protects the D+/D- lines and VBUS against ESD.
 - F1 (500 mA hold, PTC) limits the current from the host.
+- J1 is a GCT USB4110-GF-A: USB 2.0, 16 pins, and its shell is soldered with four SMD tabs on the
+  top side. Receptacles with through-hole shell legs (such as the TYPE-C-31-M-12 used before) put
+  solder joints on the bottom inside the magnet ring. The USB4110 only has two plastic locating pegs
+  (NPTH 0.65 mm, r ≈ 10.2 mm from the optical centre). They end 0.63 mm into the 1.6 mm board, so
+  nothing comes out on the meter side. The footprint keeps GCT's land pattern, except that the four
+  wide VBUS/GND pads are 0.10 mm shorter at the peg end. That gives 0.27 mm between pad and peg hole,
+  above the 0.25 mm rule.
+- No 3D model of the USB4110 can be fetched (none at EasyEDA/LCSC or in the KiCad library, and GCT's
+  download blocks scripts). `scripts/usb_c_model.py` builds a simplified model from the GCT drawing
+  (shell, opening, tabs, pegs) in the footprint frame, so its front face sits exactly at the
+  courtyard front (y + 5.10 mm).
 - Native USB Serial/JTAG of the ESP32-C6 (GPIO12/13) handles flashing and logs, so no USB-UART chip is
   needed.
 
@@ -287,17 +298,18 @@ It meets IEC d<sub>a</sub> ≥ 28 mm only approximately: 26.75 mm is 1.25 mm sma
 size of commercial and DIY heads and holds well on L+G E450 ports. A 30 × 16 × 5 mm ring also fits the
 disc if you want strict IEC compliance (housing change only).
 
-Board-side keepout: on the bottom, nothing but the optics within r = 13.9 mm. On the top, no
-restriction.
+Board-side keepout: on the bottom, nothing but the optics within r = 13.9 mm. That includes solder
+joints of through-hole parts. `tests/test_parts.py` checks that every hole inside that radius belongs
+to T1, D1, a via or an NPTH peg of J1. On the top, no restriction.
 
-## Parts (JLCPCB, checked 02.12.2026 with `scripts/jlc_stock.py check` and `pcba`)
+## Parts (JLCPCB, checked 02.12.2026 with `scripts/jlc_stock.py check` and `pcba`; J1 on 03.12.2026)
 
 | Ref | Part | LCSC | Mount |
 | --- | --- | --- | --- |
 | U1 | ESP32-C6-MINI-1-H4 / MINI-1U-H4 | C6553337 / C20627095 | SMD |
 | U2 | USBLC6-2SC6 | C2687116 | SMD |
 | U3 | AP2112K-3.3TRG1 | C51118 | SMD |
-| J1 | USB-C TYPE-C-31-M-12 | C165948 | SMD |
+| J1 | USB-C GCT USB4110-GF-A (all-SMD shell) | C5143397 (3069 in stock) | SMD |
 | F1 | PTC 500 mA (nSMD050) | C69688 | SMD |
 | SW1, SW2 | TS-1088-AR02016 4 × 3 mm | C720477 | SMD |
 | LED1 | KT-0805Y yellow | C2296 | SMD |
@@ -331,6 +343,6 @@ PT204-6B family; check its sensitivity, because R1 may need changing.
 
 The 10 warnings break down as follows:
 
-- 7 × silkscreen clipped at the board edge: the U1 and J1 courtyard silk run up to the edge by design.
+- 7 × silkscreen clipped at the board edge: the U1 and J1 silk runs up to the edge by design.
 - 2 × T1 bottom silkscreen over its own pads.
-- 1 × J1 differs from the library copy: its locating pegs were changed to NPTH.
+- 1 × J1 differs from the library copy: `build_pcb.py` turns its two locating peg holes into NPTH.
