@@ -35,12 +35,33 @@ def test_ext_antenna_board_fits(parts, board_ext_antenna, name):
     assert vol < LIMIT
 
 
-def test_usb_receptacle_from_footprint(parts, params):
-    # the KiCad STEP places the USB-C model about 2.5 mm too far inboard; check the footprint position
+def test_usb_receptacle_outline(parts, params):
+    """The receptacle outline from the footprint/params is clear of base and covers."""
     rec = enclosure.box(params.usb_x[0], params.usb_y[0], params.board_t,
                         params.usb_x[1], params.usb_y[1], params.usb_top_z)
     for name in ("base", "cover", "cover-ext-antenna"):
         assert (parts[name] & rec).volume < LIMIT, name
+
+
+@pytest.mark.parametrize("fixture", ["board_pcb_antenna", "board_ext_antenna"])
+def test_usb_receptacle_model_matches_opening(request, params, fixture):
+    """The STEP USB-C model sits where the housing expects it: front face just outside the wall."""
+    solids = request.getfixturevalue(fixture)
+    shell = [s for s in solids
+             if params.usb_top_z - 0.2 < s.bounding_box().max.Z
+             and params.usb_x[0] - 0.5 < s.bounding_box().min.X
+             and params.usb_x[1] + 0.5 > s.bounding_box().max.X
+             and params.flat_y > s.bounding_box().min.Y]
+    assert shell, "USB-C model not found"
+    bb = shell[0].bounding_box()
+    assert pytest.approx(params.usb_y[0], abs=0.05) == bb.min.Y
+    assert pytest.approx(params.usb_top_z, abs=0.05) == bb.max.Z
+    wall_face = params.flat_y - params.outer_offset
+    assert 0.0 <= wall_face - bb.min.Y <= 0.3  # plug overmold reaches the receptacle face
+    # the receptacle front lies fully inside the plug opening
+    cx = params.optic_center[0]
+    assert cx - params.usb_open_w / 2 <= bb.min.X and cx + params.usb_open_w / 2 >= bb.max.X
+    assert params.usb_open_zc + params.usb_open_h / 2 >= bb.max.Z
 
 
 def test_sma_bulkhead_body_clears(parts, params, board_ext_antenna):

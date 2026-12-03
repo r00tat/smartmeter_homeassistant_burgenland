@@ -19,7 +19,7 @@ meter's optical port with a ring magnet, as IEC 62056-21 describes.
 | STL | Count | What it is |
 | --- | --- | --- |
 | `stl/base.stl` | 1 | Meter side: flat face, magnet pocket, optics windows, the floor the board rests on, side wall with four snap cantilevers |
-| `stl/spacer.stl` | 1 | 0.6 mm insulating ring between magnet and board, with a key tab towards USB-C |
+| `stl/spacer.stl` | 1 | 0.6 mm insulating ring between magnet and board (fits either way round) |
 | `stl/cover.stl` | 1 | User side for the PCB-antenna board (ESP32-C6-MINI-1) |
 | `stl/cover-ext-antenna.stl` | 1 (instead of `cover`) | Taller cover for the MINI-1U board, with a Ø 6.6 mm hole for an SMA/RP-SMA bulkhead |
 
@@ -52,9 +52,9 @@ width is exactly the IEC 62056-21 guidance for the head (≤ 34 mm wide, ≤ 45 
   is the opaque light barrier: there is no path from D1 to T1 inside the housing. Seen from the meter,
   the receiver (RX, T1) is left and the transmitter (TX, D1) is right, as IEC 62056-21 shows.
 - **Board support:** the board lies flat on the base (the bottom keep-out inside r = 13.9 mm only
-  carries the optics, which sit in the bores). Reliefs leave room for the four USB-C shell pads on the
-  bottom side, and an air pocket 1.2 mm deep under the antenna end of the tongue keeps the test pads
-  free and reduces plastic below the antenna.
+  carries the optics, which sit in the bores; the all-SMD USB-C receptacle puts nothing on the meter
+  side). An air pocket 1.2 mm deep under the antenna end of the tongue keeps the test pads free and
+  reduces plastic below the antenna.
 - **Joining: snap fit.** Four cantilevers (5 mm wide, about 6 mm long) are cut free in the base wall at
   30°, 150°, 210° and 330°. A barb on each one catches a window in the cover's inner skirt. The skirt
   presses the board rim down (rim contact 0.4 mm). I chose snaps over 2 × M2 screws for two reasons.
@@ -94,9 +94,7 @@ FDM, 0.4 mm nozzle, 0.2 mm layers. The STLs are already in print orientation:
 ## Assembly
 
 1. Push the magnet into the base pocket (either side up).
-2. Put the spacer on the magnet, with the key tab in the notch towards the USB-C opening. The tab lines
-   up the small recesses with the USB-C shell legs. **Trim the shell legs on the bottom of the board
-   flush (≤ 0.3 mm)**, because two of them sit above the magnet.
+2. Put the spacer on the magnet (either side up).
 3. Insert T1 and D1 from the bottom side of the board, but do not solder them yet.
 4. Lay the board into the base, USB-C at the opening, with the optics in their bores. The board pushes
    the four snap cantilevers outwards and clicks in below the barbs.
@@ -144,7 +142,7 @@ All parameters sit in the `Params` dataclass at the top of `enclosure.py`:
 as the magnet. All intersection volumes are 0.000 mm³ (limit 0.001 mm³). Further checks:
 
 - the parts against each other;
-- the USB-C receptacle at its footprint position;
+- the USB-C receptacle outline and its STEP model against the wall and the plug opening;
 - a stand-in for the SMA bulkhead body against the MINI-1U board and the external-antenna cover.
 
 `tests/test_dimensions.py` checks:
@@ -163,13 +161,10 @@ as the magnet. All intersection volumes are 0.000 mm³ (limit 0.001 mm³). Furth
 - **Optics depth stops** use the body and flange lengths of the EasyEDA models (D1 5.29 / 1.1 mm,
   T1 4.94 / 0.9 mm). Measure your parts and adjust `optics` if they differ. The D1 model body is
   0.25 mm off its pad centre, so the bores are Ø 3.6 instead of 3.4 mm.
-- **USB-C position:** in the KiCad STEP export, the USB-C model sits about 2.5 mm further inboard and
-  0.9 mm lower than the footprint's fab outline (front face at board y = 35.6 instead of 38.09). The
-  housing follows the footprint (front at 38.09; the wall face is 0.1 mm behind it), and the 12.6 ×
-  7 mm opening leaves the plug free in both cases. Check this on the first board.
-- **USB-C shell legs** have bottom pads at r ≈ 10.3 and 14.2 mm from the optical centre, inside the
-  magnet area and the "optics only" bottom keep-out. The spacer has 0.4 mm deep recesses there, which
-  leave 0.2 mm of plastic, so trim the legs flush.
+- **USB-C (GCT USB4110-GF-A):** front face at board y = 38.10, 1.1 mm beyond the flat edge; the wall
+  face is 0.1 mm behind it, so the plug overmold reaches the receptacle. `tests/test_fit.py` checks
+  the STEP model against this and against the 12.6 × 7 mm opening. Check the plug fit on the first
+  board.
 - **Snap fit strength** (PETG, 0.5 mm barb, about 0.4 mm engagement) is calculated, not tested. If the
   cover sits loose, raise `barb_depth` to 0.6. If it is too stiff, lower `hook_root_z` (longer
   cantilevers).

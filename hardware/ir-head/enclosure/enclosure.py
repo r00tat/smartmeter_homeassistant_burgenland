@@ -68,14 +68,10 @@ class Params:
         ("D1_tx", -3.25, 5.285, 1.1),  # IR204C-A, flange about 4.0 x 3.5
         ("T1_rx", 3.25, 4.935, 0.9),  # SFH 309 FA-4, flange about 3.8 x 3.4
     )
-    # bottom-side pads of the four USB-C shell legs (THT), STEP frame centres. The rear pair lies
-    # inside the magnet ring area, so the spacer has blind recesses there.
-    usb_pads: tuple[tuple[float, float], ...] = (
-        (11.67, -35.47), (20.33, -35.47), (11.67, -31.29), (20.33, -31.29))
-    usb_pad_size: tuple[float, float] = (1.2, 2.0)
-    # USB-C receptacle from the footprint fab outline (front face at board y 38.09)
+    # USB-C receptacle GCT USB4110-GF-A (all SMD, nothing on the meter side), shell outline;
+    # front face at board y 38.10
     usb_x: tuple[float, float] = (11.53, 20.47)
-    usb_y: tuple[float, float] = (-38.09, -30.74)
+    usb_y: tuple[float, float] = (-38.10, -30.75)
     usb_top_z: float = 1.6 + 3.26
     # RESET / BOOT / LED (STEP frame) and the switch plunger top
     reset_xy: tuple[float, float] = (4.4, -18.2)
@@ -113,7 +109,6 @@ class Params:
 
     # --- tongue recess under the antenna / test pads ---
     tongue_recess_depth: float = 1.2
-    usb_pad_relief_depth: float = 1.0
 
     # --- USB-C opening (plug overmold clearance) ---
     usb_open_w: float = 12.6
@@ -141,11 +136,6 @@ class Params:
     barb_z: float = 2.45  # lower (catch) face of the barb
     barb_h: float = 0.8
     window_margin: float = 0.05
-
-    # --- spacer key ---
-    key_w: float = 2.0
-    key_r: float = 14.0
-    pad_relief: float = 0.4  # blind recess depth in the spacer at the USB pads
 
     # --- external antenna cover ---
     ext_antenna: bool = False
@@ -279,16 +269,6 @@ def usb_opening(p: Params):
                cx + p.usb_open_w / 2, p.flat_y + 1.0, p.usb_open_zc + p.usb_open_h / 2)
 
 
-def usb_pad_reliefs(p: Params, z0: float, z1: float, grow: float = 0.4):
-    """Relief pockets over the bottom-side USB-C shell pads."""
-    w, h = p.usb_pad_size
-    shapes = None
-    for x, y in p.usb_pads:
-        b = box(x - w / 2 - grow, y - h / 2 - grow, z0, x + w / 2 + grow, y + h / 2 + grow, z1)
-        shapes = b if shapes is None else shapes + b
-    return shapes
-
-
 # ---------------------------------------------------------------- parts
 def magnet(p: Params = DEFAULT):
     """Ring magnet in its assembled position (resting on the pocket floor)."""
@@ -300,10 +280,6 @@ def spacer(p: Params = DEFAULT):
     """Insulating ring between magnet and board, in its assembled position."""
     ring = Circle(p.pocket_ro - 0.1) - Circle(p.pocket_ri + 0.1)
     part = at_center(p, prism(ring, -p.spacer_t, 0.0))
-    # key tab towards USB-C so the pad recesses line up with the USB shell pads
-    tab = at_center(p, prism(Pos(0, -(p.pocket_ro - 0.5 + p.key_r) / 2) * Rectangle(p.key_w, p.key_r - p.pocket_ro + 0.5), -p.spacer_t, 0.0))
-    part += tab
-    part -= usb_pad_reliefs(p, -p.pad_relief, 0.1)
     return part
 
 
@@ -317,9 +293,6 @@ def base(p: Params = DEFAULT):
     # magnet pocket (open towards the board, closed by the spacer)
     ring = Circle(p.pocket_ro) - Circle(p.pocket_ri)
     part -= at_center(p, prism(ring, p.z_pocket_bottom, 0.5))
-    # notch for the spacer key
-    key = Pos(0, -(p.pocket_ro - 0.5 + p.key_r + 0.15) / 2) * Rectangle(p.key_w + 0.3, p.key_r + 0.15 - p.pocket_ro + 0.5)
-    part -= at_center(p, prism(key, -p.spacer_t - 0.05, 0.5))
 
     # optics: through bores plus flange counterbores that act as depth stops
     for _name, dx, body_len, flange_h in p.optics:
@@ -332,9 +305,6 @@ def base(p: Params = DEFAULT):
     rec = Pos(cx, -4.4) * Rectangle(p.tongue_w - 2.0, 7.2)
     rec -= Pos(*p.optic_center) * Circle(p.pocket_ro + 0.6)
     part -= prism(rec, -p.tongue_recess_depth, 0.5)
-
-    # reliefs under the USB-C shell pads (solder, protruding legs)
-    part -= usb_pad_reliefs(p, -p.usb_pad_relief_depth, 0.5)
 
     # snap-fit cantilevers in the side wall
     rmid = p.wall_ri + p.wall / 2
