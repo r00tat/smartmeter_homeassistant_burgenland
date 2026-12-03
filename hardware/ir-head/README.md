@@ -32,7 +32,7 @@ hardware/ir-head/
   kicad/                      ir-head.kicad_pro/.kicad_pcb/.kicad_sch + lib/ (generated)
   manufacturing/              Gerber zip, JLC BOM (2 variants), JLC CPL, generic BOM, drc.json, erc.json
   images/                     renders, schematic PDF
-  step/                       ir-head.step, ir-head-ext-antenna.step
+  step/                       ir-head.step, ir-head-ext-antenna.step (generated, not committed)
 ```
 
 ## Antenna variants
@@ -129,7 +129,12 @@ uv run --with pytest pytest -q tests
 
 Notes:
 
-- The Espressif module STEP models are downloaded, not committed (`.gitignore`).
+- 3D data is not committed (`.gitignore`): the part models (`kicad/lib/ir_head.3dshapes/`) come
+  from EasyEDA/LCSC and Espressif, the board STEPs (`step/`) from `export.py`. For a fresh
+  checkout `python3 scripts/fetch_footprints.py --models-only` fetches just the models for the
+  committed footprints, `python3 scripts/export.py --step-only` builds just the STEPs.
+  `.github/workflows/hardware-3d.yml` does both in KiCad's Docker image and every release
+  attaches the result as `ir-head-3d.zip`.
 - `route.py` retries Freerouting until no connection is unrouted and the ground pour is in one piece.
 
 ## License and attribution

@@ -185,7 +185,7 @@ def _model_block(variant: str) -> str:
             f"\t\t\t(rotate\n\t\t\t\t(xyz {rx:g} {ry:g} {rz:g})\n\t\t\t)\n\t\t)")
 
 
-def ext_antenna_variant() -> None:
+def ext_antenna_variant(render: bool = True) -> None:
     """Render and STEP with the MINI-1U model (temporary board copy, same layout)."""
     src = PCB.read_text(encoding="utf-8")
     pattern = re.compile(r'\(model "[^"]*/' + re.escape(MODULE_MODELS["pcb-antenna"][0]) + r'"(?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)')
@@ -197,21 +197,26 @@ def ext_antenna_variant() -> None:
     try:
         tmp_pcb.write_text(new, encoding="utf-8")
         shutil.copy(PCB.with_suffix(".kicad_pro"), tmp_pro)
-        run("pcb", "render", "-o", str(IMG / "3d-ext-antenna.png"), "-w", "2000", "-h", "1500",
-            "--rotate", "-40,0,-30", "--perspective", "--floor", *RENDER, str(tmp_pcb))
+        if render:
+            run("pcb", "render", "-o", str(IMG / "3d-ext-antenna.png"), "-w", "2000", "-h", "1500",
+                "--rotate", "-40,0,-30", "--perspective", "--floor", *RENDER, str(tmp_pcb))
         step(tmp_pcb, STEP / f"{NAME}-ext-antenna.step")
     finally:
         for f in (tmp_pcb, tmp_pro, tmp_pcb.with_suffix(".kicad_prl")):
             f.unlink(missing_ok=True)
-    print("MINI-1U render + STEP")
+    print("MINI-1U render + STEP" if render else "MINI-1U STEP")
 
 
 def main() -> int:
-    """Run all checks and exports."""
+    """Run all checks and exports; with --step-only just the two STEP models (release CI)."""
     if not Path(KCLI).exists():
         raise SystemExit(f"kicad-cli not found: {KCLI}")
     for d in (OUT, IMG, STEP):
         d.mkdir(exist_ok=True)
+    if "--step-only" in sys.argv[1:]:
+        step(PCB, STEP / f"{NAME}.step")
+        ext_antenna_variant(render=False)
+        return 0
     summary = checks()
     gerbers()
     bom_and_cpl()

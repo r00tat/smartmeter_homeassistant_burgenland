@@ -1,0 +1,70 @@
+name: "IR head 3D models"
+
+# Builds the STEP models of the IR reading head (hardware/ir-head). They are not
+# committed: the part models are fetched from EasyEDA/LCSC and Espressif, the
+# board STEPs are exported with KiCad. The release workflow attaches the result;
+# pull requests that touch the hardware build it to catch breakage early.
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: "Commit to build"
+        required: true
+        type: string
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "hardware/ir-head/**"
+      - ".github/workflows/hardware-3d.yml"
+
+permissions: {}
+
+jobs:
+  step:
+    name: "Build STEP models"
+    runs-on: "ubuntu-latest"
+    permissions:
+      contents: read
+    container:
+      image: "kicad/kicad:10.0.8"  # same version as the local design tools
+      # The image runs as user kicad; checkout needs to write the workspace.
+      options: "--user root"
+    defaults:
+      run:
+        working-directory: "hardware/ir-head"
+    steps:
+      - name: "Checkout"
+        uses: "actions/checkout@v7.0.1"
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+
+      - name: "Set up uv"
+        uses: "astral-sh/setup-uv@v10"
+
+      - name: "Fetch 3D models of the parts"
+        run: python3 scripts/fetch_footprints.py --models-only
+
+      - name: "Export the board STEP models"
+        run: python3 scripts/export.py --step-only
+
+      - name: "Package"
+        run: |
+          mkdir -p dist
+          cp step/ir-head.step step/ir-head-ext-antenna.step dist/
+          cat > dist/README.txt <<'EOF'
+          STEP models of the smartmeter IR reading head (hardware/ir-head).
+          ir-head.step              ESP32-C6-MINI-1 (PCB antenna)
+          ir-head-ext-antenna.step  ESP32-C6-MINI-1U (U.FL, external antenna)
+          Board design: CC BY-SA 4.0, see hardware/ir-head/LICENSE.
+          The embedded part models come from EasyEDA/LCSC and Espressif and
+          remain subject to their respective terms.
+          EOF
+          ls -l dist
+
+      - name: "Upload"
+        uses: "actions/upload-artifact@v7"
+        with:
+          name: "ir-head-3d"
+          path: "hardware/ir-head/dist/"
+          if-no-files-found: error

@@ -4,8 +4,11 @@
 
 !kicad/lib/
 !kicad/lib/**
-# Espressif module models: downloaded by scripts/fetch_footprints.py, not redistributed
-kicad/lib/ir_head.3dshapes/ESP32-C6-MINI-1*.step
+# 3D data is generated, not committed (size; the Espressif module models are not ours to
+# redistribute): scripts/fetch_footprints.py --models-only fetches the part models,
+# scripts/export.py --step-only builds the board STEPs. Releases attach them (hardware-3d.yml).
+kicad/lib/ir_head.3dshapes/
+step/
 # KiCad local state and Freerouting intermediates
 *.kicad_prl
 *-backups/
