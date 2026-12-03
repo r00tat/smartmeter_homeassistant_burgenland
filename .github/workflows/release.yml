@@ -205,3 +205,34 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: gh release upload "$RELEASE_TAG" smartmeter_at.zip --clobber
+
+  hardware-3d:
+    name: "IR head 3D models"
+    needs: prepare
+    permissions:
+      contents: read
+    uses: ./.github/workflows/hardware-3d.yml
+    with:
+      ref: ${{ needs.prepare.outputs.sha }}
+
+  hardware-3d-upload:
+    name: "Attach IR head 3D models"
+    needs: hardware-3d
+    runs-on: "ubuntu-latest"
+    permissions:
+      contents: write
+    steps:
+      - name: "Download"
+        uses: "actions/download-artifact@v8"
+        with:
+          name: "ir-head-3d"
+          path: "ir-head-3d"
+
+      - name: "Upload to the release"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          cd ir-head-3d && zip -r ../ir-head-3d.zip . && cd ..
+          gh release upload "$RELEASE_TAG" ir-head-3d.zip --clobber
