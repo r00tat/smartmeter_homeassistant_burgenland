@@ -17,6 +17,7 @@ import shlex
 import shutil
 import subprocess
 import sys
+import time
 import urllib.request
 from pathlib import Path
 
@@ -27,6 +28,8 @@ from scripts.parts import MODULE_FP_LCSC, MODULE_MODELS, MODULE_VARIANTS, PARTS,
 LIBDIR = HW / "kicad" / "lib"
 LIB = LIBDIR / "ir_head"
 MAP = LIBDIR / "footprints.json"
+# Waits between easyeda2kicad attempts; None marks the last attempt
+RETRY_DELAYS_S: tuple[int | None, ...] = (10, 30, 90, None)
 # KiCad's bundled footprint library: macOS app bundle, or the Linux package / kicad/kicad Docker image
 SYS_FP = next(
     (p for p in (Path("/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints"),
@@ -127,12 +130,18 @@ def fetch_models_only(exe: list[str]) -> int:
     shapes.mkdir(parents=True, exist_ok=True)
     codes = sorted({p.lcsc for p in PARTS if p.lcsc} | {v[1] for v in MODULE_VARIANTS.values()})
     for code in codes:
-        res = subprocess.run([*exe, "--3d", "--overwrite", f"--lcsc_id={code}", "--output", str(LIB)],
-                             capture_output=True, text=True, cwd=LIBDIR)
-        out = res.stdout + res.stderr
-        if res.returncode != 0:
-            print(f"{code}: easyeda2kicad failed\n{out}")
-            return 1
+        for attempt, delay in enumerate(RETRY_DELAYS_S, start=1):
+            res = subprocess.run([*exe, "--3d", "--overwrite", f"--lcsc_id={code}", "--output", str(LIB)],
+                                 capture_output=True, text=True, cwd=LIBDIR)
+            out = res.stdout + res.stderr
+            if res.returncode == 0:
+                break
+            # The EasyEDA API answers 403 when it rate-limits a burst of requests (seen in CI)
+            if delay is None:
+                print(f"{code}: easyeda2kicad failed after {attempt} attempts\n{out}")
+                return 1
+            print(f"{code}: easyeda2kicad failed (attempt {attempt}), retrying in {delay} s")
+            time.sleep(delay)
         print(f"{code}\t{'no 3D model' if 'No 3D model' in out else '3D ok'}")
     download_module_models()
     build_usb_c_model()
