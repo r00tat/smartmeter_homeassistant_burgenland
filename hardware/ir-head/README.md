@@ -21,6 +21,9 @@ External-antenna variant: ![3d ext](images/3d-ext-antenna.png)
 Details and calculations are in [spec.md](spec.md). Data for the enclosure is in
 [mechanical.md](mechanical.md) and [mechanical.json](mechanical.json).
 
+The 3D-printable housing (base with ring magnet, cover, external-antenna cover) is in
+[enclosure/](enclosure/README.md).
+
 ## Folder layout
 
 ```text
@@ -33,6 +36,7 @@ hardware/ir-head/
   manufacturing/              Gerber zip, JLC BOM (2 variants), JLC CPL, generic BOM, drc.json, erc.json
   images/                     renders, schematic PDF
   step/                       ir-head.step, ir-head-ext-antenna.step (generated, not committed)
+  enclosure/                  3D-printable housing: enclosure.py (build123d), stl/, images/, tests/
 ```
 
 ## Antenna variants
