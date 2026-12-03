@@ -82,10 +82,10 @@ def parse_xml(xml: str) -> list:
     for child in struct.find_all():
         parsed_value: int | bytearray | None = None
         if child.name.startswith("UInt"):
-            parsed_value = int(child["Value"], 16)
+            parsed_value = int(str(child["Value"]), 16)
 
         if child.name.startswith("OctetString"):
-            parsed_value = bytearray.fromhex(child["Value"])
+            parsed_value = bytearray.fromhex(str(child["Value"]))
 
         if parsed_value is not None:
             all_values.append(parsed_value)
