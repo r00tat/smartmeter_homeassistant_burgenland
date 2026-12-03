@@ -3,14 +3,15 @@
     "step": {
       "user": {
         "title": "Smart meter",
-        "description": "Connect the meter's customer interface (IR reading head, M-Bus or P1 adapter) to this Home Assistant host. Stop the Smartmeter add-on first if it uses the same port. Checking the connection can take up to 30 seconds.",
+        "description": "Connect the meter's customer interface (IR reading head, M-Bus or P1 adapter) to this Home Assistant host, or use a reading head on an ESPHome network bridge. Stop the Smartmeter add-on first if it uses the same port. Checking the connection can take up to 30 seconds.",
         "data": {
           "meter_type": "Grid operator / meter",
-          "port": "Serial port",
+          "port": "Serial port or network URL",
           "key": "Customer interface key",
           "interface_type": "Interface"
         },
         "data_description": {
+          "port": "Serial device, e.g. `/dev/serial/by-id/…`, or `socket://HOST:6638` for a reading head on an ESPHome network bridge (stream_server).",
           "key": "32 hex characters, sent to you by your grid operator.",
           "interface_type": "Only used for Burgenland and Wien."
         }
@@ -30,7 +31,7 @@
     "error": {
       "invalid_key": "The key must be exactly 32 hex characters.",
       "port_in_use": "This port is already used by another smart meter entry.",
-      "cannot_connect": "The serial port cannot be opened.",
+      "cannot_connect": "The serial port cannot be opened or the network reader cannot be reached.",
       "no_data": "No valid telegram received. Check the key, the meter type, the reading head position and that the customer interface is activated.",
       "unknown": "Unexpected error, see the log.",
       "addon_running": "The add-on still reports values. Stop the add-on, wait a minute and try again."

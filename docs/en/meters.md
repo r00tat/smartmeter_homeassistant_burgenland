@@ -33,6 +33,10 @@ Contents of a telegram: timestamp, instantaneous voltage L1–L3, instantaneous
 current L1–L3, active power +P and −P, total active energy +A and −A, angle
 between voltage and current per phase, and the meter identification number.
 
+ESPHome's `dlms_meter` component can decode this meter directly on an
+ESP32, with a fork of the parser library until a release:
+[esphome-dlms-meter.md](../esphome-dlms-meter.md) (German).
+
 Sources: [Customer interface specification L+G E450](https://assets.netzburgenland.at/Spezifikation_Kundenschnittstelle_E450_korr_2_009418889e.pdf),
 [Netz Burgenland smart meter](https://www.netzburgenland.at/smart-meter/),
 [End customer interface description](https://assets.netzburgenland.at/Netz_Burgenland_Beschreibung_Endkundenschnittstelle_02_c72d3973e9.pdf).

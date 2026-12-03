@@ -3,14 +3,15 @@
     "step": {
       "user": {
         "title": "Smart Meter",
-        "description": "Verbinde die Kundenschnittstelle des Zählers (IR-Lesekopf, M-Bus- oder P1-Adapter) mit diesem Home-Assistant-Host. Stoppe vorher das Smartmeter-Add-on, falls es denselben Port verwendet. Die Verbindungsprüfung kann bis zu 30 Sekunden dauern.",
+        "description": "Verbinde die Kundenschnittstelle des Zählers (IR-Lesekopf, M-Bus- oder P1-Adapter) mit diesem Home-Assistant-Host oder nutze einen Lesekopf an einer ESPHome-Netzwerkbrücke. Stoppe vorher das Smartmeter-Add-on, falls es denselben Port verwendet. Die Verbindungsprüfung kann bis zu 30 Sekunden dauern.",
         "data": {
           "meter_type": "Netzbetreiber / Zähler",
-          "port": "Serieller Port",
+          "port": "Serieller Port oder Netzwerk-URL",
           "key": "Schlüssel der Kundenschnittstelle",
           "interface_type": "Schnittstelle"
         },
         "data_description": {
+          "port": "Serielles Gerät, z.B. `/dev/serial/by-id/…`, oder `socket://HOST:6638` für einen Lesekopf an einer ESPHome-Netzwerkbrücke (stream_server).",
           "key": "32 Hex-Zeichen, die du von deinem Netzbetreiber bekommst.",
           "interface_type": "Nur für Burgenland und Wien relevant."
         }
@@ -30,7 +31,7 @@
     "error": {
       "invalid_key": "Der Schlüssel muss genau 32 Hex-Zeichen lang sein.",
       "port_in_use": "Dieser Port wird bereits von einem anderen Smart-Meter-Eintrag verwendet.",
-      "cannot_connect": "Der serielle Port kann nicht geöffnet werden.",
+      "cannot_connect": "Der serielle Port kann nicht geöffnet oder der Netzwerk-Lesekopf nicht erreicht werden.",
       "no_data": "Kein gültiges Telegramm empfangen. Prüfe Schlüssel, Zählertyp, Position des Lesekopfs und ob die Kundenschnittstelle aktiviert ist.",
       "unknown": "Unerwarteter Fehler, siehe Protokoll.",
       "addon_running": "Das Add-on liefert noch Werte. Stoppe das Add-on, warte eine Minute und versuche es erneut."

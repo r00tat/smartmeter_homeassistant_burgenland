@@ -138,3 +138,21 @@ def test_create_reader_uses_profile_interface(meter_type: str, reader_type: type
     )
     assert isinstance(reader, reader_type)
     assert reader.settings.parity == get_profile(meter_type).default_parity
+
+
+@pytest.mark.parametrize(
+    ("meter_type", "port", "expected"),
+    [
+        ("burgenland", "/dev/ttyUSB0", 300.0),
+        ("burgenland", "/dev/serial/by-id/usb-FTDI-if00", 300.0),
+        ("burgenland", "socket://192.0.2.10:6638", 60.0),
+        ("wien", "socket://reader.local:6638", 60.0),
+        ("steiermark", "rfc2217://192.0.2.10:2217", 60.0),
+    ],
+)
+def test_network_ports_reopen_once_stale(meter_type: str, port: str, expected: float) -> None:
+    assert get_profile(meter_type).restart_after_seconds(port, 300.0) == expected
+
+
+def test_network_restart_never_exceeds_the_default() -> None:
+    assert get_profile("burgenland").restart_after_seconds("socket://x:1", 30.0) == 30.0

@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "ir_head")(type "KiCad")(uri "${KIPRJMOD}/lib/ir_head.kicad_sym")(options "")(descr "EasyEDA parts (easyeda2kicad)"))
+)

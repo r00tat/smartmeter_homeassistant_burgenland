@@ -40,7 +40,8 @@ from .obis.sensors import (
     build_sensor_specs,
 )
 from .serial.read import MeterReader as HdlcMeterReader
-from .serial.transport import SerialSettings
+from .serial.read import network_idle_gap
+from .serial.transport import SerialSettings, is_network_port
 from .wien.data import MeterData as WienMeterData
 from .wien.sensors import SENSOR_SPECS as WIEN_SENSORS
 
@@ -120,6 +121,18 @@ class MeterProfile(ABC):
         """
         return max(60.0, 6 * self.push_interval_seconds)
 
+    def restart_after_seconds(self, port: str, default: float) -> float:
+        """Silence after which the supervisor reopens the port.
+
+        A network port is reopened as soon as the readings count as stale:
+        a bridge that rebooted or lost Wi-Fi leaves a half-open TCP
+        connection behind that never delivers data nor end-of-file, and
+        reconnecting is cheap. Local ports keep ``default``.
+        """
+        if is_network_port(port):
+            return min(default, self.stale_after_seconds)
+        return default
+
     @abstractmethod
     def create_reader(
         self, config: dict, callback: MeterDataCallback
@@ -141,13 +154,19 @@ class HdlcDlmsProfile(MeterProfile):
         self, config: dict, callback: MeterDataCallback
     ) -> HdlcMeterReader:
         dlms = config.get("dlms") or {}
+        settings = self.serial_settings(config)
         return HdlcMeterReader(
             key=dlms.get("key") or "",
-            settings=self.serial_settings(config),
+            settings=settings,
             interface_type=config.get("interface_type") or "OPTICAL",
             hdlc_frame_size=int(dlms.get("hdlc_frame_size") or 120),
             callback=callback,
             data_factory=self.data_factory,
+            idle_gap=(
+                network_idle_gap(self.push_interval_seconds)
+                if is_network_port(settings.port)
+                else None
+            ),
         )
 
 

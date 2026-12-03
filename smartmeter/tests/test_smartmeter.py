@@ -76,6 +76,15 @@ def test_supervisor_watches_for_a_silent_meter() -> None:
     assert meter.supervisor._restart_after == smartmeter_mod.RESTART_AFTER_SECONDS
 
 
+def test_network_port_is_accepted_and_reopened_once_stale() -> None:
+    cfg = dict(_BASE_CFG, dlms={"key": VALID_KEY, "port": "socket://192.0.2.10:6638"})
+    meter = SmartMqttMeter(cfg)
+    assert meter.supervisor._stale_after == 60.0
+    assert meter.supervisor._restart_after == 60.0
+    reader = meter.create_reader(meter.got_meter_data)
+    assert reader.settings.port == "socket://192.0.2.10:6638"
+
+
 # --- end to end -------------------------------------------------------------
 
 
@@ -124,7 +133,7 @@ async def test_telegrams_are_published_and_shutdown_goes_offline(
     assert broker.payloads("smartmeter/availability")[-1] == "offline"
     assert port.closed == 1
     discovery = json.loads(broker.payloads("homeassistant/device/smartmeter/config")[-1])
-    assert discovery["device"]["sn"] == "1LGZ0012345678"
+    assert discovery["device"]["sn"] == "12345678"
 
 
 async def test_every_reading_is_logged_also_between_publishes(

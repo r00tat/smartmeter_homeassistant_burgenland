@@ -23,9 +23,9 @@ from custom_components.smartmeter_at.const import (
 # Same values as smartmeter/smartmeter-austria/tests/fixtures/bgld_sample_frame.EXPECTED_VALUES.
 METER_VALUES: list[Any] = [
     236, 235, 237, 512, 48, 1999, 3314, 0, 49244276, 1234567, 17, 195, 304,
-    b"1LGZ0012345678",
+    b"12345678",
 ]
-METER_ID = "1LGZ0012345678"
+METER_ID = "12345678"
 KEY = "36C66639E48A8CA4D6BC8B282A793BBB"
 ENTRY_DATA = {
     CONF_METER_TYPE: "burgenland",
