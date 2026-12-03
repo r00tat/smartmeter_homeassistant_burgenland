@@ -11,7 +11,7 @@
           "interface_type": "Interface"
         },
         "data_description": {
-          "port": "Serial device, e.g. `/dev/serial/by-id/…`, or `socket://<host>:6638` for a reading head on an ESPHome network bridge (stream_server).",
+          "port": "Serial device, e.g. `/dev/serial/by-id/…`, or `socket://HOST:6638` for a reading head on an ESPHome network bridge (stream_server).",
           "key": "32 hex characters, sent to you by your grid operator.",
           "interface_type": "Only used for Burgenland and Wien."
         }

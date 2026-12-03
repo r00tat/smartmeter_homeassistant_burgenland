@@ -11,7 +11,7 @@
           "interface_type": "Schnittstelle"
         },
         "data_description": {
-          "port": "Serielles Gerät, z.B. `/dev/serial/by-id/…`, oder `socket://<host>:6638` für einen Lesekopf an einer ESPHome-Netzwerkbrücke (stream_server).",
+          "port": "Serielles Gerät, z.B. `/dev/serial/by-id/…`, oder `socket://HOST:6638` für einen Lesekopf an einer ESPHome-Netzwerkbrücke (stream_server).",
           "key": "32 Hex-Zeichen, die du von deinem Netzbetreiber bekommst.",
           "interface_type": "Nur für Burgenland und Wien relevant."
         }
