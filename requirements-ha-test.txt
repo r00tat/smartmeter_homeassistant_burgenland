@@ -1,6 +1,11 @@
 # Test environment for the Home Assistant integration. Install together with
-# the local library, which brings the integration's runtime requirements:
-#   uv pip install -r requirements-ha-test.txt -e smartmeter/smartmeter-austria
+# the local library, which brings the integration's runtime requirements.
+# The second step applies the version pins shipped with the Home Assistant
+# release from the first one. Without them, transitive dependencies such as
+# habluetooth resolve to releases this Home Assistant does not support:
+#   uv pip install -r requirements-ha-test.txt
+#   uv pip install -c .venv/lib/python3*/site-packages/homeassistant/package_constraints.txt \
+#     -r requirements-ha-test.txt -e smartmeter/smartmeter-austria
 # Home Assistant's own pins (e.g. paho-mqtt) differ from the add-on's, so the
 # add-on requirements are not reused here.
 #
