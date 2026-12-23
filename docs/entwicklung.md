@@ -67,7 +67,10 @@ venv); die Library kommt editierbar aus dem Repository:
 
 ```bash
 uv venv .venv-ha && source .venv-ha/bin/activate
-uv pip install -r requirements-ha-test.txt -e smartmeter/smartmeter-austria ruff
+uv pip install -r requirements-ha-test.txt
+# Zweiter Schritt: Versions-Pins des installierten Home Assistant anwenden
+uv pip install -c .venv-ha/lib/python3*/site-packages/homeassistant/package_constraints.txt \
+  -r requirements-ha-test.txt -e smartmeter/smartmeter-austria ruff
 python3 .github/scripts/check_requirements_sync.py
 ruff check custom_components tests_integration && pytest tests_integration
 ```
