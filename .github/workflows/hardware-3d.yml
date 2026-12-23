@@ -40,7 +40,7 @@ jobs:
           ref: ${{ inputs.ref || github.sha }}
 
       - name: "Set up uv"
-        uses: "astral-sh/setup-uv@v10.4.1"
+        uses: "astral-sh/setup-uv@v10.4.2"
 
       - name: "Fetch 3D models of the parts"
         run: python3 scripts/fetch_footprints.py --models-only
