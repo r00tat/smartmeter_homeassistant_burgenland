@@ -205,7 +205,7 @@ def build() -> None:
         x_cursor, row_h = 20.32, 0.0
         for ref in refs:
             part = parts[ref]
-            sym = by_lcsc[part.lcsc or "TestPoint"]
+            sym = by_lcsc[part.lib_code or "TestPoint"]
             name = sym[1][1]
             if name not in embedded:
                 lib_symbols.append(embed(sym))

@@ -20,7 +20,7 @@ Mount types:
 
 The receiver/transmitter follows the Volkszaehler "IR-Schreib-Lesekopf, TTL-Interface" (CC BY-SA 4.0); its
 reference designators (T1, D1, IC1 ...) are kept, see spec.md.
-LCSC numbers and stock: JLC parts API on 02.12.2026 (scripts/jlc_stock.py).
+LCSC numbers and stock: JLC parts API on 22.12.2026 (scripts/jlc_stock.py).
 """
 
 import json
@@ -46,6 +46,12 @@ class Part:
     side: str = "top"     # top | bottom (optics and test pads sit on the bottom = meter side)
     jlc_rot: float = 0.0  # extra rotation for the JLC CPL
     footprint: str = ""   # filled from FOOTPRINTS (test pads: set directly)
+    lib_lcsc: str = ""    # LCSC number of the library symbol/footprint, if it differs from the ordered part
+
+    @property
+    def lib_code(self) -> str:
+        """LCSC number under which symbol and footprint are stored in kicad/lib."""
+        return self.lib_lcsc or self.lcsc
 
 
 FOOTPRINTS: dict[str, str] = json.loads(_MAP.read_text()) if _MAP.exists() else {}
@@ -160,7 +166,9 @@ _PARTS = [
     Part("R11", "5.1k", "C23186", 21.8, 28.7, 90),      # CC2
     Part("F1", "500mA PTC", "C69688", 7.2, 31.8, 90),
     Part("C7", "10uF", "C15850", 5.0, 28.6, 90),        # regulator input
-    Part("U3", "AP2112K-3.3", "C51118", 24.8, 31.4, 90),
+    # MSKSEMI AP2112K-3.3TRG1(MS), same pinout; the Diodes original C51118 had 1 left at JLC on 22.12.2026
+    Part("U3", "AP2112K-3.3", "C22365427", 24.8, 31.4, 90, lib_lcsc="C51118",
+         jlc_rot=-90),  # EasyEDA draws C22365427 with pin 1 bottom right, our footprint has it bottom left
     Part("C8", "22uF", "C45783", 28.9, 27.6, 90),       # regulator output
     # --- test pads, bottom side, outside the magnet ring (below the module) --------------------------------
     Part("TP1", "IR_RX", "", 21.0, 6.9, 0, "TP", "bottom", footprint=TP_FP),
@@ -183,7 +191,7 @@ ESP_PINS = {"IR_RX": 19, "IR_TX": 1, "LED": 21}   # GPIO numbers, used by the ES
 def _resolve(raw: list[Part]) -> list[Part]:
     out = []
     for p in raw:
-        fp = p.footprint or FOOTPRINTS.get(MODULE_FP_LCSC if p.ref == "U1" else p.lcsc, "")
+        fp = p.footprint or FOOTPRINTS.get(MODULE_FP_LCSC if p.ref == "U1" else p.lib_code, "")
         out.append(replace(p, footprint=fp))
     return out
 

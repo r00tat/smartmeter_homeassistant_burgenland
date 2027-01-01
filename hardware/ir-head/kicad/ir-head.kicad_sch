@@ -5430,7 +5430,7 @@
         (font
           (size 1.27 1.27))
         (hide yes)))
-    (property "LCSC Part" "C51118"
+    (property "LCSC Part" "C22365427"
       (at 50.80 276.86 0)
       (effects
         (font
