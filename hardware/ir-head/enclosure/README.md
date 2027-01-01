@@ -28,7 +28,7 @@ Hardware:
 - Ring magnet Ø 26.75/16 × 5 mm, axially magnetised (N42). Which pole faces the meter does not
   matter for holding, because the meter ring is plain steel (IEC suggests north towards the meter).
 - No screws.
-- External antenna only: a U.FL to RP-SMA (or SMA) bulkhead pigtail with 1.13 mm cable, at most about
+- External antenna only: a W.FL to RP-SMA (or SMA) bulkhead pigtail with 1.13 mm cable, at most about
   10 cm long, and a 2.4 GHz antenna.
 
 Size: 34.0 × 39.0 mm. The housing is 13.6 mm high, or 20.7 mm with the external-antenna cover. The
@@ -101,7 +101,7 @@ FDM, 0.4 mm nozzle, 0.2 mm layers. The STLs are already in print orientation:
 5. With the base face down on the table, the optics drop onto their depth stops. Solder them on the
    top side and cut the leads.
 6. External antenna: fit the bulkhead into the cover hole (flange inside, nut outside), plug the
-   pigtail into the U.FL socket and lay the cable loop over the module.
+   pigtail into the W.FL socket and lay the cable loop over the module.
 7. Press the cover on (USB-C opening over USB-C) until all four barbs click into the skirt windows.
    To open it, lever each cantilever outwards at its slot with a fingernail or a small screwdriver.
 

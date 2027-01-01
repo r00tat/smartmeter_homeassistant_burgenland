@@ -33,7 +33,7 @@ hardware/ir-head/
   scripts/                    generator scripts (source of truth: parts.py, netlist.py)
   tests/                      pytest: parts, netlist (incl. Volkszaehler topology), manufacturing files
   kicad/                      ir-head.kicad_pro/.kicad_pcb/.kicad_sch + lib/ (generated)
-  manufacturing/              Gerber zip, JLC BOM (2 variants), JLC CPL, generic BOM, drc.json, erc.json
+  manufacturing/              Gerber zip, JLC BOM (2 variants), JLC CPL, generic BOM, order prompt, drc.json, erc.json
   images/                     renders, schematic PDF
   step/                       ir-head.step, ir-head-ext-antenna.step (generated, not committed)
   enclosure/                  3D-printable housing: enclosure.py (build123d), stl/, images/, tests/
@@ -45,27 +45,47 @@ The MINI-1 and MINI-1U share the same land pattern, so one board takes either. O
 
 | Variant | Module | BOM file | Notes |
 | --- | --- | --- | --- |
-| PCB antenna (default) | ESP32-C6-MINI-1-H4 (C6553337) | `manufacturing/ir-head-v1.0-bom-jlc.csv` | needs JLC **Standard** PCBA (the module is "Standard only", X-ray) |
-| External antenna | ESP32-C6-MINI-1U-H4 (C20627095) | `manufacturing/ir-head-v1.0-bom-jlc-ext-antenna.csv` | Economic PCBA possible; U.FL at board (11.10, 5.65) mm → pigtail to an SMA bulkhead in the housing |
+| PCB antenna (default) | ESP32-C6-MINI-1-H4 (C6553337) | `manufacturing/ir-head-v1.0-bom-jlc.csv` | Economic or Standard PCBA (X-ray); only 1 in stock at JLC on 01.01.2027, otherwise pre-order |
+| External antenna | ESP32-C6-MINI-1U-H4 (C20627095) | `manufacturing/ir-head-v1.0-bom-jlc-ext-antenna.csv` | Economic or Standard PCBA (X-ray); 1797 in stock on 01.01.2027; W.FL at board (11.10, 5.65) mm → pigtail to an SMA bulkhead in the housing |
 
-Use the U.FL variant when the meter sits in a metal cabinet. The antenna end of the board (the tongue)
+Use the W.FL variant when the meter sits in a metal cabinet. The antenna end of the board (the tongue)
 always points away from the magnet and the USB cable.
+
+### Parts for the external antenna
+
+The socket on the MINI-1U is **W.FL, not U.FL**. U.FL (MHF I) pigtails are larger and do not fit. The
+[module datasheet](https://documentation.espressif.com/esp32-c6-mini-1_mini-1u_datasheet_en.pdf)
+(section 10.2) lists Hirose W.FL, I-PEX MHF III and Amphenol AMMC as compatible.
+
+Example parts (checked on 01.01.2027, not yet tested with this board):
+
+| Part | Example | Data | Price |
+| --- | --- | --- | --- |
+| Pigtail | [Adafruit 5444, RP-SMA to W.FL/MHF3](https://www.berrybase.de/rp-sma-auf-w.fl-mhf3-adapter) (BerryBase ADA5444) | panel mount, cable just over 20 cm | 3.90 € |
+| Antenna | [Waveshare RP-SMA antenna, white](https://www.berrybase.de/waveshare-rp-sma-antenne-2-4-2-5ghz-2db-omnidirektional-rp-sma-male-3600-10-8cm-weiss) (BerryBase WS-6387) | 2.4 to 2.5 GHz, 2 dB, omnidirectional, 10.8 cm, RP-SMA male (internal thread, centre socket) | 1.90 € |
+
+- **Cable length:** the pigtail is about twice the 10 cm recommended for the
+  [housing](enclosure/README.md). Check that the loop fits under the cover, or use a shorter one.
+- **RP-SMA and SMA do not mate electrically.** Buy the pigtail and the antenna in the same system.
 
 ## Ordering at JLCPCB
 
+The file list and a ready-made prompt for ordering with Claude in Chrome (German) are in
+[manufacturing/jlcpcb-order-prompt.md](manufacturing/jlcpcb-order-prompt.md).
+
 1. **PCB:** upload `manufacturing/ir-head-v1.0-gerber.zip`. Use 2 layers, 1.6 mm, any colour, HASL
    or ENIG. The outline is not rectangular; JLC accepts it as is.
-2. **PCB Assembly:** top side only. Choose Standard for the MINI-1, Economic is possible for the
-   MINI-1U.
+2. **PCB Assembly:** top side only. Economic is possible for both modules.
 3. **BOM and placement:**
    - Upload the BOM of your variant and `manufacturing/ir-head-v1.0-cpl-jlc.csv`.
    - Check the part rotations in the JLC placement preview, especially U1, U2, U3, IC1, IC2, T2, T3
-     and J1. The CPL rotations come straight from KiCad and have not been confirmed by JLC yet.
+     and J1. The CPL rotations come from KiCad; U3 has a
+     -90° correction, because JLC draws C22365427 turned by 90° (`jlc_rot` in `parts.py`).
 4. **Not assembled by JLC:**
    - The optics T1 (SFH 309 FA-4, C2900255) and D1 (IR204C-A, C2936547): order them as loose parts.
    - The ring magnet, Ø 26.75/16 × 5 mm, axially magnetised.
 
-Part stock and PCBA type were checked on 02.12.2026 with `python3 scripts/jlc_stock.py check` and
+Part stock and PCBA type were checked on 01.01.2027 with `python3 scripts/jlc_stock.py check` and
 `python3 scripts/jlc_stock.py pcba`. Run both again before ordering.
 
 ## Bring-up

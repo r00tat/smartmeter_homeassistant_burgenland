@@ -10,7 +10,7 @@ attached as `ir-head-3d.zip`, or build them locally with
 (needs `uv`: the USB-C model is built with build123d by `scripts/usb_c_model.py`):
 
 - `step/ir-head.step`: ESP32-C6-MINI-1 with PCB antenna.
-- `step/ir-head-ext-antenna.step`: ESP32-C6-MINI-1U with U.FL socket.
+- `step/ir-head-ext-antenna.step`: ESP32-C6-MINI-1U with W.FL socket.
 
 The STEP files use the board coordinates below with y mirrored (STEP y up). The board bottom is at
 z = 0 and the top at z = 1.6.
@@ -62,16 +62,16 @@ Seen from the meter (IEC 62056-21 fig. 2a), the receiver is left, the transmitte
 
 | Item | Position (board) | Size / height | Notes |
 | --- | --- | --- | --- |
-| U1 ESP32-C6-MINI-1 | x 9.4 to 22.6, y 0 to 16.6 | 2.4 mm high | MINI-1U variant: y 4.1 to 16.6, 3.25 mm high incl. U.FL |
+| U1 ESP32-C6-MINI-1 | x 9.4 to 22.6, y 0 to 16.6 | 2.4 mm high | MINI-1U variant: y 4.1 to 16.6, 3.25 mm high incl. W.FL |
 | Antenna keepout | x 7.9 to 24.1, y −0.5 to 5.1 | — | no metal within 5 mm above or beside it: no screws, inserts or metallised labels; keep the tongue clear of the meter's metal frame |
-| U.FL (MINI-1U) | (11.10, 5.65) | — | datasheet: 1.70 mm from the left and 1.55 mm from the top module edge. Route the pigtail to an SMA bulkhead in the tongue end of the housing (SMA hole about 6.5 mm, above the tongue, centred near x = 16) |
+| W.FL (MINI-1U) | (11.10, 5.65) | — | datasheet: 1.70 mm from the left and 1.55 mm from the top module edge. Route the pigtail to an SMA bulkhead in the tongue end of the housing (SMA hole about 6.5 mm, above the tongue, centred near x = 16) |
 | J1 USB-C (GCT USB4110-GF-A) | x 11.53 to 20.47 (centre 16.0), rear at y = 30.75, front face at y = 38.10 (1.1 mm beyond the flat edge) | receptacle 8.94 × 3.26 mm, 3.26 mm high (drawing); shell soldered with 4 SMD tabs on the top, so nothing of J1 is on the bottom side. The 2 plastic pegs (holes at x 13.11 / 18.89, y 31.82) end inside the board | housing opening about 10 × 4.5 mm; the plug body needs about 12.5 × 7 mm |
 | SW1 RESET | (4.4, 18.2) | 4 × 3 mm, plunger 2.0 mm high | button extension or a Ø 2 mm poke hole |
 | SW2 BOOT | (28.0, 19.8) | 4 × 3 mm, plunger 2.0 mm high | only needed for the first flash over USB; a poke hole is enough |
 | LED1 status | (25.6, 12.4) | 0805 yellow | light pipe or Ø 1.5 mm hole |
 | Other SMD parts | disc area | ≤ 1.5 mm high | — |
 
-The tallest top-side part is USB-C, 3.26 mm (MINI-1U with U.FL: 3.25 mm). Leave 4 mm above the board
+The tallest top-side part is USB-C, 3.26 mm (MINI-1U with W.FL: 3.25 mm). Leave 4 mm above the board
 inside the lid.
 
 ## Thermal

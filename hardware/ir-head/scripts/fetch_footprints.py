@@ -128,7 +128,7 @@ def fetch_models_only(exe: list[str]) -> int:
     """
     shapes = LIBDIR / "ir_head.3dshapes"
     shapes.mkdir(parents=True, exist_ok=True)
-    codes = sorted({p.lcsc for p in PARTS if p.lcsc} | {v[1] for v in MODULE_VARIANTS.values()})
+    codes = sorted({p.lib_code for p in PARTS if p.lib_code} | {v[1] for v in MODULE_VARIANTS.values()})
     for code in codes:
         for attempt, delay in enumerate(RETRY_DELAYS_S, start=1):
             res = subprocess.run([*exe, "--3d", "--overwrite", f"--lcsc_id={code}", "--output", str(LIB)],
@@ -168,7 +168,7 @@ def main() -> int:
         return fetch_models_only(exe)
     LIBDIR.mkdir(parents=True, exist_ok=True)
     mapping = json.loads(MAP.read_text()) if MAP.exists() else {}
-    codes = {p.lcsc for p in PARTS if p.lcsc}
+    codes = {p.lib_code for p in PARTS if p.lib_code}
     codes |= {v[1] for v in MODULE_VARIANTS.values()}
     for code in sorted(codes):
         if code in mapping:
