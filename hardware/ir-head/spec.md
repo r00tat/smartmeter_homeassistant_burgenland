@@ -198,9 +198,12 @@ emitter at +3V3) → T2 saturates → D1 lights, with R2 180 Ω limiting the cur
   reach about 350 mA (MINI-1 datasheet: up to 354 mA at 21 dBm).
 - The optical part adds 0.25 mA, plus 11 mA during TX.
 
-**LDO: AP2112K-3.3 (C51118), 600 mA**
+**LDO: AP2112K-3.3TRG1(MS) from MSKSEMI (C22365427), 600 mA**
 
-- Dropout is 250 mV at 600 mA, so the minimum input is about 3.55 V, well below USB's 4.75 V.
+- It replaces the Diodes Incorporated original (C51118), which had 1 piece left at JLC on 22.12.2026.
+  The datasheet gives the same SOT-23-5 pinout (1 VIN, 2 GND, 3 EN, 4 NC, 5 VOUT) and an input range
+  up to 6 V.
+- Dropout is 320 mV at 600 mA, so the minimum input is about 3.62 V, well below USB's 4.75 V.
 - Average dissipation: (5.0 − 3.3) V × 0.08 A ≈ **0.14 W**. With R<sub>θJA</sub> of about 250 K/W for
   SOT-23-5 on the copper pour, that gives about +35 K.
 - TX peaks raise this to 0.6 W, but only for milliseconds.
@@ -262,10 +265,10 @@ Both modules use the same land pattern (MINI-1/MINI-1U datasheet v1.5, figures 1
 
 One board serves both variants; only U1 in the BOM changes:
 
-| Variant | U1 | LCSC | JLC stock 02.12.2026 | JLC PCBA type | BOM |
+| Variant | U1 | LCSC | JLC stock 01.01.2027 | JLC PCBA type | BOM |
 | --- | --- | --- | --- | --- | --- |
-| PCB antenna (default) | ESP32-C6-MINI-1-H4 | C6553337 | 891 | **Standard only** (X-ray) | `manufacturing/ir-head-v1.0-bom-jlc.csv` |
-| External antenna (U.FL) | ESP32-C6-MINI-1U-H4 | C20627095 | 2539 | Economic and Standard | `manufacturing/ir-head-v1.0-bom-jlc-ext-antenna.csv` |
+| PCB antenna (default) | ESP32-C6-MINI-1-H4 | C6553337 | **1** | Economic and Standard (X-ray) | `manufacturing/ir-head-v1.0-bom-jlc.csv` |
+| External antenna (W.FL) | ESP32-C6-MINI-1U-H4 | C20627095 | 1797 | Economic and Standard (X-ray) | `manufacturing/ir-head-v1.0-bom-jlc-ext-antenna.csv` |
 
 Footprint details:
 
@@ -276,7 +279,7 @@ Footprint details:
 - **Pin compatibility:** both modules have identical pin tables (one datasheet for both).
 - **Antenna keepout:** no copper on either layer from the top edge to y = 5.1 mm across the whole
   tongue. For the MINI-1U this area is simply empty board.
-- **U.FL of the MINI-1U:** 1.70 mm from the left and 1.55 mm from the top module edge (datasheet
+- **W.FL of the MINI-1U:** 1.70 mm from the left and 1.55 mm from the top module edge (datasheet
   figure 10-2). That is board coordinate (11.10, 5.65) mm, or 4.9 mm left of and 16.35 mm above the
   optical centre (top view).
 - **Flash:** the H4 variants have 4 MB in-package flash and are rated −40 to +105 °C. The ESPHome
@@ -286,7 +289,8 @@ Why MINI rather than WROOM:
 
 - Size. A WROOM-1 board would be about 46 mm long.
 - The WROOM-1U (C18212191) has 0 stock at JLC, while the MINI-1U is in stock and Economic.
-- The price is that the MINI-1 with PCB antenna needs JLC Standard PCBA instead of Economic.
+- JLC listed the MINI-1 with PCB antenna as "Standard only" in December 2026. On 01.01.2027 it was
+  listed as "Economic and Standard", like the MINI-1U.
 
 ## Magnet
 
@@ -302,13 +306,13 @@ Board-side keepout: on the bottom, nothing but the optics within r = 13.9 mm. Th
 joints of through-hole parts. `tests/test_parts.py` checks that every hole inside that radius belongs
 to T1, D1, a via or an NPTH peg of J1. On the top, no restriction.
 
-## Parts (JLCPCB, checked 02.12.2026 with `scripts/jlc_stock.py check` and `pcba`; J1 on 03.12.2026)
+## Parts (JLCPCB, checked 02.12.2026 with `scripts/jlc_stock.py check` and `pcba`; J1 on 03.12.2026, U3 on 22.12.2026)
 
 | Ref | Part | LCSC | Mount |
 | --- | --- | --- | --- |
 | U1 | ESP32-C6-MINI-1-H4 / MINI-1U-H4 | C6553337 / C20627095 | SMD |
 | U2 | USBLC6-2SC6 | C2687116 | SMD |
-| U3 | AP2112K-3.3TRG1 | C51118 | SMD |
+| U3 | AP2112K-3.3TRG1(MS), MSKSEMI | C22365427 | SMD |
 | J1 | USB-C GCT USB4110-GF-A (all-SMD shell) | C5143397 (3069 in stock) | SMD |
 | F1 | PTC 500 mA (nSMD050) | C69688 | SMD |
 | SW1, SW2 | TS-1088-AR02016 4 × 3 mm | C720477 | SMD |
